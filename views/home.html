@@ -1,1934 +1,740 @@
 <!-- ==========================================================================
-     1. HERO SECTION (Partner Acquisition)
+     1. HERO SECTION (Payments · Travel · Gifting)
      ========================================================================== -->
 <section id="hero" class="hero-section" aria-labelledby="hero-heading">
-  <!-- Background Video -->
-  <video
-    class="hero-bg-video"
-    autoplay
-    loop
-    muted
-    playsinline
-    poster="images/hero-bg.jpg"
-    aria-hidden="true"
-  >
-    <source src="bg_video.mp4" type="video/mp4">
-  </video>
+  <!-- Background Video Overlay -->
+  <div class="hero-video-bg-wrap" aria-hidden="true">
+    <video class="hero-bg-video" autoplay loop muted playsinline poster="">
+      <source src="bg_video_home_page.mp4" type="video/mp4">
+      <source src="public/bg_video_home_page.mp4" type="video/mp4">
+    </video>
+    <div class="hero-video-overlay"></div>
+  </div>
 
   <div class="container relative-z">
     <div class="hero-grid">
       <!-- Left Hero Content -->
-      <div class="hero-content">
+      <div class="hero-content" style="position: relative;">
+
+
         <!-- Eyebrow Pill Tag -->
         <div class="hero-pill-badge fade-in-on-load">
-          <span class="hero-pill-sparkle" aria-hidden="true">&#10022;</span>
-          <span>Recharge &middot; Bill Payments &middot; Insurance</span>
+          <span>B2B PAYMENTS &middot; TRAVEL &middot; GIFTING FOR PARTNERS</span>
         </div>
 
         <h1 id="hero-heading" class="hero-title fade-in-on-load">
-          Powering businesses with <span class="hero-title-accent">seamless financial services.</span>
+          One partner for <span class="hero-title-accent">every payment, trip and gift.</span>
         </h1>
         <p class="lead hero-text fade-in-on-load fade-in-on-load-delay-1">
-          Goyal Traders brings recharge, bill payments, digital verification and banking services together through a unified platform, helping businesses simplify service delivery and expand their digital offerings.
+          Quirky Quest helps retailers, travel agents and local businesses offer recharges, bill payments, holiday packages and gift cards, all from one simple platform.
         </p>
         <div class="hero-actions fade-in-on-load fade-in-on-load-delay-2">
           <a ng-click="scrollToAnchor('services', $event)" href="#services" class="btn btn-primary">
-            Explore Our Services
-            <span class="btn-arrow-icon" aria-hidden="true">&rarr;</span>
+            Explore Services
+            
           </a>
-          <a ng-click="scrollToAnchor('roles', $event)" href="#roles" class="btn btn-secondary">
-            Become a Partner
-            <span class="btn-arrow-icon" aria-hidden="true">&rarr;</span>
+          <a href="#/travel" class="btn btn-secondary">
+            Plan a Trip
+            
+          </a>
+          <a ng-click="scrollToAnchor('roles', $event)" href="#roles" class="hero-tertiary-link">
+            Become a Partner &rarr;
           </a>
         </div>
-
-        <!-- Feature Highlights Row -->
-        <div class="hero-trust-row fade-in-on-load fade-in-on-load-delay-2">
-          <div class="hero-trust-item">
-            <span class="hero-trust-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-              </svg>
-            </span>
-            <span>Recharge &amp; bill payments</span>
-          </div>
-          <div class="hero-trust-item">
-            <span class="hero-trust-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <path d="M9 12l2 2 4-4" />
-              </svg>
-            </span>
-            <span>Insurance premiums</span>
-          </div>
-          <div class="hero-trust-item">
-            <span class="hero-trust-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-              </svg>
-            </span>
-            <span>Growing partner network</span>
-          </div>
-        </div>
       </div>
 
-      <!-- Right Column: Hero Contact / Callback Card -->
-      <!-- ==========================================================================
-     REUSABLE PARTNER FORM CARD (Hero, #contact, and /contact page)
-     ========================================================================== -->
-<div class="fade-in-on-load fade-in-on-load-delay-2" ng-controller="HeroContactController">
-  <div
-    id="hero-contact-card"
-    class="hero-card-outer"
-    ng-mousemove="onCardMouseMove($event)"
-    ng-mouseleave="onCardMouseLeave($event)"
-  >
-    <!-- Anchor for #contact jump target -->
-    <span id="contact" style="position: absolute; top: -110px;" aria-hidden="true"></span>
-
-    <!-- Ambient glowing halo behind card -->
-    <div class="hero-card-glow-halo" aria-hidden="true"></div>
-
-    <!-- The Neumorphic Frosted Card Box -->
-    <div class="hero-contact-card">
-      <!-- SUCCESS STATE -->
-      <div ng-if="isSuccess" class="hero-card-success-panel" role="status" aria-live="polite">
-        <!-- Confetti Burst in Brand Colors (CSS only, ~12 particles) -->
-        <div class="confetti-container" aria-hidden="true">
-          <span class="confetti-particle c1"></span>
-          <span class="confetti-particle c2"></span>
-          <span class="confetti-particle c3"></span>
-          <span class="confetti-particle c4"></span>
-          <span class="confetti-particle c5"></span>
-          <span class="confetti-particle c6"></span>
-          <span class="confetti-particle c7"></span>
-          <span class="confetti-particle c8"></span>
-          <span class="confetti-particle c9"></span>
-          <span class="confetti-particle c10"></span>
-          <span class="confetti-particle c11"></span>
-          <span class="confetti-particle c12"></span>
-        </div>
-
-        <div class="success-icon-wrap" aria-hidden="true">
-          <span class="success-ripple-ring"></span>
-          <svg class="success-check-svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-        </div>
-
-        <h2 id="success-heading" class="success-title" tabindex="-1">
-          Thank you, {{formData.firstName}}!
-        </h2>
-
-        <p class="success-body">
-          Our team will call you back on <strong>+91 XXXXX XX{{lastThreeDigits}}</strong> within one business day.
-        </p>
-
-        <div class="success-lead-badge">
-          <span>Reference ID: <strong>{{leadId}}</strong></span>
-          <span ng-if="formData.interestedIn">&bull; {{formData.interestedIn}}</span>
-        </div>
-
-        <div class="success-actions">
-          <button
-            type="button"
-            ng-click="resetForm()"
-            class="btn btn-secondary success-secondary-btn"
-          >
-            Submit another enquiry &rarr;
-          </button>
-        </div>
-      </div>
-
-      <!-- FORM STATE -->
-      <div ng-if="!isSuccess">
-        <!-- Card Header with pulsing green dot & title -->
-        <div class="hero-card-badge-row">
-          <span class="hero-card-eyebrow-pill">
-            <span class="hero-card-pulse-dot" aria-hidden="true"></span>
-            GET STARTED FREE
-          </span>
-        </div>
-
-        <h2 class="hero-card-title">Become a Goyal Traders Partner</h2>
-        <p class="hero-card-subtitle">
-          Share your details and our team will call you back to guide you through the next steps.
-        </p>
-
-        <!-- 3-Step Visual Progress Bar -->
-        <div class="form-progress-wrap" aria-label="Form completion progress">
-          <div class="form-progress-track">
-            <div class="form-progress-bar" ng-style="{'width': getProgressPercentage() + '%'}"></div>
-          </div>
-          <div class="form-progress-steps">
-            <span class="progress-step" ng-class="{'is-complete': isStepComplete(1), 'is-active': !isStepComplete(1)}">
-              <span class="step-num">1</span> Your details
-            </span>
-            <span class="progress-step" ng-class="{'is-complete': isStepComplete(2), 'is-active': isStepComplete(1) && !isStepComplete(2)}">
-              <span class="step-num">2</span> Your business
-            </span>
-            <span class="progress-step" ng-class="{'is-complete': isStepComplete(3), 'is-active': isStepComplete(2) && !isStepComplete(3)}">
-              <span class="step-num">3</span> Your interest
-            </span>
-          </div>
-        </div>
-
-        <!-- Inline Error Banner if Submit Fails -->
-        <div ng-if="errorMsg" class="hero-card-error-banner" role="alert">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" />
-            <line x1="12" y1="8" x2="12" y2="12" />
-            <line x1="12" y1="16" x2="12.01" y2="16" />
-          </svg>
-          <span>{{errorMsg}}</span>
-        </div>
-
-        <!-- Interactive Partner Lead Form -->
-        <form
-          id="hero-contact-card-form"
-          class="hero-card-form"
-          ng-submit="submitCallback($event)"
-          novalidate
-        >
-          <!-- Hidden Honeypot Field for Spam Protection -->
-          <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
-            <input type="text" name="company_website" ng-model="formData.honeypot" tabindex="-1" autocomplete="off">
-          </div>
-
-          <!-- Fields Grid: 2-column on desktop, 1-column on mobile -->
-          <div class="form-grid-2col">
-            <!-- Row 1: First Name* -->
-            <div
-              class="form-floating-group"
-              ng-class="{'is-focused': isFieldFocused('firstName'), 'has-value': formData.firstName, 'is-valid': isFieldValid('firstName'), 'has-error': fieldErrors.firstName}"
-            >
-              <span class="field-leading-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              </span>
-              <input
-                type="text"
-                id="hero-firstname"
-                name="firstName"
-                ng-model="formData.firstName"
-                ng-focus="onFieldFocus('firstName')"
-                ng-blur="onNameBlur('firstName')"
-                class="form-floating-input"
-                autocomplete="given-name"
-                aria-required="true"
-                aria-invalid="{{!!fieldErrors.firstName}}"
-                aria-describedby="hero-firstname-error"
-                required
-              >
-              <label for="hero-firstname" class="form-floating-label">
-                First name <span class="required-star" aria-hidden="true">*</span>
-              </label>
-              <span ng-if="isFieldValid('firstName')" class="field-valid-check" aria-hidden="true">
-                <svg class="check-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              </span>
-              <div id="hero-firstname-error" ng-if="fieldErrors.firstName" class="field-error-msg" role="alert">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <span>{{fieldErrors.firstName}}</span>
-              </div>
-            </div>
-
-            <!-- Row 1: Last Name* -->
-            <div
-              class="form-floating-group"
-              ng-class="{'is-focused': isFieldFocused('lastName'), 'has-value': formData.lastName, 'is-valid': isFieldValid('lastName'), 'has-error': fieldErrors.lastName}"
-            >
-              <span class="field-leading-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              </span>
-              <input
-                type="text"
-                id="hero-lastname"
-                name="lastName"
-                ng-model="formData.lastName"
-                ng-focus="onFieldFocus('lastName')"
-                ng-blur="onNameBlur('lastName')"
-                class="form-floating-input"
-                autocomplete="family-name"
-                aria-required="true"
-                aria-invalid="{{!!fieldErrors.lastName}}"
-                aria-describedby="hero-lastname-error"
-                required
-              >
-              <label for="hero-lastname" class="form-floating-label">
-                Last name <span class="required-star" aria-hidden="true">*</span>
-              </label>
-              <span ng-if="isFieldValid('lastName')" class="field-valid-check" aria-hidden="true">
-                <svg class="check-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              </span>
-              <div id="hero-lastname-error" ng-if="fieldErrors.lastName" class="field-error-msg" role="alert">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <span>{{fieldErrors.lastName}}</span>
-              </div>
-            </div>
-
-            <!-- Row 2: Mobile Number* (+91 prefix) -->
-            <div
-              class="form-floating-group"
-              ng-class="{'is-focused': isFieldFocused('mobile'), 'has-value': formData.mobile, 'is-valid': isFieldValid('mobile'), 'has-error': fieldErrors.mobile}"
-            >
-              <span class="field-leading-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </span>
-              <span class="field-phone-prefix" aria-hidden="true">+91</span>
-              <input
-                type="tel"
-                id="hero-mobile"
-                name="mobile"
-                ng-model="formData.mobile"
-                ng-focus="onFieldFocus('mobile')"
-                ng-blur="onFieldBlur('mobile')"
-                ng-change="onMobileChange()"
-                ng-paste="onMobilePaste($event)"
-                class="form-floating-input phone-input"
-                inputmode="numeric"
-                maxlength="10"
-                autocomplete="tel-national"
-                aria-required="true"
-                aria-invalid="{{!!fieldErrors.mobile}}"
-                aria-describedby="hero-mobile-error"
-                required
-              >
-              <label for="hero-mobile" class="form-floating-label phone-label">
-                Mobile number <span class="required-star" aria-hidden="true">*</span>
-              </label>
-              <span ng-if="isFieldValid('mobile')" class="field-valid-check" aria-hidden="true">
-                <svg class="check-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              </span>
-              <div id="hero-mobile-error" ng-if="fieldErrors.mobile" class="field-error-msg" role="alert">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <span>{{fieldErrors.mobile}}</span>
-              </div>
-            </div>
-
-            <!-- Row 2: Email Address (optional) -->
-            <div
-              class="form-floating-group"
-              ng-class="{'is-focused': isFieldFocused('email'), 'has-value': formData.email, 'is-valid': isFieldValid('email'), 'has-error': fieldErrors.email}"
-            >
-              <span class="field-leading-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              </span>
-              <input
-                type="email"
-                id="hero-email"
-                name="email"
-                ng-model="formData.email"
-                ng-focus="onFieldFocus('email')"
-                ng-blur="onFieldBlur('email')"
-                class="form-floating-input"
-                autocomplete="email"
-                aria-invalid="{{!!fieldErrors.email}}"
-                aria-describedby="hero-email-error"
-              >
-              <label for="hero-email" class="form-floating-label">Email address</label>
-              <span ng-if="isFieldValid('email')" class="field-valid-check" aria-hidden="true">
-                <svg class="check-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              </span>
-              <div id="hero-email-error" ng-if="fieldErrors.email" class="field-error-msg" role="alert">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <span>{{fieldErrors.email}}</span>
-              </div>
-            </div>
-
-            <!-- Row 3: Shop / Business Name (optional) -->
-            <div
-              class="form-floating-group"
-              ng-class="{'is-focused': isFieldFocused('businessName'), 'has-value': formData.businessName, 'has-error': fieldErrors.businessName}"
-            >
-              <span class="field-leading-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2v0a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12v0a2 2 0 0 1-2-2V7"/></svg>
-              </span>
-              <input
-                type="text"
-                id="hero-businessname"
-                name="businessName"
-                ng-model="formData.businessName"
-                ng-focus="onFieldFocus('businessName')"
-                ng-blur="onFieldBlur('businessName')"
-                class="form-floating-input"
-                maxlength="80"
-                autocomplete="organization"
-                aria-invalid="{{!!fieldErrors.businessName}}"
-                aria-describedby="hero-businessname-error"
-              >
-              <label for="hero-businessname" class="form-floating-label">Shop / Business name</label>
-              <div id="hero-businessname-error" ng-if="fieldErrors.businessName" class="field-error-msg" role="alert">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <span>{{fieldErrors.businessName}}</span>
-              </div>
-            </div>
-
-            <!-- Row 3: City (optional) -->
-            <div
-              class="form-floating-group"
-              ng-class="{'is-focused': isFieldFocused('city'), 'has-value': formData.city, 'has-error': fieldErrors.city}"
-            >
-              <span class="field-leading-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-              </span>
-              <input
-                type="text"
-                id="hero-city"
-                name="city"
-                ng-model="formData.city"
-                ng-focus="onFieldFocus('city')"
-                ng-blur="onFieldBlur('city')"
-                class="form-floating-input"
-                maxlength="40"
-                autocomplete="address-level2"
-                aria-invalid="{{!!fieldErrors.city}}"
-                aria-describedby="hero-city-error"
-              >
-              <label for="hero-city" class="form-floating-label">City</label>
-              <div id="hero-city-error" ng-if="fieldErrors.city" class="field-error-msg" role="alert">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <span>{{fieldErrors.city}}</span>
-              </div>
-            </div>
-
-            <!-- Row 4: PIN code (optional, 6 digits) -->
-            <div
-              class="form-floating-group"
-              ng-class="{'is-focused': isFieldFocused('pin'), 'has-value': formData.pin, 'is-valid': isFieldValid('pin'), 'has-error': fieldErrors.pin}"
-            >
-              <span class="field-leading-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x1="9" x2="20" y2="9"/><line x1="4" x1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
-              </span>
-              <input
-                type="text"
-                id="hero-pin"
-                name="pin"
-                ng-model="formData.pin"
-                ng-focus="onFieldFocus('pin')"
-                ng-blur="onFieldBlur('pin')"
-                class="form-floating-input"
-                maxlength="6"
-                inputmode="numeric"
-                autocomplete="postal-code"
-                aria-invalid="{{!!fieldErrors.pin}}"
-                aria-describedby="hero-pin-error"
-              >
-              <label for="hero-pin" class="form-floating-label">PIN code</label>
-              <span ng-if="isFieldValid('pin')" class="field-valid-check" aria-hidden="true">
-                <svg class="check-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              </span>
-              <div id="hero-pin-error" ng-if="fieldErrors.pin" class="field-error-msg" role="alert">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <span>{{fieldErrors.pin}}</span>
-              </div>
-            </div>
-
-            <!-- Row 4: I'm interested in* (dropdown) -->
-            <div
-              class="form-floating-group"
-              ng-class="{'is-focused': isFieldFocused('interestedIn'), 'has-value': formData.interestedIn, 'has-error': fieldErrors.interestedIn}"
-            >
-              <span class="field-leading-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
-              </span>
-              <select
-                id="hero-interested"
-                name="interestedIn"
-                ng-model="formData.interestedIn"
-                ng-focus="onFieldFocus('interestedIn')"
-                ng-blur="onFieldBlur('interestedIn')"
-                ng-change="saveDraft()"
-                class="form-floating-select"
-                aria-required="true"
-                aria-invalid="{{!!fieldErrors.interestedIn}}"
-                aria-describedby="hero-interested-error"
-                required
-              >
-                <option ng-repeat="opt in options" value="{{opt}}">{{opt}}</option>
-              </select>
-              <label for="hero-interested" class="form-floating-label select-label">
-                I'm interested in <span class="required-star" aria-hidden="true">*</span>
-              </label>
-              <span class="select-dropdown-arrow" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </span>
-              <div id="hero-interested-error" ng-if="fieldErrors.interestedIn" class="field-error-msg" role="alert">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <span>{{fieldErrors.interestedIn}}</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Consent Checkbox (required) -->
-          <div class="form-consent-wrap" ng-class="{'has-consent-error': fieldErrors.consent}">
-            <label class="form-consent-label">
-              <input
-                type="checkbox"
-                id="hero-consent"
-                name="consent"
-                ng-model="formData.consent"
-                ng-change="validateSingleField('consent')"
-                class="form-consent-checkbox"
-                required
-                aria-required="true"
-                aria-invalid="{{!!fieldErrors.consent}}"
-                aria-describedby="hero-consent-error"
-              >
-              <span class="custom-checkbox-box" aria-hidden="true">
-                <svg class="check-mark-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              </span>
-              <span class="consent-text">
-                I agree to be contacted by Goyal Traders by phone, WhatsApp or email about my enquiry.
-              </span>
-            </label>
-            <div id="hero-consent-error" ng-if="fieldErrors.consent" class="field-error-msg consent-error-text" role="alert">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              <span>{{fieldErrors.consent}}</span>
-            </div>
-          </div>
-
-          <!-- Submit Button: Get a free callback -->
-          <button
-            type="submit"
-            id="hero-submit-btn"
-            class="hero-card-submit-btn"
-            ng-disabled="isSubmitting"
-          >
-            <span ng-if="!isSubmitting">Get a free callback</span>
-            <span ng-if="isSubmitting">Sending request...</span>
-            <svg ng-if="!isSubmitting" class="btn-arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-            <span ng-if="isSubmitting" class="btn-spinner" aria-hidden="true"></span>
-          </button>
-
-          <!-- Small Trust Line under button with Lock Icon -->
-          <div class="hero-card-lock-note">
-            <span class="lock-icon" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-            </span>
-            <span>We'll never share your details. No sign-up charges.</span>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <!-- Trust row under card on desktop (3 tiny items with icons) -->
-    <div class="card-trust-row" aria-label="Service guarantees">
-      <div class="card-trust-item">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <span>Free callback</span>
-      </div>
-      <div class="card-trust-item">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <span>Quick onboarding support</span>
-      </div>
-      <div class="card-trust-item">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <span>Your data stays private</span>
-      </div>
-    </div>
-  </div>
+                    <!-- Right Column: HeroVisual Hand-Crafted Illustration -->
+      <div class="hero-visual-col" ng-controller="HeroVisualController">
+<div class="hero-visual-wrap" ng-class="{'hv-hovered': isHovered}" role="img" aria-label="One platform for recharge, bill payments, travel and gift cards">
+<span class="sr-only">Mobile recharge, bill payments, travel packages and gift cards in one place.</span>
+<svg class="hero-visual-svg" viewBox="0 0 520 520" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="hv-screen-grad" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#FFFFFF" />
+<stop offset="100%" stop-color="#F4F0FD" />
+</linearGradient>
+<filter id="hv-tile-shadow" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#2B1B54" flood-opacity="0.10" />
+</filter>
+<radialGradient id="hv-ground-shadow" cx="50%" cy="50%" r="50%">
+<stop offset="0%" stop-color="#2B1B54" stop-opacity="0.16" />
+<stop offset="100%" stop-color="#2B1B54" stop-opacity="0" />
+</radialGradient>
+</defs>
+<g class="hv-orbit-group">
+<circle class="hv-orbit-path" cx="260" cy="260" r="205" fill="none" stroke="#D1C4E9" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.6" />
+<g class="hv-connectors" stroke="#C4B5FD" stroke-width="1.2" stroke-dasharray="3 4">
+<line class="hv-conn-line" x1="195" y1="175" x2="115" y2="115" />
+<line class="hv-conn-line" x1="325" y1="175" x2="405" y2="115" />
+<line class="hv-conn-line" x1="195" y1="345" x2="115" y2="405" />
+<line class="hv-conn-line" x1="325" y1="345" x2="405" y2="405" />
+</g>
+<circle class="hv-travel-dot hv-dot-tl" r="3" fill="#6D4FC9" />
+<circle class="hv-travel-dot hv-dot-tr" r="3" fill="#6D4FC9" />
+<circle class="hv-travel-dot hv-dot-bl" r="3" fill="#F2B84B" />
+<circle class="hv-travel-dot hv-dot-br" r="3" fill="#F2B84B" />
+<path class="hv-flight-arc" d="M 115 115 Q 260 25 405 115" fill="none" stroke="#B8A5E8" stroke-width="1.4" stroke-dasharray="4 5" opacity="0.45" />
+<g class="hv-orbit-plane">
+<path d="M 0 -6 L 12 0 L 0 6 L 3 0 Z" fill="#5336A8" />
+<polygon points="0,-6 5,0 0,0" fill="#6D4FC9" />
+</g>
+</g>
+<ellipse class="hv-phone-shadow" cx="260" cy="445" rx="72" ry="10" fill="url(#hv-ground-shadow)" />
+<g class="hv-phone-group">
+<rect class="hv-phone-bezel" x="175" y="95" width="170" height="330" rx="36" ry="36" fill="#1D1533" stroke="#2B1B54" stroke-width="1.5" />
+<rect class="hv-phone-screen" x="183" y="103" width="154" height="314" rx="28" ry="28" fill="url(#hv-screen-grad)" />
+<rect class="hv-phone-notch" x="238" y="112" width="44" height="4.5" rx="2.25" fill="#1D1533" opacity="0.6" />
+<g class="hv-screen-slide" ng-class="{'is-active': activeService === 'recharge'}" data-service="recharge">
+<circle cx="260" cy="225" r="36" fill="#EDE7F9" stroke="#5336A8" stroke-width="1.5" />
+<rect x="250" y="207" width="20" height="34" rx="4" fill="none" stroke="#5336A8" stroke-width="1.5" />
+<line x1="257" y1="235" x2="263" y2="235" stroke="#5336A8" stroke-width="1.5" />
+<path d="M 244 216 A 5 5 0 0 1 244 226" fill="none" stroke="#B8A5E8" stroke-width="1.4" stroke-linecap="round" />
+<path d="M 276 216 A 5 5 0 0 0 276 226" fill="none" stroke="#B8A5E8" stroke-width="1.4" stroke-linecap="round" />
+<polygon points="261,213 255,225 260,225 259,233 266,222 261,222" fill="#F2B84B" stroke="#D99B26" stroke-width="0.8" />
+<text class="hv-screen-title" x="260" y="285" text-anchor="middle" font-family="var(--font-heading, sans-serif)" font-size="13" font-weight="600" fill="#1D1533">Recharge</text>
+<rect class="hv-progress-bg" x="215" y="305" width="90" height="4" rx="2" fill="#E2D9F3" />
+<rect class="hv-progress-fill" x="215" y="305" width="0" height="4" rx="2" fill="#5336A8" />
+<g class="hv-check-badge" transform="translate(315, 307)">
+<circle cx="0" cy="0" r="6" fill="#5336A8" />
+<path d="M -2.5 0 L -0.5 2 L 3 -2" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<g class="hv-screen-slide" ng-class="{'is-active': activeService === 'bills'}" data-service="bills">
+<circle cx="260" cy="225" r="36" fill="#EDE7F9" stroke="#5336A8" stroke-width="1.5" />
+<path d="M 248 209 L 272 209 L 272 233 L 269 230 L 266 233 L 263 230 L 260 233 L 257 230 L 254 233 L 251 230 L 248 233 Z" fill="#FFFFFF" stroke="#5336A8" stroke-width="1.5" />
+<line x1="252" y1="215" x2="268" y2="215" stroke="#B8A5E8" stroke-width="1.5" stroke-linecap="round" />
+<line x1="252" y1="220" x2="264" y2="220" stroke="#B8A5E8" stroke-width="1.5" stroke-linecap="round" />
+<line x1="252" y1="225" x2="260" y2="225" stroke="#B8A5E8" stroke-width="1.5" stroke-linecap="round" />
+<circle cx="269" cy="229" r="7" fill="#F2B84B" stroke="#D99B26" stroke-width="1.2" />
+<text x="269" y="232" text-anchor="middle" font-size="8" font-weight="700" fill="#2B1B54">₹</text>
+<text class="hv-screen-title" x="260" y="285" text-anchor="middle" font-family="var(--font-heading, sans-serif)" font-size="13" font-weight="600" fill="#1D1533">Bill payment</text>
+<rect class="hv-progress-bg" x="215" y="305" width="90" height="4" rx="2" fill="#E2D9F3" />
+<rect class="hv-progress-fill" x="215" y="305" width="0" height="4" rx="2" fill="#5336A8" />
+<g class="hv-check-badge" transform="translate(315, 307)">
+<circle cx="0" cy="0" r="6" fill="#5336A8" />
+<path d="M -2.5 0 L -0.5 2 L 3 -2" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<g class="hv-screen-slide" ng-class="{'is-active': activeService === 'travel'}" data-service="travel">
+<circle cx="260" cy="225" r="36" fill="#EDE7F9" stroke="#5336A8" stroke-width="1.5" />
+<path d="M 248 235 Q 255 220 262 232" fill="none" stroke="#B8A5E8" stroke-width="1.4" stroke-dasharray="2 3" />
+<path d="M 264 227 C 264 223 269 223 269 227 C 269 231 266.5 234 266.5 234 C 266.5 234 264 231 264 227 Z" fill="#F2B84B" stroke="#D99B26" stroke-width="0.8" />
+<polygon points="248,211 270,220 256,224" fill="#5336A8" />
+<polygon points="248,211 256,224 252,223" fill="#6D4FC9" />
+<text class="hv-screen-title" x="260" y="285" text-anchor="middle" font-family="var(--font-heading, sans-serif)" font-size="13" font-weight="600" fill="#1D1533">Trip</text>
+<rect class="hv-progress-bg" x="215" y="305" width="90" height="4" rx="2" fill="#E2D9F3" />
+<rect class="hv-progress-fill" x="215" y="305" width="0" height="4" rx="2" fill="#5336A8" />
+<g class="hv-check-badge" transform="translate(315, 307)">
+<circle cx="0" cy="0" r="6" fill="#5336A8" />
+<path d="M -2.5 0 L -0.5 2 L 3 -2" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<g class="hv-screen-slide" ng-class="{'is-active': activeService === 'gift'}" data-service="gift">
+<circle cx="260" cy="225" r="36" fill="#EDE7F9" stroke="#5336A8" stroke-width="1.5" />
+<g transform="translate(260, 222) rotate(8)">
+<rect x="-16" y="-11" width="32" height="22" rx="3.5" fill="#FFFFFF" stroke="#5336A8" stroke-width="1.5" />
+<line x1="-16" y1="0" x2="16" y2="0" stroke="#5336A8" stroke-width="1.5" />
+<line x1="0" y1="-11" x2="0" y2="11" stroke="#5336A8" stroke-width="1.5" />
+<path d="M -4 -13 Q 0 -10 0 -11 Q 0 -10 4 -13" fill="none" stroke="#6D4FC9" stroke-width="1.4" stroke-linecap="round" />
+</g>
+<path d="M 276 211 Q 278 211 278 209 Q 278 211 280 211 Q 278 211 278 213 Q 278 211 276 211 Z" fill="#F2B84B" />
+<path d="M 244 231 Q 246 231 246 229 Q 246 231 248 231 Q 246 231 246 233 Q 246 231 244 231 Z" fill="#F2B84B" />
+<text class="hv-screen-title" x="260" y="285" text-anchor="middle" font-family="var(--font-heading, sans-serif)" font-size="13" font-weight="600" fill="#1D1533">Gift card</text>
+<rect class="hv-progress-bg" x="215" y="305" width="90" height="4" rx="2" fill="#E2D9F3" />
+<rect class="hv-progress-fill" x="215" y="305" width="0" height="4" rx="2" fill="#5336A8" />
+<g class="hv-check-badge" transform="translate(315, 307)">
+<circle cx="0" cy="0" r="6" fill="#5336A8" />
+<path d="M -2.5 0 L -0.5 2 L 3 -2" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+</g>
+<g class="hv-tiles-group">
+<a href="#/travel" class="hv-tile-link" aria-label="Travel: view travel services" ng-mouseenter="onTileHover('travel')" ng-mouseleave="onTileLeave()" ng-focus="onTileHover('travel')" ng-blur="onTileLeave()">
+<g transform="translate(67, 67)">
+<g class="hv-satellite-tile hv-tile-travel">
+<rect x="0" y="0" width="96" height="96" rx="22" ry="22" fill="#FFFFFF" stroke="#E5DEF5" stroke-width="1" filter="url(#hv-tile-shadow)" />
+<path d="M 26 50 Q 38 34 50 46" fill="none" stroke="#C4B5FD" stroke-width="1.4" stroke-dasharray="2 3" />
+<path d="M 52 42 C 52 38 57 38 57 42 C 57 46 54.5 49 54.5 49 C 54.5 49 52 46 52 42 Z" fill="#F2B84B" stroke="#D99B26" stroke-width="0.8" />
+<polygon points="26,30 52,39 36,44" fill="#5336A8" />
+<polygon points="26,30 36,44 32,43" fill="#6D4FC9" />
+<text x="48" y="78" text-anchor="middle" font-family="var(--font-heading, sans-serif)" font-size="12" font-weight="600" fill="#1D1533">Travel</text>
+</g>
+</g>
+</a>
+<a href="#/gift-cards" class="hv-tile-link" aria-label="Gift Cards: view gift card services" ng-mouseenter="onTileHover('gift')" ng-mouseleave="onTileLeave()" ng-focus="onTileHover('gift')" ng-blur="onTileLeave()">
+<g transform="translate(357, 67)">
+<g class="hv-satellite-tile hv-tile-gift">
+<rect x="0" y="0" width="96" height="96" rx="22" ry="22" fill="#FFFFFF" stroke="#E5DEF5" stroke-width="1" filter="url(#hv-tile-shadow)" />
+<g transform="translate(48, 42) rotate(8)">
+<rect x="-18" y="-12" width="36" height="24" rx="4" fill="#F8F6FF" stroke="#5336A8" stroke-width="1.5" />
+<line x1="-18" y1="0" x2="18" y2="0" stroke="#5336A8" stroke-width="1.5" />
+<line x1="0" y1="-12" x2="0" y2="12" stroke="#5336A8" stroke-width="1.5" />
+<path d="M -5 -15 Q 0 -11 0 -12 Q 0 -11 5 -15" fill="none" stroke="#6D4FC9" stroke-width="1.5" stroke-linecap="round" />
+</g>
+<path class="hv-sparkle" d="M 68 28 Q 70 28 70 26 Q 70 28 72 28 Q 70 28 70 30 Q 70 28 68 28 Z" fill="#F2B84B" />
+<path class="hv-sparkle" d="M 26 52 Q 28 52 28 50 Q 28 52 30 52 Q 28 52 28 54 Q 28 52 26 52 Z" fill="#F2B84B" />
+<text x="48" y="78" text-anchor="middle" font-family="var(--font-heading, sans-serif)" font-size="12" font-weight="600" fill="#1D1533">Gift Cards</text>
+</g>
+</g>
+</a>
+<a href="#services" ng-click="scrollToAnchor('services', $event)" class="hv-tile-link" aria-label="Recharge: view recharge services" ng-mouseenter="onTileHover('recharge')" ng-mouseleave="onTileLeave()" ng-focus="onTileHover('recharge')" ng-blur="onTileLeave()">
+<g transform="translate(67, 357)">
+<g class="hv-satellite-tile hv-tile-recharge">
+<rect x="0" y="0" width="96" height="96" rx="22" ry="22" fill="#FFFFFF" stroke="#E5DEF5" stroke-width="1" filter="url(#hv-tile-shadow)" />
+<rect x="38" y="27" width="20" height="30" rx="3.5" fill="none" stroke="#5336A8" stroke-width="1.5" />
+<line x1="45" y1="52" x2="51" y2="52" stroke="#5336A8" stroke-width="1.5" />
+<path class="hv-signal-arc" d="M 32 30 A 6 6 0 0 1 32 38" fill="none" stroke="#B8A5E8" stroke-width="1.4" stroke-linecap="round" />
+<path class="hv-signal-arc" d="M 64 30 A 6 6 0 0 0 64 38" fill="none" stroke="#B8A5E8" stroke-width="1.4" stroke-linecap="round" />
+<polygon class="hv-bolt-anim" points="48,34 42,45 48,45 46,52 54,41 48,41" fill="#F2B84B" stroke="#D99B26" stroke-width="0.8" />
+<text x="48" y="78" text-anchor="middle" font-family="var(--font-heading, sans-serif)" font-size="12" font-weight="600" fill="#1D1533">Recharge</text>
+</g>
+</g>
+</a>
+<a href="#services" ng-click="scrollToAnchor('services', $event)" class="hv-tile-link" aria-label="Bill Payments: view bill payment services" ng-mouseenter="onTileHover('bills')" ng-mouseleave="onTileLeave()" ng-focus="onTileHover('bills')" ng-blur="onTileLeave()">
+<g transform="translate(357, 357)">
+<g class="hv-satellite-tile hv-tile-bills">
+<rect x="0" y="0" width="96" height="96" rx="22" ry="22" fill="#FFFFFF" stroke="#E5DEF5" stroke-width="1" filter="url(#hv-tile-shadow)" />
+<path d="M 35 26 L 57 26 L 57 52 L 54 49 L 51 52 L 48 49 L 45 52 L 42 49 L 39 52 L 36 49 L 33 52 L 35 52 Z" fill="#F8F6FF" stroke="#5336A8" stroke-width="1.5" />
+<line x1="39" y1="32" x2="53" y2="32" stroke="#B8A5E8" stroke-width="1.5" stroke-linecap="round" />
+<line x1="39" y1="37" x2="49" y2="37" stroke="#B8A5E8" stroke-width="1.5" stroke-linecap="round" />
+<line x1="39" y1="42" x2="45" y2="42" stroke="#B8A5E8" stroke-width="1.5" stroke-linecap="round" />
+<g class="hv-coin-anim" transform="translate(56, 44)">
+<circle cx="0" cy="0" r="8" fill="#F2B84B" stroke="#D99B26" stroke-width="1.2" />
+<text x="0" y="3" text-anchor="middle" font-size="9" font-weight="800" fill="#2B1B54">₹</text>
+</g>
+<text x="48" y="78" text-anchor="middle" font-family="var(--font-heading, sans-serif)" font-size="12" font-weight="600" fill="#1D1533">Bill Payments</text>
+</g>
+</g>
+</a>
+</g>
+</svg>
 </div>
     </div>
+    </div>
   </div>
 </section>
 
 <!-- ==========================================================================
-     2. SERVICES SECTION (6-Card Animated Grid: 3x2 Desktop, 2x3 Tablet, 1x6 Mobile)
+     2. SERVICES SECTION (10 Total: 8 Existing + Travel + Gift Cards)
      ========================================================================== -->
-<section
-  id="services"
-  class="services-section"
-  aria-labelledby="services-heading"
-  ng-controller="ServicesGridController"
->
-  <!-- Floating blurred ambient shapes behind section -->
-  <div class="services-ambient-bg" aria-hidden="true">
-    <div class="services-floating-orb orb-1"></div>
-    <div class="services-floating-orb orb-2"></div>
-  </div>
-
-  <div class="container relative-z">
-    <!-- Centered Section Header -->
-    <div class="services-section-header reveal-on-scroll">
-      <span class="services-eyebrow">OUR SOLUTIONS</span>
-      <h2 id="services-heading" class="services-title">
-        Fintech Services Built to Scale With You
-      </h2>
-      <p class="services-subheading">
-        Launch, connect and grow with a single platform of payment, verification and banking services, delivered through secure and well-documented APIs.
-      </p>
+<section id="services" class="services-section" aria-labelledby="services-heading" ng-controller="ServicesGridController">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">OUR SERVICES</span>
+      <h2 id="services-heading" class="section-title">Everything your counter can offer</h2>
+      <p class="section-subtitle">From everyday bills to dream holidays and thoughtful gifts.</p>
     </div>
 
-    <!-- 6-Card Animated Equal-Height Grid -->
-    <ul
-      id="services-grid-list"
-      class="services-grid"
-      ng-class="{'js-ready': isJsReady, 'is-in-view': isInView, 'has-hover': hoveredIndex !== null}"
-      role="list"
-      aria-label="Fintech services catalog"
-    >
-      <li
-        ng-repeat="service in services track by service.id"
-        class="service-card-item"
-        ng-class="{'is-card-dimmed': hoveredIndex !== null && hoveredIndex !== $index}"
-        ng-mouseenter="setCardHover($index)"
-        ng-mouseleave="clearCardHover()"
-        ng-mousemove="onCardMouseMove($event)"
+    <!-- 10-Card Responsive Grid (All Equal Size, Same UI & Typography) -->
+    <div class="services-grid-wrapper">
+      <div
+        ng-repeat="service in services"
+        class="service-grid-card-wrap"
       >
-        <div class="service-grid-card">
-          <!-- Top 4px colored gradient strip wipes in -->
-          <div
-            class="service-top-strip"
-            ng-style="{'background': service.accentGradient}"
-            aria-hidden="true"
-          ></div>
+        <div class="service-grid-card" ng-click="onServiceClick(service, $event)">
+          <div class="service-card-top">
+            <div class="service-icon-box" ng-bind-html="service.iconSvg"></div>
+          </div>
 
-          <!-- Card Content Body -->
-          <div class="service-card-body">
-            <!-- Icon Tile with gentle idle float & hover rotate -->
-            <div
-              class="service-icon-tile"
-              ng-style="{'background': service.accentGradient}"
-              ng-bind-html="service.iconSvg"
-              aria-hidden="true"
-            ></div>
+          <h3 class="service-card-title">{{service.title}}</h3>
+          <p class="service-card-tagline">{{service.tagline}}</p>
+          <p class="service-card-desc">{{service.description}}</p>
 
-            <!-- Title -->
-            <h3 class="service-card-title">{{service.title}}</h3>
-
-            <!-- Accent Underline Bar grows from 0 to full width -->
-            <div
-              class="service-title-bar"
-              ng-style="{'background': service.accentGradient}"
-              aria-hidden="true"
-            ></div>
-
-            <!-- Description (3 lines max) -->
-            <p class="service-card-desc">{{service.description}}</p>
-
-            <!-- Thin Divider -->
-            <div class="service-card-divider" aria-hidden="true"></div>
-
-            <!-- 2-Column Stat Row -->
-            <div class="service-stats-row" aria-label="Service highlights">
-              <div class="service-stat-col">
-                <span class="service-stat-val">{{service.stat1.value}}</span>
-                <span class="service-stat-lbl">{{service.stat1.label}}</span>
-              </div>
-              <div class="service-stat-col">
-                <span class="service-stat-val">{{service.stat2.value}}</span>
-                <span class="service-stat-lbl">{{service.stat2.label}}</span>
-              </div>
+          <div class="service-card-stats">
+            <div class="service-stat-col">
+              <span class="service-stat-label">{{service.stat1.label}}</span>
+              <strong class="service-stat-value">{{service.stat1.value}}</strong>
             </div>
-
-            <!-- Learn More Stretched Link (whole card clickable via ::after) -->
-            <div class="service-card-action">
-              <a
-                href="#contact"
-                class="service-learn-more-link"
-                ng-click="onServiceClick(service, $event)"
-                aria-label="Learn more about {{service.title}} and request a callback"
-              >
-                <span>Learn more</span>
-                <svg
-                  class="learn-more-arrow"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
+            <div class="service-stat-col service-stat-right">
+              <span class="service-stat-label">{{service.stat2.label}}</span>
+              <strong class="service-stat-value">{{service.stat2.value}}</strong>
             </div>
           </div>
+
+          <div class="service-card-action">
+            <button type="button" class="btn btn-secondary btn-sm service-action-btn">
+              Enquire Now &rarr;
+            </button>
+          </div>
         </div>
-      </li>
-    </ul>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ==========================================================================
-     BILL PAYMENTS SECTION (Collect every bill from a single counter)
-     Placed directly between Services and Why Goyal Traders (#why-partner)
+     3. BILL PAYMENTS TILES SECTION
      ========================================================================== -->
 <section id="bill-payments" class="bill-payments-section" aria-labelledby="bill-heading">
   <div class="container relative-z">
-    <div class="bill-payments-grid">
-      <!-- Left Column: Content & Features -->
-      <div class="bill-content-col">
-        <!-- Tag Pill -->
-        <span class="bill-tag-pill">
-          <span class="bill-tag-dot" aria-hidden="true"></span>
-          <span>BILL PAYMENTS</span>
-        </span>
-
-        <!-- Heading -->
-        <div class="bill-heading-mask">
-          <h2 id="bill-heading" class="bill-heading">
-            Collect every bill from a single counter
-          </h2>
-        </div>
-
-        <!-- 56px by 4px Gradient Bar -->
-        <div class="bill-underline-bar" aria-hidden="true"></div>
-
-        <!-- Paragraph -->
-        <p class="bill-paragraph">
-          Let customers pay their everyday bills at your shop. Fetch the bill, take the payment and hand over a receipt in moments, while you earn a commission on every completed transaction.
-        </p>
-
-        <!-- Three Tick Bullets -->
-        <ul class="bill-bullets-list">
-          <li class="bill-bullet-item">
-            <span class="bill-bullet-check" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path class="bill-tick-path" d="m5 12 5 5L20 7" />
-              </svg>
-            </span>
-            <span>Fetch the bill details before you collect payment</span>
-          </li>
-          <li class="bill-bullet-item">
-            <span class="bill-bullet-check" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path class="bill-tick-path" d="m5 12 5 5L20 7" />
-              </svg>
-            </span>
-            <span>Instant status and a printable receipt</span>
-          </li>
-          <li class="bill-bullet-item">
-            <span class="bill-bullet-check" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path class="bill-tick-path" d="m5 12 5 5L20 7" />
-              </svg>
-            </span>
-            <span>Paid from your Goyal Traders wallet</span>
-          </li>
-        </ul>
-
-        <!-- Action Button -->
-        <a ng-click="scrollToAnchor('hero', $event)" href="#hero" class="bill-cta-btn">
-          <span>Start Collecting Payments</span>
-          <span class="btn-arrow-icon" aria-hidden="true">&rarr;</span>
-        </a>
-      </div>
-
-      <!-- Right Column: 4-Column Dense Tile Grid -->
-      <div class="bill-tiles-grid-wrap">
-        <ul class="bill-tiles-grid" role="list" aria-label="Supported bill payment categories">
-        <li class="bill-tile" style="--tile-delay: 200ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-          <span class="bill-tile-label">Electricity</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 255ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 0 1-11.95 4.95"/></svg></span>
-          <span class="bill-tile-label">Water</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 310ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
-          <span class="bill-tile-label">Gas</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 365ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.66 3.13 3 7 3s7-1.34 7-3V5"/><path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3"/></svg></span>
-          <span class="bill-tile-label">LPG Gas</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 255ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span>
-          <span class="bill-tile-label">Mobile Prepaid</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 310ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="12" height="18" x="2" y="3" rx="2"/><path d="M18 9a4 4 0 0 1 0 6"/><path d="M21 6a8 8 0 0 1 0 12"/></svg></span>
-          <span class="bill-tile-label">Mobile Postpaid</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 365ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg></span>
-          <span class="bill-tile-label">DTH</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 420ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-          <span class="bill-tile-label">Cable TV</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 310ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/></svg></span>
-          <span class="bill-tile-label">Broadband</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 365ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-          <span class="bill-tile-label">Landline Postpaid</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 420ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
-          <span class="bill-tile-label">FASTag</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 475ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
-          <span class="bill-tile-label">Municipal Taxes</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 365ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span>
-          <span class="bill-tile-label">Municipal Services</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 420ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
-          <span class="bill-tile-label">Education Fees</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 475ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 8-4 8 4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M14 22v-4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v4"/><path d="M18 5v17"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/></svg></span>
-          <span class="bill-tile-label">School Fees</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 530ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span>
-          <span class="bill-tile-label">Life Insurance</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 420ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg></span>
-          <span class="bill-tile-label">Health Insurance</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 475ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <span class="bill-tile-label">General Insurance</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 530ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span>
-          <span class="bill-tile-label">Insurance Renewals</span>
-        </li>
-        <li class="bill-tile" style="--tile-delay: 585ms;" tabindex="-1">
-          <span class="bill-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></span>
-          <span class="bill-tile-label">Wallet Top-up</span>
-        </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==========================================================================
-     STATISTICS PANEL SECTION (Floating Neumorphic Brand-Red Panel)
-     ========================================================================== -->
-<section
-  id="stats"
-  class="stat-panel-section"
-  aria-label="Goyal Traders at a glance"
-  ng-controller="StatsController"
-  ng-class="{'is-in-view': isInView}"
->
-  <div class="container">
-    <div class="stat-panel">
-      <!-- 3px top accent line in brand gradient (draws from center outwards) -->
-      <div class="stat-top-accent" aria-hidden="true"></div>
-
-      <!-- Faint dotted pattern background -->
-      <div class="stat-dots-pattern" aria-hidden="true"></div>
-
-      <!-- Idle slow shine streak -->
-      <div class="stat-panel-shine" aria-hidden="true"></div>
-
-      <!-- Faint circular 'T' ring watermark from logo -->
-      <svg class="stat-watermark" viewBox="0 0 200 200" aria-hidden="true">
-        <circle cx="100" cy="100" r="85" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="6 6"/>
-        <circle cx="100" cy="100" r="68" fill="none" stroke="currentColor" stroke-width="2"/>
-        <circle cx="100" cy="100" r="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <path d="M74 76h52M100 76v52" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
-      </svg>
-
-      <!-- Semantic DL list for Stats -->
-      <dl class="stat-grid" ng-class="'stat-cols-' + stats.length">
-        <div
-          ng-repeat="stat in stats track by stat.id"
-          class="stat-cell"
-          ng-style="{'--cell-delay': ($index * 120) + 'ms'}"
-        >
-          <!-- 44px circular icon badge with thin SVG ring -->
-          <div class="stat-badge-wrap">
-            <div class="stat-icon-badge">
-              <svg class="stat-ring-svg" viewBox="0 0 44 44" aria-hidden="true">
-                <circle class="stat-ring-circle" cx="22" cy="22" r="20" fill="none"/>
-              </svg>
-              <!-- layers icon -->
-              <svg ng-if="stat.icon === 'layers'" class="lucide-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
-                <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/>
-                <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
-              </svg>
-              <!-- receipt icon -->
-              <svg ng-if="stat.icon === 'receipt'" class="lucide-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>
-                <path d="M16 8h-8"/>
-                <path d="M16 12h-8"/>
-                <path d="M16 16h-8"/>
-              </svg>
-              <!-- network icon -->
-              <svg ng-if="stat.icon === 'network'" class="lucide-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="16" y="16" width="6" height="6" rx="1"/>
-                <rect x="2" y="16" width="6" height="6" rx="1"/>
-                <rect x="9" y="2" width="6" height="6" rx="1"/>
-                <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/>
-                <path d="M12 12V8"/>
-              </svg>
-              <!-- wallet icon -->
-              <svg ng-if="stat.icon === 'wallet'" class="lucide-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
-                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
-              </svg>
-              <!-- users icon (optional) -->
-              <svg ng-if="stat.icon === 'users'" class="lucide-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
-              <!-- activity icon (optional) -->
-              <svg ng-if="stat.icon === 'activity'" class="lucide-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-              </svg>
-              <!-- map-pin icon (optional) -->
-              <svg ng-if="stat.icon === 'map-pin'" class="lucide-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/>
-                <circle cx="12" cy="10" r="2.5"/>
-              </svg>
-              <!-- calendar icon (optional) -->
-              <svg ng-if="stat.icon === 'calendar'" class="lucide-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                <line x1="16" y1="2" x2="16" y2="6"/>
-                <line x1="8" y1="2" x2="8" y2="6"/>
-                <line x1="3" y1="10" x2="21" y2="10"/>
-              </svg>
-              <!-- clock icon (optional) -->
-              <svg ng-if="stat.icon === 'clock'" class="lucide-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/>
-                <polyline points="12 6 12 12 16 14"/>
-              </svg>
-            </div>
-          </div>
-
-          <!-- Number with text gradient -->
-          <dd class="stat-metric-wrap">
-            <span class="sr-only">{{stat.finalAriaText}}</span>
-            <span class="stat-number-display" aria-hidden="true">
-              <span class="stat-number">{{stat.displayValue}}</span>
-              <span ng-if="stat.suffix" class="stat-suffix">{{stat.suffix}}</span>
-            </span>
-          </dd>
-
-          <!-- Label -->
-          <dt class="stat-label">{{stat.label}}</dt>
-
-          <!-- Description -->
-          <dd class="stat-desc">{{stat.text}}</dd>
-
-          <!-- Vertical divider between cells -->
-          <div ng-if="!$last" class="stat-divider" aria-hidden="true"></div>
-        </div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<!-- ==========================================================================
-     3. WHY PARTNER WITH US SECTION (NEW)
-     ========================================================================== -->
-<section id="why-partner" class="why-partner-section" aria-labelledby="why-heading">
-  <div class="container">
-    <div class="section-header-centered reveal-on-scroll">
-      <span class="section-eyebrow">WHY GOYAL TRADERS</span>
-      <h2 id="why-heading" class="section-title">Everything a partner needs, in one place</h2>
+    <div class="section-header" style="margin-bottom: 40px;">
+      <span class="section-eyebrow">BILL PAYMENTS</span>
+      <h2 id="bill-heading" class="section-title">Every everyday bill, one friendly counter</h2>
       <p class="section-subtitle">
-        Add more services to your counter or network without managing many different providers.
+        Let customers pay their utility and municipal dues right at your shop. Fetch bill details in real time, process instant settlements, and provide immediate digital confirmation.
       </p>
     </div>
+    <div class="bill-payments-layout">
+      <!-- Left Content -->
+      <div class="bill-left-col">
 
-    <div class="why-partner-layout">
-      <!-- 6 Minimal Feature Tiles (3x2 Grid) -->
-      <div class="why-partner-grid">
-        <!-- Tile 1: Layers -->
-        <div class="why-tile reveal-on-scroll">
-          <div class="why-tile-icon-wrap" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 2 7 12 12 22 7 12 2" />
-              <polyline points="2 17 12 22 22 17" />
-              <polyline points="2 12 12 17 22 12" />
-            </svg>
-          </div>
-          <h3 class="why-tile-title">Many Services, One Platform</h3>
-          <p class="why-tile-desc">Recharges, bill payments and insurance premiums from a single login.</p>
-        </div>
+        <ul class="bill-feature-list">
+          <li>
+            <span class="bill-list-check" aria-hidden="true">&#10003;</span>
+            <span>Fetch verified consumer bill details before collecting payment</span>
+          </li>
+          <li>
+            <span class="bill-list-check" aria-hidden="true">&#10003;</span>
+            <span>Instant settlement notifications and printable transaction slips</span>
+          </li>
+          <li>
+            <span class="bill-list-check" aria-hidden="true">&#10003;</span>
+            <span>Funded securely from your unified Lavira working wallet</span>
+          </li>
+        </ul>
 
-        <!-- Tile 2: BadgePercent -->
-        <div class="why-tile reveal-on-scroll" style="transition-delay: 80ms;">
-          <div class="why-tile-icon-wrap" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m3.85 8.62 4.9-4.9a2.5 2.5 0 0 1 3.54 0l4.9 4.9a2.5 2.5 0 0 1 0 3.54l-4.9 4.9a2.5 2.5 0 0 1-3.54 0l-4.9-4.9a2.5 2.5 0 0 1 0-3.54z" />
-              <line x1="9" y1="15" x2="15" y2="9" />
-              <circle cx="9.5" cy="9.5" r="1" fill="currentColor" />
-              <circle cx="14.5" cy="14.5" r="1" fill="currentColor" />
-            </svg>
-          </div>
-          <h3 class="why-tile-title">Commission On Every Transaction</h3>
-          <p class="why-tile-desc">Earn on each completed transaction. Plans are shared during onboarding.</p>
-        </div>
-
-        <!-- Tile 3: Wallet -->
-        <div class="why-tile reveal-on-scroll" style="transition-delay: 160ms;">
-          <div class="why-tile-icon-wrap" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
-              <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
-            </svg>
-          </div>
-          <h3 class="why-tile-title">Simple Wallet-Based Working</h3>
-          <p class="why-tile-desc">Top up your wallet and serve customers instantly.</p>
-        </div>
-
-        <!-- Tile 4: FileCheck -->
-        <div class="why-tile reveal-on-scroll" style="transition-delay: 240ms;">
-          <div class="why-tile-icon-wrap" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-              <polyline points="14 2 14 8 20 8" />
-              <path d="m9 15 2 2 4-4" />
-            </svg>
-          </div>
-          <h3 class="why-tile-title">Easy Digital Onboarding</h3>
-          <p class="why-tile-desc">Share your details and KYC documents online, with guidance from our team.</p>
-        </div>
-
-        <!-- Tile 5: BarChart3 -->
-        <div class="why-tile reveal-on-scroll" style="transition-delay: 320ms;">
-          <div class="why-tile-icon-wrap" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="20" x2="18" y2="10" />
-              <line x1="12" y1="20" x2="12" y2="4" />
-              <line x1="6" y1="20" x2="6" y2="14" />
-            </svg>
-          </div>
-          <h3 class="why-tile-title">Clear Reports</h3>
-          <p class="why-tile-desc">See your transactions, commissions and balances in your dashboard.</p>
-        </div>
-
-        <!-- Tile 6: Headset -->
-        <div class="why-tile reveal-on-scroll" style="transition-delay: 400ms;">
-          <div class="why-tile-icon-wrap" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" />
-              <path d="M21 16v2a4 4 0 0 1-4 4h-5" />
-            </svg>
-          </div>
-          <h3 class="why-tile-title">Support When You Need It</h3>
-          <p class="why-tile-desc">A dedicated team to help with onboarding, queries and failed transactions.</p>
+        <div style="margin-top: 24px;">
+          <a ng-click="scrollToAnchor('contact', $event)" href="#contact" class="btn btn-primary">
+            Start Collecting Payments &rarr;
+          </a>
         </div>
       </div>
 
-                  <!-- Service Orbit Animation Component (Replaces Shop Counter SVG) -->
-      <div class="why-illustration-wrap reveal-on-scroll" style="transition-delay: 200ms;">
-        <!-- Visually Hidden Accessible Text Description -->
-        <p class="sr-only">
-          Mobile recharge, bill payments, insurance, wallet, DTH, electricity, FASTag, gas and water, school fees and broadband services on one platform.
-        </p>
-
-        <div id="service-orbit" class="service-orbit-container" aria-hidden="true">
-          <!-- Soft Background Radial Aura -->
-          <div class="orbit-bg-gradient"></div>
-
-          <!-- SVG Layer: Dotted Pattern Grid, Orbit Rings & Connector Lines -->
-          <svg class="orbit-canvas-bg" viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <!-- Faint 6% opacity dotted grid -->
-              <pattern id="orbit-dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-                <circle cx="2" cy="2" r="1" fill="#EA580C" opacity="0.06" />
-              </pattern>
-              <!-- Pale background circle gradient -->
-              <radialGradient id="orbit-pale-circle" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#FFEBEA" stop-opacity="0.65" />
-                <stop offset="65%" stop-color="#FFF4ED" stop-opacity="0.35" />
-                <stop offset="100%" stop-color="#FFF4ED" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-
-            <!-- Large Pale Background Circle with Dotted Pattern -->
-            <circle cx="240" cy="240" r="215" fill="url(#orbit-pale-circle)" />
-            <circle cx="240" cy="240" r="215" fill="url(#orbit-dot-grid)" />
-
-            <!-- Concentric Dashed Orbit Rings -->
-            <!-- Inner Ring: 130px radius, 25% opacity, dashed 1px -->
-            <circle cx="240" cy="240" r="100" stroke="#EA580C" stroke-opacity="0.25" stroke-dasharray="4 6" stroke-width="1" />
-            <!-- Outer Ring: 195px radius, 15% opacity, dashed 1px -->
-            <circle cx="240" cy="240" r="156" stroke="#EA580C" stroke-opacity="0.15" stroke-dasharray="4 8" stroke-width="1" />
-          </svg>
-
-          <!-- Parallax Layer: Decorative Sparkle Dots & Plus Signs -->
-          <div class="orbit-layer orbit-layer-sparkles">
-            <span class="orbit-sparkle" style="left: 12%; top: 22%; width: 5px; height: 5px; animation-delay: 0s;"></span>
-            <span class="orbit-sparkle" style="left: 82%; top: 18%; width: 4px; height: 4px; animation-delay: 1.2s;"></span>
-            <span class="orbit-sparkle" style="left: 88%; top: 72%; width: 6px; height: 6px; animation-delay: 2.5s;"></span>
-            <span class="orbit-sparkle" style="left: 18%; top: 82%; width: 4px; height: 4px; animation-delay: 1.8s;"></span>
-            <span class="orbit-sparkle" style="left: 48%; top: 8%; width: 5px; height: 5px; animation-delay: 3.1s;"></span>
-            <span class="orbit-sparkle" style="left: 54%; top: 92%; width: 4px; height: 4px; animation-delay: 0.8s;"></span>
-            <span class="orbit-sparkle" style="left: 28%; top: 40%; width: 3px; height: 3px; animation-delay: 2.0s;"></span>
-            <span class="orbit-sparkle" style="left: 74%; top: 45%; width: 4px; height: 4px; animation-delay: 3.5s;"></span>
-            <span class="orbit-plus" style="left: 16%; top: 62%;">+</span>
-            <span class="orbit-plus" style="left: 80%; top: 32%;">+</span>
-          </div>
-
-          <!-- Parallax Layer: Outer Orbit Ring (Counter-Clockwise 110s) -->
-          <div class="orbit-layer orbit-layer-outer">
-            <div class="orbit-ring-container orbit-ring-outer">
-              <!-- Outer Chip 1: DTH (a=0deg) -->
-              <div class="orbit-chip-anchor" style="--a: 0deg; --neg-a: 0deg; --r: var(--orbit-r-outer);">
-                <div class="orbit-chip-counter outer-counter">
-                  <div class="orbit-chip-bob bob-1">
-                    <div class="orbit-chip-pill chip-outer">
-                      <span class="orbit-chip-icon-box">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
-                      </span>
-                      <span class="orbit-chip-text">DTH</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Outer Chip 2: Electricity (a=60deg) -->
-              <div class="orbit-chip-anchor" style="--a: 60deg; --neg-a: -60deg; --r: var(--orbit-r-outer);">
-                <div class="orbit-chip-counter outer-counter">
-                  <div class="orbit-chip-bob bob-2">
-                    <div class="orbit-chip-pill chip-outer">
-                      <span class="orbit-chip-icon-box">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                      </span>
-                      <span class="orbit-chip-text">Electricity</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Outer Chip 3: FASTag (a=120deg) -->
-              <div class="orbit-chip-anchor" style="--a: 120deg; --neg-a: -120deg; --r: var(--orbit-r-outer);">
-                <div class="orbit-chip-counter outer-counter">
-                  <div class="orbit-chip-bob bob-3">
-                    <div class="orbit-chip-pill chip-outer">
-                      <span class="orbit-chip-icon-box">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
-                      </span>
-                      <span class="orbit-chip-text">FASTag</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Outer Chip 4: Gas & Water (a=180deg) -->
-              <div class="orbit-chip-anchor" style="--a: 180deg; --neg-a: -180deg; --r: var(--orbit-r-outer);">
-                <div class="orbit-chip-counter outer-counter">
-                  <div class="orbit-chip-bob bob-4">
-                    <div class="orbit-chip-pill chip-outer">
-                      <span class="orbit-chip-icon-box">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 0 1-11.95 4.95"/></svg>
-                      </span>
-                      <span class="orbit-chip-text">Gas &amp; Water</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Outer Chip 5: School Fees (a=240deg, hidden on mobile) -->
-              <div class="orbit-chip-anchor chip-hide-mobile" style="--a: 240deg; --neg-a: -240deg; --r: var(--orbit-r-outer);">
-                <div class="orbit-chip-counter outer-counter">
-                  <div class="orbit-chip-bob bob-5">
-                    <div class="orbit-chip-pill chip-outer">
-                      <span class="orbit-chip-icon-box">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                      </span>
-                      <span class="orbit-chip-text">School Fees</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Outer Chip 6: Broadband (a=300deg, hidden on mobile) -->
-              <div class="orbit-chip-anchor chip-hide-mobile" style="--a: 300deg; --neg-a: -300deg; --r: var(--orbit-r-outer);">
-                <div class="orbit-chip-counter outer-counter">
-                  <div class="orbit-chip-bob bob-6">
-                    <div class="orbit-chip-pill chip-outer">
-                      <span class="orbit-chip-icon-box">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-                      </span>
-                      <span class="orbit-chip-text">Broadband</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Parallax Layer: Inner Orbit Ring (Clockwise 70s) & Connector Pulses -->
-          <div class="orbit-layer orbit-layer-inner">
-            <div class="orbit-ring-container orbit-ring-inner">
-              <!-- SVG Connector Lines from Hub to 4 Inner Chips with Travelling Dots -->
-              <svg class="orbit-connector-lines" viewBox="0 0 480 480">
-                <!-- Line 1: Angle 35deg -->
-                <line class="orbit-static-line" x1="282.6" y1="269.8" x2="321.9" y2="297.4" />
-                <line class="orbit-stream-line stream-1" x1="282.6" y1="269.8" x2="321.9" y2="297.4" />
-
-                <!-- Line 2: Angle 125deg -->
-                <line class="orbit-static-line" x1="210.2" y1="282.6" x2="182.6" y2="321.9" />
-                <line class="orbit-stream-line stream-2" x1="210.2" y1="282.6" x2="182.6" y2="321.9" />
-
-                <!-- Line 3: Angle 215deg -->
-                <line class="orbit-static-line" x1="197.4" y1="210.2" x2="158.1" y2="182.6" />
-                <line class="orbit-stream-line stream-3" x1="197.4" y1="210.2" x2="158.1" y2="182.6" />
-
-                <!-- Line 4: Angle 305deg -->
-                <line class="orbit-static-line" x1="269.8" y1="197.4" x2="297.4" y2="158.1" />
-                <line class="orbit-stream-line stream-4" x1="269.8" y1="197.4" x2="297.4" y2="158.1" />
+      <!-- Right Tiles Grid (20 items) -->
+      <div class="bill-right-col">
+        <div class="bill-tiles-grid">
+          <div class="bill-tile" ng-repeat="tile in billTiles track by tile.id">
+            <div class="bill-tile-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8"/>
               </svg>
+            </div>
+            <span class="bill-tile-label">{{tile.label}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-              <!-- Inner Chip 1: Mobile Recharge (a=35deg) -->
-              <div class="orbit-chip-anchor" style="--a: 35deg; --neg-a: -35deg; --r: var(--orbit-r-inner);">
-                <div class="orbit-chip-counter inner-counter">
-                  <div class="orbit-chip-bob bob-1">
-                    <div class="orbit-chip-pill chip-inner">
-                      <span class="orbit-chip-icon-box">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
-                      </span>
-                      <span class="orbit-chip-text">Mobile Recharge</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+<!-- ==========================================================================
+     3.5 MOBILE BRANDS SHOWCASE (Horizontal Scrolling Section)
+     ========================================================================== -->
+<section id="brands" class="brands-section" aria-labelledby="brands-heading">
+  <span id="mobile-brands" style="position: absolute; top: -80px; visibility: hidden;"></span>
+  <div class="container">
+    <div class="brands-header-row">
+      <div class="brands-header-text">
+        <span class="section-eyebrow">SMARTPHONE BRANDS</span>
+        <h2 id="brands-heading" class="section-title" style="margin-bottom: 8px;">Top Mobile Brands</h2>
+        <p class="section-subtitle" style="margin: 0;">
+          Explore leading smartphone brands supported across our partner counters for recharges, data packs, device warranties, and gift vouchers.
+        </p>
+      </div>
+      <div class="brands-scroll-controls" aria-label="Brands Carousel Controls">
+        <button type="button" class="brands-scroll-btn btn-prev" ng-click="scrollBrandsLeft()" aria-label="Scroll left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button type="button" class="brands-scroll-btn btn-next" ng-click="scrollBrandsRight()" aria-label="Scroll right">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
 
-              <!-- Inner Chip 2: Bill Payments (a=125deg) -->
-              <div class="orbit-chip-anchor" style="--a: 125deg; --neg-a: -125deg; --r: var(--orbit-r-inner);">
-                <div class="orbit-chip-counter inner-counter">
-                  <div class="orbit-chip-bob bob-2">
-                    <div class="orbit-chip-pill chip-inner">
-                      <span class="orbit-chip-icon-box">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v.5"/><path d="M12 6v.5"/></svg>
-                      </span>
-                      <span class="orbit-chip-text">Bill Payments</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+    <!-- Horizontal Scrolling Brands Track -->
+    <div class="brands-scroll-wrapper">
+      <div class="brands-scroll-track" id="brands-scroll-track" role="region" aria-label="Mobile Brands Showcase">
+        <div class="mobile-brand-card" ng-repeat="brand in mobileBrands track by brand.id">
+          <div class="brand-card-top">
+            <div class="brand-logo-badge" ng-style="{'background': brand.bgGradient, 'color': brand.textColor || '#ffffff'}">
+              <span ng-bind-html="brand.trustedSvg"></span>
+            </div>
+            <span class="brand-category-pill">{{brand.badge}}</span>
+          </div>
 
-              <!-- Inner Chip 3: Insurance (a=215deg) -->
-              <div class="orbit-chip-anchor" style="--a: 215deg; --neg-a: -215deg; --r: var(--orbit-r-inner);">
-                <div class="orbit-chip-counter inner-counter">
-                  <div class="orbit-chip-bob bob-3">
-                    <div class="orbit-chip-pill chip-inner">
-                      <span class="orbit-chip-icon-box">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-                      </span>
-                      <span class="orbit-chip-text">Insurance</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <div class="brand-card-body">
+            <h3 class="brand-card-name">{{brand.name}}</h3>
+            <p class="brand-card-tagline">{{brand.tagline}}</p>
 
-              <!-- Inner Chip 4: Wallet (a=305deg) -->
-              <div class="orbit-chip-anchor" style="--a: 305deg; --neg-a: -305deg; --r: var(--orbit-r-inner);">
-                <div class="orbit-chip-counter inner-counter">
-                  <div class="orbit-chip-bob bob-4">
-                    <div class="orbit-chip-pill chip-inner">
-                      <span class="orbit-chip-icon-box">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
-                      </span>
-                      <span class="orbit-chip-text">Wallet</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div class="brand-models-row">
+              <span class="brand-model-chip" ng-repeat="model in brand.popularModels">{{model}}</span>
+            </div>
+
+            <div class="brand-perks-box">
+              <span class="brand-perk-icon">&#10003;</span>
+              <span class="brand-perk-text">{{brand.perk}}</span>
             </div>
           </div>
 
-          <!-- Parallax Layer: Central Hub (30% Disc with Official Goyal Traders Circular Logo + Expanding Ripples) -->
-          <div class="orbit-layer orbit-layer-hub">
-            <div class="orbit-hub-disc">
-              <span class="orbit-ripple"></span>
-              <span class="orbit-ripple orbit-ripple-2"></span>
-              <div class="orbit-hub-badge">
-                <img src="images/goyal-traders-logo.png" alt="GOYAL TRADERS" class="orbit-hub-logo" width="68" height="68" />
-              </div>
-            </div>
+          <div class="brand-card-footer">
+            <a ng-click="scrollToAnchor('contact', $event)" href="#contact" class="brand-card-action">
+              <span>Connect for Offers</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Scroll hint for touch / mouse -->
+    <div class="brands-scroll-hint">
+      <span>Scroll or swipe horizontally to explore all brands</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
     </div>
   </div>
 </section>
 
-<!-- ==========================================================================
-     PARTNER TICKER / MARQUEE STRIP (Auto-scrolling Pill Chips)
-     Placement: Directly above Roles & Hierarchy section
-     ========================================================================== -->
-<section
-  id="partner-ticker"
-  class="partner-ticker-section"
-  aria-label="Partners and Services Marquee"
-  ng-controller="PartnerTickerController"
-  ng-class="{'js-ready': isJsReady, 'is-in-view': isInView}"
->
-  <!-- Ambient glowing gradient shapes for rich background depth -->
-  <div class="ticker-ambient-bg" aria-hidden="true">
-    <div class="ticker-ambient-orb orb-1"></div>
-    <div class="ticker-ambient-orb orb-2"></div>
-    <div class="ticker-ambient-mesh"></div>
-  </div>
-
-  <div class="ticker-row-container relative-z">
-    <!-- Row 1: Who can partner with us (Scrolls right-to-left) -->
-    <div class="ticker-group" aria-label="Who can partner with us">
-      <div class="ticker-label-wrap">
-        <span class="ticker-accent-line line-left" aria-hidden="true"></span>
-        <div class="ticker-label-badge">
-          <span class="ticker-badge-dot" aria-hidden="true">
-            <span class="ticker-dot-ping"></span>
-          </span>
-          <h3 class="ticker-label-text">WHO CAN PARTNER WITH US</h3>
-        </div>
-        <span class="ticker-accent-line line-right" aria-hidden="true"></span>
-      </div>
-      <div class="ticker-row">
-        <div class="ticker-track">
-          <!-- Primary copy -->
-          <div class="ticker-list">
-            <span
-              ng-repeat="chip in row1Chips track by $index"
-              class="ticker-chip"
-            >
-              <span class="ticker-chip-dot" aria-hidden="true"></span>
-              <span class="ticker-chip-text">{{chip}}</span>
-            </span>
-          </div>
-          <!-- Seamless loop duplicate (hidden from assistive tech) -->
-          <div class="ticker-list" aria-hidden="true">
-            <span
-              ng-repeat="chip in row1Chips track by $index"
-              class="ticker-chip"
-            >
-              <span class="ticker-chip-dot" aria-hidden="true"></span>
-              <span class="ticker-chip-text">{{chip}}</span>
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Row 2: Services you can offer your customers (Scrolls left-to-right) -->
-    <div class="ticker-group" aria-label="Services you can offer your customers">
-      <div class="ticker-label-wrap">
-        <span class="ticker-accent-line line-left" aria-hidden="true"></span>
-        <div class="ticker-label-badge">
-          <span class="ticker-badge-dot dot-alt" aria-hidden="true">
-            <span class="ticker-dot-ping"></span>
-          </span>
-          <h3 class="ticker-label-text">SERVICES YOU CAN OFFER YOUR CUSTOMERS</h3>
-        </div>
-        <span class="ticker-accent-line line-right" aria-hidden="true"></span>
-      </div>
-      <div class="ticker-row">
-        <div class="ticker-track track-reverse">
-          <!-- Primary copy -->
-          <div class="ticker-list">
-            <span
-              ng-repeat="chip in row2Chips track by $index"
-              class="ticker-chip"
-            >
-              <span class="ticker-chip-icon-box" aria-hidden="true">
-                <span class="ticker-chip-icon" ng-bind-html="chip.iconSvg"></span>
-              </span>
-              <span class="ticker-chip-text">{{chip.text}}</span>
-            </span>
-          </div>
-          <!-- Seamless loop duplicate (hidden from assistive tech) -->
-          <div class="ticker-list" aria-hidden="true">
-            <span
-              ng-repeat="chip in row2Chips track by $index"
-              class="ticker-chip"
-            >
-              <span class="ticker-chip-icon-box" aria-hidden="true">
-                <span class="ticker-chip-icon" ng-bind-html="chip.iconSvg"></span>
-              </span>
-              <span class="ticker-chip-text">{{chip.text}}</span>
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ==========================================================================
-     4. ROLES & HIERARCHY SECTION (NEW)
+     4. POPULAR HOLIDAY PACKAGES (New Travel Teaser Section)
      ========================================================================== -->
-<section id="roles" class="roles-section" aria-labelledby="roles-heading" ng-controller="RolesController">
+<section id="travel-teaser" class="travel-teaser-section" style="padding: 56px 0; background: var(--surface);">
   <div class="container">
-    <div class="section-header-centered reveal-on-scroll">
-      <span class="section-eyebrow">PARTNER NETWORK</span>
-      <h2 id="roles-heading" class="section-title">Roles &amp; Hierarchy</h2>
-      <p class="section-subtitle">
-        Our network is organised in clear levels, each with its own dashboard, permissions and earning model, so everyone knows what they handle and what they earn.
-      </p>
+    <div class="section-header" style="text-align: center; max-width: 680px; margin: 0 auto 32px;">
+      <div style="display: flex; justify-content: center;"><span class="section-eyebrow">TRAVEL PACKAGES</span></div>
+      <h2 class="section-title" style="margin-bottom: 6px;">Holiday packages for popular destinations</h2>
+      <p class="section-subtitle">Curated itineraries with hotels, transfers and sightseeing.</p>
     </div>
 
-    
-
-    <!-- 4 Role Cards in a Row -->
-    <div class="roles-cards-grid">
-      <!-- Card 1: Whitelabel -->
-      <div id="role-card-whitelabel" class="role-card reveal-on-scroll" tabindex="0">
-        <span class="role-card-top-tag">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>
+    <!-- 4 Featured Packages Grid (Compact Vertical Cards with Photos) -->
+    <div class="travel-image-grid">
+      <button
+        type="button"
+        ng-repeat="pkg in teaserPackages"
+        class="travel-card-image-led"
+        aria-haspopup="dialog"
+        aria-label="Enquire about {{pkg.title}}"
+        ng-click="openEnquiryModal(pkg, $event)"
+      >
+        <img
+          ng-if="pkg.image"
+          ng-src="{{pkg.image}}"
+          class="travel-card-img"
+          alt="{{pkg.alt || pkg.title}}"
+          loading="lazy"
+          decoding="async"
+          style="object-position: top center !important;"
+        />
+        <div ng-if="!pkg.image" class="travel-card-placeholder">
+          <svg class="travel-card-ph-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+            <circle cx="9" cy="9" r="2"/>
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
           </svg>
-          Top-level partner
-        </span>
-        <h3 class="role-card-title">Whitelabel</h3>
-        <p class="role-card-desc">
-          Runs the services under its own brand. Builds the network below it, chooses which services are switched on and sets the commission plan for every level.
-        </p>
-        <div class="role-card-divider" aria-hidden="true"></div>
-        <span class="role-card-bullets-title">What you can do:</span>
-        <ul class="role-card-bullets">
-          <li class="role-card-bullet-item">
-            <span class="role-card-bullet-icon" aria-hidden="true">&check;</span>
-            <span>Launch services under your own brand</span>
-          </li>
-          <li class="role-card-bullet-item">
-            <span class="role-card-bullet-icon" aria-hidden="true">&check;</span>
-            <span>Create and manage master distributors, distributors and retailers</span>
-          </li>
-          <li class="role-card-bullet-item">
-            <span class="role-card-bullet-icon" aria-hidden="true">&check;</span>
-            <span>Control active services and commissions</span>
-          </li>
-        </ul>
-        <button
-          type="button"
-          class="role-apply-btn"
-          ng-click="applyForRole('Whitelabel', $event)"
-        >
-          Enquire as Whitelabel &rarr;
-        </button>
-      </div>
+        </div>
 
-      <!-- Card 2: Master Distributor -->
-      <div id="role-card-master-distributor" class="role-card reveal-on-scroll" style="transition-delay: 80ms;" tabindex="0">
-        <span class="role-card-top-tag">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect width="6" height="6" x="9" y="2" rx="1"/><rect width="6" height="6" x="2" y="16" rx="1"/><rect width="6" height="6" x="16" y="16" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>
-          </svg>
-          Network builder
-        </span>
-        <h3 class="role-card-title">Master Distributor</h3>
-        <p class="role-card-desc">
-          Appoints and supports distributors and retailers across a wider region, keeps their wallets funded and watches how the whole network performs.
-        </p>
-        <div class="role-card-divider" aria-hidden="true"></div>
-        <span class="role-card-bullets-title">What you can do:</span>
-        <ul class="role-card-bullets">
-          <li class="role-card-bullet-item">
-            <span class="role-card-bullet-icon" aria-hidden="true">&check;</span>
-            <span>Onboard distributors and retailers</span>
-          </li>
-          <li class="role-card-bullet-item">
-            <span class="role-card-bullet-icon" aria-hidden="true">&check;</span>
-            <span>Manage commissions and wallet balances</span>
-          </li>
-          <li class="role-card-bullet-item">
-            <span class="role-card-bullet-icon" aria-hidden="true">&check;</span>
-            <span>Track network-wide performance</span>
-          </li>
-        </ul>
-        <button
-          type="button"
-          class="role-apply-btn"
-          ng-click="applyForRole('Master Distributor', $event)"
-        >
-          Apply as Master Distributor &rarr;
-        </button>
-      </div>
+        <div class="travel-card-scrim">
+          <span class="travel-card-eyebrow">{{pkg.destination}}</span>
+          <h3 class="travel-card-title">{{pkg.title}}</h3>
+          
+          <p class="travel-card-desc" ng-if="pkg.description">{{pkg.description}}</p>
+        </div>
 
-      <!-- Card 3: Distributor -->
-      <div id="role-card-distributor" class="role-card reveal-on-scroll" style="transition-delay: 160ms;" tabindex="0">
-        <span class="role-card-top-tag">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        <div class="travel-card-affordance" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
           </svg>
-          Area partner
-        </span>
-        <h3 class="role-card-title">Distributor</h3>
-        <p class="role-card-desc">
-          Brings local shops onto the platform, enables the right services for them and supports them day to day. Earns on the transactions of the retailers in the area.
-        </p>
-        <div class="role-card-divider" aria-hidden="true"></div>
-        <span class="role-card-bullets-title">What you can do:</span>
-        <ul class="role-card-bullets">
-          <li class="role-card-bullet-item">
-            <span class="role-card-bullet-icon" aria-hidden="true">&check;</span>
-            <span>Onboard and train retailers</span>
-          </li>
-          <li class="role-card-bullet-item">
-            <span class="role-card-bullet-icon" aria-hidden="true">&check;</span>
-            <span>Assign services and pricing to retailers</span>
-          </li>
-          <li class="role-card-bullet-item">
-            <span class="role-card-bullet-icon" aria-hidden="true">&check;</span>
-            <span>Top up retailer wallets and view area reports</span>
-          </li>
-        </ul>
-        <button
-          type="button"
-          class="role-apply-btn"
-          ng-click="applyForRole('Distributor', $event)"
-        >
-          Apply as Distributor &rarr;
-        </button>
-      </div>
-
-      <!-- Card 4: Retailer / Agent -->
-      <div id="role-card-retailer" class="role-card reveal-on-scroll" style="transition-delay: 240ms;" tabindex="0">
-        <span class="role-card-top-tag">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/>
-          </svg>
-          Counter partner
-        </span>
-        <h3 class="role-card-title">Retailer / Agent</h3>
-        <p class="role-card-desc">
-          Serves walk-in customers at the shop for recharges, bill payments and insurance premiums, and earns a commission on each completed transaction.
-        </p>
-        <div class="role-card-divider" aria-hidden="true"></div>
-        <span class="role-card-bullets-title">What you can do:</span>
-        <ul class="role-card-bullets">
-          <li class="role-card-bullet-item">
-            <span class="role-card-bullet-icon" aria-hidden="true">&check;</span>
-            <span>Recharge mobiles and DTH</span>
-          </li>
-          <li class="role-card-bullet-item">
-            <span class="role-card-bullet-icon" aria-hidden="true">&check;</span>
-            <span>Collect electricity, utility and fee payments</span>
-          </li>
-          <li class="role-card-bullet-item">
-            <span class="role-card-bullet-icon" aria-hidden="true">&check;</span>
-            <span>Earn commission and view your transaction history</span>
-          </li>
-        </ul>
-        <button
-          type="button"
-          class="role-apply-btn"
-          ng-click="applyForRole('Retailer', $event)"
-        >
-          Apply as Retailer &rarr;
-        </button>
-      </div>
+        </div>
+      </button>
     </div>
 
-    <!-- Footnote -->
-    <p class="roles-footnote reveal-on-scroll">
-      Which roles are open for new partners may vary by region. Talk to our team to find the right fit.
-    </p>
-  </div>
-</section>
-
-<!-- ==========================================================================
-     5. HOW WE WORK (REDESIGNED STEPPER & TIMELINE)
-     ========================================================================== -->
-<section id="how-we-work" class="how-it-works-section" aria-labelledby="how-heading" ng-controller="HowWeWorkController">
-  <div class="container">
-    <div class="section-header-centered reveal-on-scroll">
-      <span class="section-eyebrow">HOW IT WORKS</span>
-      <h2 id="how-heading" class="section-title">Become a partner in four simple steps</h2>
-      <p class="section-subtitle">
-        From your first call to your first transaction, we guide you through every step.
-      </p>
-    </div>
-
-    <!-- Stepper Container -->
-    <div class="stepper-container">
-      <!-- Desktop Progress Line -->
-      <div class="stepper-progress-track" aria-hidden="true">
-        <div class="stepper-progress-fill" ng-class="{'is-animated': isLineAnimated}"></div>
-      </div>
-
-      <!-- 4 Steps Grid -->
-      <div class="stepper-grid">
-        <!-- Step 01 -->
-        <div class="stepper-step reveal-on-scroll">
-          <div class="stepper-badge-circle">01</div>
-          <div class="stepper-step-body">
-            <h3 class="stepper-step-title">Get in touch</h3>
-            <p class="stepper-step-text">
-              Fill in the callback form or call us. Tell us your location, your business and the role you are interested in.
-            </p>
-          </div>
-        </div>
-
-        <!-- Step 02 -->
-        <div class="stepper-step reveal-on-scroll" style="transition-delay: 100ms;">
-          <div class="stepper-badge-circle">02</div>
-          <div class="stepper-step-body">
-            <h3 class="stepper-step-title">Submit your documents</h3>
-            <p class="stepper-step-text">
-              Share your KYC documents digitally. Our team checks them and helps if anything is missing.
-            </p>
-          </div>
-        </div>
-
-        <!-- Step 03 -->
-        <div class="stepper-step reveal-on-scroll" style="transition-delay: 200ms;">
-          <div class="stepper-badge-circle">03</div>
-          <div class="stepper-step-body">
-            <h3 class="stepper-step-title">Get activated</h3>
-            <p class="stepper-step-text">
-              Once verified, your account is activated, your wallet is set up and the services for your role are switched on. [Typical activation time: 1 to 2 working days after verification]
-            </p>
-          </div>
-        </div>
-
-        <!-- Step 04 -->
-        <div class="stepper-step reveal-on-scroll" style="transition-delay: 300ms;">
-          <div class="stepper-badge-circle">04</div>
-          <div class="stepper-step-body">
-            <h3 class="stepper-step-title">Start earning</h3>
-            <p class="stepper-step-text">
-              Serve customers or onboard your network, and track every transaction and commission from your dashboard.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Stepper Action -->
-    <div class="stepper-action-row reveal-on-scroll">
-      <a ng-click="scrollToAnchor('hero', $event)" href="#hero" class="btn btn-primary">
-        Request a Callback
-        <span class="btn-arrow-icon" aria-hidden="true">&rarr;</span>
+    <div style="text-align: center; margin-top: 32px;">
+      <a href="#/travel" class="btn btn-primary">
+        View all packages
       </a>
     </div>
   </div>
 </section>
 
 <!-- ==========================================================================
-     6. DOCUMENTS CHECKLIST SECTION (NEW)
+     5. GIFT CARDS TEASER (New Section)
      ========================================================================== -->
-<section id="documents" class="docs-checklist-section" aria-labelledby="docs-heading">
+<section id="gift-cards-teaser" class="gift-teaser-section" style="padding: 56px 0; background: var(--white);">
   <div class="container">
-    <div class="section-header-centered reveal-on-scroll">
-      <h2 id="docs-heading" class="section-title">Documents you will need</h2>
-      <p class="section-subtitle">Keep these ready for a smooth onboarding.</p>
+    <div class="section-header" style="text-align: center; max-width: 680px; margin: 0 auto 32px;">
+      <div style="display: flex; justify-content: center;"><span class="section-eyebrow">GIFT CARDS</span></div>
+      <h2 class="section-title" style="margin-bottom: 6px;">Popular brand gift cards</h2>
+      <p class="section-subtitle">Choose from leading brands across shopping, dining and travel.</p>
     </div>
 
-    <div class="docs-layout">
-      <!-- Left: Neumorphic Checklist Card -->
-      <div class="docs-card reveal-on-scroll">
-        <ul class="docs-checklist-list">
-          <li class="docs-checklist-item">
-            <span class="docs-check-icon" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-            </span>
-            <span>Aadhaar card (mobile number linked to Aadhaar)</span>
-          </li>
-          <li class="docs-checklist-item">
-            <span class="docs-check-icon" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-            </span>
-            <span>PAN card</span>
-          </li>
-          <li class="docs-checklist-item">
-            <span class="docs-check-icon" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-            </span>
-            <span>Recent passport-size photograph</span>
-          </li>
-          <li class="docs-checklist-item">
-            <span class="docs-check-icon" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-            </span>
-            <span>Photograph of your shop or business premises</span>
-          </li>
-          <li class="docs-checklist-item">
-            <span class="docs-check-icon" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-            </span>
-            <span>GST registration (if applicable) [CONFIRM per role]</span>
-          </li>
-        </ul>
-
-        <!-- Tips Row -->
-        <div class="docs-tips-row">
-          <span class="docs-tip-chip">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            Use clear, original documents
-          </span>
-          <span class="docs-tip-chip">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            Blurry or edited images may be rejected
-          </span>
-          <span class="docs-tip-chip">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            Details must match across documents
-          </span>
+    <!-- 4 Brand Cards Grid (Using GiftCardImage Component) -->
+    <div class="giftcards-square-grid" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px; max-width: 960px; margin: 0 auto;">
+      <a
+        ng-repeat="card in teaserGiftCards"
+        ng-href="#/gift-cards/{{card.slug}}"
+        class="giftcard-square-tile"
+        aria-label="{{card.name}} gift card"
+      >
+        <div class="giftcard-square-frame">
+          <img
+            ng-if="card.image"
+            ng-src="{{card.image}}"
+            class="giftcard-square-img"
+            alt="{{card.name}} gift card"
+            loading="lazy"
+            decoding="async"
+          />
+          <div ng-if="!card.image" class="giftcard-square-fallback">
+            <span class="gc-fallback-name">{{card.name}}</span>
+          </div>
         </div>
+        <span class="giftcard-brand-name">{{card.name}}</span>
+      </a>
+    </div>
 
-        <p class="docs-note">
-          Requirements can differ by role. Our team will confirm the exact list when you apply.
-        </p>
+    <div style="text-align: center; margin-top: 32px;">
+      <a href="#/gift-cards" class="btn btn-secondary">
+        View all gift cards
+      </a>
+    </div>
+  </div>
+</section>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     6. WHY US BENTO-STYLE GRID & SERVICE ORBIT
+     ========================================================================== -->
+<section id="why-partner" class="why-partner-section" aria-labelledby="why-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">WHY LAVIRA</span>
+      <h2 id="why-heading" class="section-title">Simple tools that help your business grow</h2>
+      <p class="section-subtitle">Deliver more to your local community and grow your counter earnings without operational hassle.</p>
+    </div>
+
+    <!-- Why Lavira Grid (6 Equal-sized Cards, Same Size, Same UI) -->
+    <div class="why-grid-wrapper">
+      <!-- Card 1 -->
+      <div class="why-card">
+        <div class="why-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <h3 class="why-card-title">Many Services, One Unified Platform</h3>
+        <p class="why-card-desc">Offer mobile recharges, utility bill payments, curated holiday travel packages, and digital gift cards through a single clean dashboard.</p>
       </div>
 
-      <!-- Right: Illustration C (ID card and checklist clipboard) -->
-      <div class="docs-illustration-wrap reveal-on-scroll" style="transition-delay: 150ms;">
-        <svg class="svg-float-anim" width="280" height="230" viewBox="0 0 280 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Identity verification documents, checklist clipboard, and smart KYC card">
-          <!-- Background circle with faint logo T motif -->
-          <circle cx="140" cy="115" r="95" fill="#FFEBEA" opacity="0.6" />
-          <circle cx="140" cy="115" r="70" stroke="#FFE0DE" stroke-width="1.5" stroke-dasharray="4 4" />
-          <path d="M125 100h30v32h-12v-24h-18z" fill="#FFD6D3" opacity="0.4" />
+      <!-- Card 2 -->
+      <div class="why-card">
+        <div class="why-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 8-8 8"/><path d="M9 8h.01"/><path d="M15 16h.01"/></svg>
+        </div>
+        <h3 class="why-card-title">Transparent Commission on Every Transaction</h3>
+        <p class="why-card-desc">Boost your retail revenue with upfront commission slabs, instant wallet credits on successful operations, and zero hidden deductions.</p>
+      </div>
 
-          <!-- Clipboard in background -->
-          <rect x="55" y="45" width="120" height="150" rx="8" fill="#FFFFFF" stroke="#78716C" stroke-width="2" />
-          <rect x="90" y="38" width="50" height="14" rx="4" fill="#E7E5E4" stroke="#78716C" stroke-width="1.8" />
-          
-          <!-- Document lines on clipboard -->
-          <line x1="75" y1="72" x2="155" y2="72" stroke="#A8A29E" stroke-width="2" stroke-linecap="round" />
-          <polyline points="75 90 80 95 90 85" stroke="#C8130E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          <line x1="98" y1="89" x2="155" y2="89" stroke="#78716C" stroke-width="2" stroke-linecap="round" />
+      <!-- Card 3 -->
+      <div class="why-card">
+        <div class="why-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h0"/><path d="M2 9.5h20"/></svg>
+        </div>
+        <h3 class="why-card-title">Single Wallet Simplicity</h3>
+        <p class="why-card-desc">Top up your business balance via UPI or bank transfer to power every service seamlessly without multiple lock-ins.</p>
+      </div>
 
-          <polyline points="75 110 80 115 90 105" stroke="#C8130E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          <line x1="98" y1="109" x2="150" y2="109" stroke="#78716C" stroke-width="2" stroke-linecap="round" />
+      <!-- Card 4 -->
+      <div class="why-card">
+        <div class="why-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <h3 class="why-card-title">Paperless Digital Onboarding</h3>
+        <p class="why-card-desc">Complete verification online with prompt KYC guidance and start serving customers within 1 to 2 business days.</p>
+      </div>
 
-          <polyline points="75 130 80 135 90 125" stroke="#C8130E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          <line x1="98" y1="129" x2="145" y2="129" stroke="#78716C" stroke-width="2" stroke-linecap="round" />
+      <!-- Card 5 -->
+      <div class="why-card">
+        <div class="why-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <h3 class="why-card-title">Real-Time Business Reports</h3>
+        <p class="why-card-desc">Track transaction status, sales volume, customer inquiries, and earned commissions with instant downloadable summaries.</p>
+      </div>
 
-          <!-- Overlapping ID Card in foreground -->
-          <rect x="125" y="105" width="115" height="80" rx="6" fill="#FFFFFF" stroke="#C8130E" stroke-width="2" />
-          <!-- ID Card Chip -->
-          <rect x="138" y="122" width="22" height="18" rx="2" fill="#FFF4ED" stroke="#C8130E" stroke-width="1.5" />
-          <!-- ID Card Photo Box -->
-          <rect x="198" y="118" width="28" height="34" rx="3" fill="#FAF8F6" stroke="#A8A29E" stroke-width="1.5" />
-          <circle cx="212" cy="130" r="5" fill="#C8130E" />
-          <path d="M204 148v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2" fill="#C8130E" opacity="0.7" />
-          <!-- ID Card Lines -->
-          <line x1="138" y1="152" x2="185" y2="152" stroke="#78716C" stroke-width="2" stroke-linecap="round" />
-          <line x1="138" y1="162" x2="175" y2="162" stroke="#A8A29E" stroke-width="1.5" stroke-linecap="round" />
-          <line x1="138" y1="172" x2="165" y2="172" stroke="#C8130E" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 2" />
-        </svg>
+      <!-- Card 6 -->
+      <div class="why-card">
+        <div class="why-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/></svg>
+        </div>
+        <h3 class="why-card-title">Dedicated Partner Desk</h3>
+        <p class="why-card-desc">Get prompt human assistance for operational queries, reconciliation checks, and booking support from our specialized desk.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ==========================================================================
-     7. FAQ SECTION (NEW - ACCESSIBLE ACCORDION)
+     7. PARTNER TICKER & AUDIENCE SEGMENTS (Automated Continuous Scrolling Marquees)
+     ========================================================================== -->
+<section id="partner-ticker" class="ticker-section" ng-controller="PartnerTickerController" style="padding: 48px 0; background: var(--surface); overflow: hidden;">
+  <div class="container">
+
+    <!-- Row 1: Who Can Partner With Us (Scrolling LEFT) -->
+    <div class="ticker-marquee-block" style="margin-bottom: 32px;">
+      <span class="ticker-label" style="display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.8px; color: var(--brand-700); margin-bottom: 14px; text-transform: uppercase; text-align: center;">
+        WHO CAN PARTNER WITH US
+      </span>
+      <div class="ticker-marquee-viewport">
+        <div class="ticker-track ticker-track-left">
+          <span ng-repeat="chip in row1Chips" class="ticker-chip-themed chip-theme-neutral">
+            {{chip}}
+          </span>
+          <!-- Duplicate for seamless infinite loop -->
+          <span ng-repeat="chip in row1Chips" class="ticker-chip-themed chip-theme-neutral" aria-hidden="true">
+            {{chip}}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Services we offer (Scrolling RIGHT) -->
+    <div class="ticker-marquee-block">
+      <span class="ticker-label" style="display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.8px; color: var(--brand-700); margin-bottom: 14px; text-transform: uppercase; text-align: center;">
+        SERVICES WE OFFER
+      </span>
+      <div class="ticker-marquee-viewport">
+        <div class="ticker-track ticker-track-right">
+          <span ng-repeat="chip in row2Chips" class="ticker-chip-themed chip-theme-neutral">
+            {{chip.text}}
+          </span>
+          <!-- Duplicate for seamless infinite loop -->
+          <span ng-repeat="chip in row2Chips" class="ticker-chip-themed chip-theme-neutral" aria-hidden="true">
+            {{chip.text}}
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==========================================================================
+     8. ROLES & HIERARCHY (Tabbed Layout)
+     ========================================================================== -->
+<section id="roles" class="roles-section" aria-labelledby="roles-heading" ng-controller="RolesController">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">PARTNER NETWORK</span>
+      <h2 id="roles-heading" class="section-title">Find your place in the network</h2>
+      <p class="section-subtitle">Our ecosystem offers transparent tiers with distinct operational tools, territory options, and earnings potential.</p>
+    </div>
+
+    <!-- Tabbed Layout -->
+    <div class="roles-tabbed-layout">
+      <!-- Left Tabs List -->
+      <div class="roles-tabs-nav" role="tablist">
+        <button
+          type="button"
+          ng-repeat="role in rolesList"
+          class="role-tab-btn"
+          ng-class="{'active': selectedRoleId === role.id}"
+          ng-click="selectRole(role.id)"
+          role="tab"
+          aria-selected="{{selectedRoleId === role.id ? 'true' : 'false'}}"
+        >
+          <div>
+            <div class="role-tab-title">{{role.title}}</div>
+            <span class="role-tab-tag">{{role.tag}}</span>
+          </div>
+          <span style="font-size: 1.2rem;">&rsaquo;</span>
+        </button>
+      </div>
+
+      <!-- Right Detail Panel -->
+      <div class="role-detail-panel" role="tabpanel">
+        <div ng-repeat="r in rolesList" ng-if="selectedRoleId === r.id">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h3 style="font-size: 1.6rem; font-weight: 800; color: var(--text-strong);">{{r.title}}</h3>
+            <span class="role-tab-tag" style="font-size: 0.85rem; padding: 6px 14px;">{{r.tag}}</span>
+          </div>
+
+          <p style="font-size: 1rem; color: var(--text-body); line-height: 1.6; margin-bottom: 24px;">{{r.description}}</p>
+
+          <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--brand-700); margin-bottom: 12px; text-transform: uppercase;">Key Responsibilities &amp; Capabilities</h4>
+          <ul style="list-style: none; padding: 0; margin-bottom: 28px;">
+            <li ng-repeat="b in r.bullets" style="padding: 8px 0; display: flex; gap: 10px; align-items: flex-start;">
+              <span style="color: var(--brand-600); font-weight: 800;">&#10003;</span>
+              <span>{{b}}</span>
+            </li>
+          </ul>
+
+          
+
+          <div style="margin-top: 32px;">
+            <button type="button" class="btn btn-primary" ng-click="applyForRole(r.interestValue, $event)">
+              {{r.ctaLabel}} &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ==========================================================================
+     10. DOCUMENTS CHECKLIST SECTION
+     ========================================================================== -->
+
+
+<!-- ==========================================================================
+     11. FLOATING STATS PANEL
+     ========================================================================== -->
+<section id="stats" class="stats-section" ng-controller="StatsController" style="padding: 60px 0;">
+  <div class="container">
+    <div style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-lift); padding: 32px 40px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; text-align: center;">
+        <div ng-repeat="st in stats">
+          <div style="font-size: 2.2rem; font-weight: 800; color: var(--brand-600); line-height: 1.1; margin-bottom: 4px;">
+            {{st.number}}{{st.suffix}}
+          </div>
+          <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-strong); margin-bottom: 4px;">
+            {{st.label}}
+          </div>
+          <div style="font-size: 0.82rem; color: var(--text-muted);">
+            {{st.text}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     12. FAQ SECTION (Two Columns on Desktop)
      ========================================================================== -->
 <section id="faq" class="faq-section" aria-labelledby="faq-heading" ng-controller="FaqController">
   <div class="container">
-    <div class="section-header-centered reveal-on-scroll">
-      <h2 id="faq-heading" class="section-title">Frequently asked questions</h2>
+    <div class="section-header" style="margin-bottom: 48px;">
+      <span class="section-eyebrow">GOT QUESTIONS?</span>
+      <h2 id="faq-heading" class="section-title">Questions, answered</h2>
+      <p class="section-subtitle">Find answers to common queries regarding partner onboarding, payment handling, holiday travel inquiries, and gift cards.</p>
     </div>
-
-    <div class="faq-accordion-wrap">
-      <!-- FAQ Item 1 -->
-      <div class="faq-item reveal-on-scroll" ng-class="{'is-expanded': isOpen(0)}">
-        <button
-          type="button"
-          class="faq-trigger"
-          ng-click="toggleFaq(0)"
-          ng-keydown="onKeyDown($event, 0)"
-          aria-expanded="{{isOpen(0) ? 'true' : 'false'}}"
-          aria-controls="faq-answer-0"
-          id="faq-header-0"
+    <div class="faq-centered-col">
+      <div class="faq-accordion-col">
+        <div
+          ng-repeat="(idx, item) in faqItems"
+          class="faq-accordion-item"
+          ng-class="{'is-open': isOpen(idx)}"
+          style="background: var(--white); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 12px; overflow: hidden;"
         >
-          <span>Who can become a Goyal Traders partner?</span>
-          <span class="faq-icon-chevron" aria-hidden="true">&#9662;</span>
-        </button>
-        <div id="faq-answer-0" class="faq-answer" role="region" aria-labelledby="faq-header-0">
-          <p class="faq-answer-text">
-            Shop owners, local businesses and entrepreneurs who want to offer recharge, bill payment and insurance services can apply as a retailer. Larger businesses can explore distributor, master distributor or whitelabel roles. [CONFIRM eligibility]
-          </p>
-        </div>
-      </div>
-
-      <!-- FAQ Item 2 -->
-      <div class="faq-item reveal-on-scroll" ng-class="{'is-expanded': isOpen(1)}" style="transition-delay: 50ms;">
-        <button
-          type="button"
-          class="faq-trigger"
-          ng-click="toggleFaq(1)"
-          ng-keydown="onKeyDown($event, 1)"
-          aria-expanded="{{isOpen(1) ? 'true' : 'false'}}"
-          aria-controls="faq-answer-1"
-          id="faq-header-1"
-        >
-          <span>Which services can I offer to my customers?</span>
-          <span class="faq-icon-chevron" aria-hidden="true">&#9662;</span>
-        </button>
-        <div id="faq-answer-1" class="faq-answer" role="region" aria-labelledby="faq-header-1">
-          <p class="faq-answer-text">
-            Mobile and DTH recharges, electricity and other bill payments, utility and fee payments such as FASTag, gas, water and school fees, and insurance premium payments.
-          </p>
-        </div>
-      </div>
-
-      <!-- FAQ Item 3 -->
-      <div class="faq-item reveal-on-scroll" ng-class="{'is-expanded': isOpen(2)}" style="transition-delay: 100ms;">
-        <button
-          type="button"
-          class="faq-trigger"
-          ng-click="toggleFaq(2)"
-          ng-keydown="onKeyDown($event, 2)"
-          aria-expanded="{{isOpen(2) ? 'true' : 'false'}}"
-          aria-controls="faq-answer-2"
-          id="faq-header-2"
-        >
-          <span>How do I earn?</span>
-          <span class="faq-icon-chevron" aria-hidden="true">&#9662;</span>
-        </button>
-        <div id="faq-answer-2" class="faq-answer" role="region" aria-labelledby="faq-header-2">
-          <p class="faq-answer-text">
-            Partners earn a commission on completed transactions. Distributors and above also earn from the activity of the network they build. Commission plans are shared during onboarding.
-          </p>
-        </div>
-      </div>
-
-      <!-- FAQ Item 4 -->
-      <div class="faq-item reveal-on-scroll" ng-class="{'is-expanded': isOpen(3)}" style="transition-delay: 150ms;">
-        <button
-          type="button"
-          class="faq-trigger"
-          ng-click="toggleFaq(3)"
-          ng-keydown="onKeyDown($event, 3)"
-          aria-expanded="{{isOpen(3) ? 'true' : 'false'}}"
-          aria-controls="faq-answer-3"
-          id="faq-header-3"
-        >
-          <span>Is there a joining fee?</span>
-          <span class="faq-icon-chevron" aria-hidden="true">&#9662;</span>
-        </button>
-        <div id="faq-answer-3" class="faq-answer" role="region" aria-labelledby="faq-header-3">
-          <p class="faq-answer-text">
-            [CONFIRM: joining or registration fee details]. Our team will explain all charges clearly before you start.
-          </p>
-        </div>
-      </div>
-
-      <!-- FAQ Item 5 -->
-      <div class="faq-item reveal-on-scroll" ng-class="{'is-expanded': isOpen(4)}" style="transition-delay: 200ms;">
-        <button
-          type="button"
-          class="faq-trigger"
-          ng-click="toggleFaq(4)"
-          ng-keydown="onKeyDown($event, 4)"
-          aria-expanded="{{isOpen(4) ? 'true' : 'false'}}"
-          aria-controls="faq-answer-4"
-          id="faq-header-4"
-        >
-          <span>How do I add balance to my wallet?</span>
-          <span class="faq-icon-chevron" aria-hidden="true">&#9662;</span>
-        </button>
-        <div id="faq-answer-4" class="faq-answer" role="region" aria-labelledby="faq-header-4">
-          <p class="faq-answer-text">
-            [CONFIRM: wallet top-up methods, for example bank transfer or UPI.]
-          </p>
-        </div>
-      </div>
-
-      <!-- FAQ Item 6 -->
-      <div class="faq-item reveal-on-scroll" ng-class="{'is-expanded': isOpen(5)}" style="transition-delay: 250ms;">
-        <button
-          type="button"
-          class="faq-trigger"
-          ng-click="toggleFaq(5)"
-          ng-keydown="onKeyDown($event, 5)"
-          aria-expanded="{{isOpen(5) ? 'true' : 'false'}}"
-          aria-controls="faq-answer-5"
-          id="faq-header-5"
-        >
-          <span>How long does activation take?</span>
-          <span class="faq-icon-chevron" aria-hidden="true">&#9662;</span>
-        </button>
-        <div id="faq-answer-5" class="faq-answer" role="region" aria-labelledby="faq-header-5">
-          <p class="faq-answer-text">
-            Activation happens after your documents are verified. [CONFIRM: typical time]
-          </p>
-        </div>
-      </div>
-
-      <!-- FAQ Item 7 -->
-      <div class="faq-item reveal-on-scroll" ng-class="{'is-expanded': isOpen(6)}" style="transition-delay: 300ms;">
-        <button
-          type="button"
-          class="faq-trigger"
-          ng-click="toggleFaq(6)"
-          ng-keydown="onKeyDown($event, 6)"
-          aria-expanded="{{isOpen(6) ? 'true' : 'false'}}"
-          aria-controls="faq-answer-6"
-          id="faq-header-6"
-        >
-          <span>What happens if a transaction fails?</span>
-          <span class="faq-icon-chevron" aria-hidden="true">&#9662;</span>
-        </button>
-        <div id="faq-answer-6" class="faq-answer" role="region" aria-labelledby="faq-header-6">
-          <p class="faq-answer-text">
-            Failed transactions are handled as described in our Refund Policy, and our support team can help you track them.
-            <br>
-            <a href="#/refund-policy" class="faq-answer-link">Review our Refund Policy &rarr;</a>
-          </p>
-        </div>
-      </div>
-
-      <!-- FAQ Item 8 -->
-      <div class="faq-item reveal-on-scroll" ng-class="{'is-expanded': isOpen(7)}" style="transition-delay: 350ms;">
-        <button
-          type="button"
-          class="faq-trigger"
-          ng-click="toggleFaq(7)"
-          ng-keydown="onKeyDown($event, 7)"
-          aria-expanded="{{isOpen(7) ? 'true' : 'false'}}"
-          aria-controls="faq-answer-7"
-          id="faq-header-7"
-        >
-          <span>Can a retailer grow into a distributor?</span>
-          <span class="faq-icon-chevron" aria-hidden="true">&#9662;</span>
-        </button>
-        <div id="faq-answer-7" class="faq-answer" role="region" aria-labelledby="faq-header-7">
-          <p class="faq-answer-text">
-            [CONFIRM] Talk to our team about growth options as your business expands.
-          </p>
+          <button
+            type="button"
+            class="faq-question-btn"
+            ng-click="toggleFaq(idx)"
+            aria-expanded="{{isOpen(idx) ? 'true' : 'false'}}"
+            style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; background: transparent; border: none; cursor: pointer; text-align: left; font-family: var(--font-heading); font-weight: 700; font-size: 1.05rem; color: var(--text-strong);"
+          >
+            <span>{{item.q}}</span>
+            <span style="font-size: 1.3rem; color: var(--brand-600); transition: transform 0.25s ease;" ng-style="isOpen(idx) ? {'transform':'rotate(45deg)'} : {}">+</span>
+          </button>
+          <div ng-if="isOpen(idx)" class="faq-answer-body" style="padding: 0 24px 20px; font-size: 0.92rem; color: var(--text-body); line-height: 1.6;">
+            <p>{{item.a}}</p>
+            <p ng-if="item.linkUrl" style="margin-top: 8px;">
+              <a href="{{item.linkUrl}}" style="color: var(--brand-600); font-weight: 600; text-decoration: underline;">{{item.linkText}}</a>
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -1936,47 +742,388 @@
 </section>
 
 <!-- ==========================================================================
-     8. FINAL CTA BAND + REQUEST A CALLBACK PATH (NEW)
+     13. CONTACT SECTION (Unified Partner & Customer Enquiry)
      ========================================================================== -->
-<section class="final-cta-band" aria-labelledby="final-cta-heading">
+<section id="contact" class="home-contact-section" aria-labelledby="contact-heading">
   <div class="container">
-    <div class="final-cta-grid">
-      <!-- Content Left -->
-      <div class="final-cta-content reveal-on-scroll">
-        <h2 id="final-cta-heading" class="final-cta-heading">Ready to grow with Goyal Traders?</h2>
-        <p class="final-cta-text">
-          Tell us about your business and our team will call you back to guide you through the next steps.
-        </p>
-        <a ng-click="scrollToAnchor('hero', $event)" href="#hero" class="btn final-cta-btn">
-          Request a Callback
-          <span class="btn-arrow-icon" aria-hidden="true">&rarr;</span>
-        </a>
+    <div class="home-contact-grid">
+      <!-- Left Column: Eyebrow, Heading, Subtitle, Contact Details -->
+      <div class="home-contact-info-col">
+        <div class="contact-eyebrow">
+          <span class="contact-eyebrow-line" aria-hidden="true"></span>
+          <span>CONTACT</span>
+        </div>
+        <h2 id="contact-heading" class="home-contact-title">Ready to grow with Quirky Quest?</h2>
+        <p class="home-contact-subtitle">Share a few details and our team will get back to you soon.</p>
+
+                <div class="contact-details-list">
+          <div class="contact-detail-item">
+            <span class="contact-detail-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <div class="contact-detail-text">
+              <span class="contact-detail-label">SHOP ADDRESS</span>
+              <address class="contact-detail-val">
+                <strong>Near Darshan Dairy, Bus Stand Road</strong><br>
+                Maur Mandi, Bathinda, Punjab 151509
+              </address>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <span class="contact-detail-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </span>
+            <div class="contact-detail-text">
+              <span class="contact-detail-label">PHONE</span>
+              <a href="tel:+910000000000" class="contact-detail-link">+91 00000 00000</a>
+              <span style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">Mon–Sat &middot; 10 AM – 9 PM</span>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <span class="contact-detail-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+            </span>
+            <div class="contact-detail-text">
+              <span class="contact-detail-label">BUSINESS</span>
+              <span class="contact-detail-val" style="font-weight: 700;">Quirky Quest E Commerce and Travel Solutions Pvt Ltd</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Directors: Sapna Rani, Yash Kumar</span>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <span class="contact-detail-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="M7 15h0.01M17 15h0.01M7 9h10" />
+              </svg>
+            </span>
+            <div class="contact-detail-text">
+              <span class="contact-detail-label">GSTIN</span>
+              <span class="contact-detail-val" style="font-weight: 700; letter-spacing: 0.5px;">03AABCQ0036E1Z7</span>
+              <span style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">Registered Private Limited Company</span>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- Illustration D Right: Smartphone showing callback icon & connection wave -->
-      <div class="final-cta-illustration-wrap reveal-on-scroll" style="transition-delay: 150ms;">
-        <svg class="svg-float-anim" width="280" height="200" viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Smartphone displaying callback icon with signal rays and handshake connection">
-          <!-- Background soft ring with faint logo T motif -->
-          <circle cx="140" cy="100" r="85" fill="rgba(255, 255, 255, 0.12)" />
-          <circle cx="140" cy="100" r="60" stroke="rgba(255, 255, 255, 0.25)" stroke-width="1.5" stroke-dasharray="4 4" />
-          <path d="M125 85h30v32h-12v-24h-18z" fill="rgba(255, 255, 255, 0.2)" />
+      <!-- Right Column: Enquiry Form Card -->
+      <div class="home-contact-form-col">
+        <div class="home-contact-form-wrap">
+        <!-- Floating Mini Cards (Decorative layer inside hero container, zero text/input overlap) -->
+        <div
+          id="hero-contact-card"
+          class="hero-contact-card"
+          ng-controller="HeroContactController"
+          tabindex="-1"
+          aria-labelledby="hero-card-title"
+        >
+          <!-- Initial / Active Form State -->
+          <div ng-if="!isSuccess" class="hero-form-inner">
+            <div class="hero-card-header">
+              <h2 id="hero-card-title" class="hero-card-title">Talk to our team</h2>
+              <p class="hero-card-subtitle">Tell us what you need and we'll call you back.</p>
+            </div>
 
-          <!-- Connection Waves / Pulse rings -->
-          <circle cx="140" cy="95" r="48" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1.5" />
-          <circle cx="140" cy="95" r="38" stroke="rgba(255, 255, 255, 0.5)" stroke-width="1.5" />
+            <!-- Global Error Banner -->
+            <div ng-if="errorMsg" class="form-global-error" role="alert">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span>{{errorMsg}}</span>
+            </div>
 
-          <!-- Central Phone Badge Card -->
-          <rect x="110" y="55" width="60" height="90" rx="10" fill="#FFFFFF" stroke="#C8130E" stroke-width="2" />
-          <rect x="116" y="65" width="48" height="70" rx="6" fill="#FFF4ED" />
-          
-          <!-- Incoming Callback Phone Icon inside screen -->
-          <circle cx="140" cy="95" r="16" fill="#EA580C" />
-          <path d="M134 91c0-1.1.9-2 2-2h1.5a1 1 0 0 1 .9.6l.8 1.8a1 1 0 0 1-.2 1.1l-1 1a8 8 0 0 0 3.3 3.3l1-1a1 1 0 0 1 1.1-.2l1.8.8a1 1 0 0 1 .6.9v1.5a2 2 0 0 1-2 2A10 10 0 0 1 134 91z" fill="#FFFFFF" />
+            <form name="callbackForm" ng-submit="submitCallback($event)" novalidate class="hero-form-body">
+              <!-- Honeypot anti-spam -->
+              <input type="text" name="website_url" ng-model="formData.honeypot" style="display:none !important;" tabindex="-1" autocomplete="off">
 
-          <!-- Signal rays from phone -->
-          <path d="M158 84a10 10 0 0 1 0 14" stroke="#EA580C" stroke-width="2" stroke-linecap="round" fill="none" />
-          <path d="M164 78a18 18 0 0 1 0 26" stroke="#EA580C" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6" />
-        </svg>
+              <!-- Row 1: Name fields -->
+              <div class="form-row-2">
+                <div class="form-field-group" ng-class="{'has-focus': isFieldFocused('firstName'), 'has-value': !!formData.firstName, 'has-error': touchedFields.firstName && fieldErrors.firstName}">
+                  <input
+                    type="text"
+                    id="hero-firstname"
+                    name="firstName"
+                    ng-model="formData.firstName"
+                    ng-focus="onFieldFocus('firstName')"
+                    ng-blur="onFieldBlur('firstName')"
+                    class="form-input"
+                    placeholder=" "
+                    required
+                    autocomplete="given-name"
+                  />
+                  <label for="hero-firstname" class="form-floating-label">First Name *</label>
+                  <span ng-if="touchedFields.firstName && fieldErrors.firstName" class="form-field-error-text">{{fieldErrors.firstName}}</span>
+                </div>
+
+                <div class="form-field-group" ng-class="{'has-focus': isFieldFocused('lastName'), 'has-value': !!formData.lastName, 'has-error': touchedFields.lastName && fieldErrors.lastName}">
+                  <input
+                    type="text"
+                    id="hero-lastname"
+                    name="lastName"
+                    ng-model="formData.lastName"
+                    ng-focus="onFieldFocus('lastName')"
+                    ng-blur="onFieldBlur('lastName')"
+                    class="form-input"
+                    placeholder=" "
+                    required
+                    autocomplete="family-name"
+                  />
+                  <label for="hero-lastname" class="form-floating-label">Last Name *</label>
+                  <span ng-if="touchedFields.lastName && fieldErrors.lastName" class="form-field-error-text">{{fieldErrors.lastName}}</span>
+                </div>
+              </div>
+
+              <!-- Row 2: Mobile & Email -->
+              <div class="form-row-2">
+                <div class="form-field-group" ng-class="{'has-focus': isFieldFocused('mobile'), 'has-value': !!formData.mobile, 'has-error': touchedFields.mobile && fieldErrors.mobile}">
+                  <div class="mobile-input-wrapper">
+                    <span class="mobile-country-code">+91</span>
+                    <input
+                      type="tel"
+                      id="hero-mobile"
+                      name="mobile"
+                      ng-model="formData.mobile"
+                      ng-focus="onFieldFocus('mobile')"
+                      ng-blur="onFieldBlur('mobile')"
+                      class="form-input mobile-input"
+                      placeholder=" "
+                      maxlength="10"
+                      required
+                    />
+                  </div>
+                  <label for="hero-mobile" class="form-floating-label phone-floating-label">Mobile Number *</label>
+                  <span ng-if="touchedFields.mobile && fieldErrors.mobile" class="form-field-error-text">{{fieldErrors.mobile}}</span>
+                </div>
+
+                <div class="form-field-group" ng-class="{'has-focus': isFieldFocused('email'), 'has-value': !!formData.email, 'has-error': touchedFields.email && fieldErrors.email}">
+                  <input
+                    type="email"
+                    id="hero-email"
+                    name="email"
+                    ng-model="formData.email"
+                    ng-focus="onFieldFocus('email')"
+                    ng-blur="onFieldBlur('email')"
+                    class="form-input"
+                    placeholder=" "
+                    required
+                  />
+                  <label for="hero-email" class="form-floating-label">Email Address *</label>
+                  <span ng-if="touchedFields.email && fieldErrors.email" class="form-field-error-text">{{fieldErrors.email}}</span>
+                </div>
+              </div>
+
+              <!-- Row 3: User Type & Business Name -->
+              <div class="form-row-2">
+                <div class="form-field-group is-select has-value">
+                  <select
+                    id="hero-usertype"
+                    name="userType"
+                    ng-model="formData.userType"
+                    class="form-input form-select"
+                  >
+                    <option ng-repeat="ut in userTypes" value="{{ut}}">{{ut}}</option>
+                  </select>
+                  <label for="hero-usertype" class="form-floating-label">I am a *</label>
+                </div>
+
+                <div class="form-field-group" ng-if="formData.userType !== 'Customer'" ng-class="{'has-focus': isFieldFocused('businessName'), 'has-value': !!formData.businessName}">
+                  <input
+                    type="text"
+                    id="hero-business"
+                    name="businessName"
+                    ng-model="formData.businessName"
+                    ng-focus="onFieldFocus('businessName')"
+                    ng-blur="onFieldBlur('businessName')"
+                    class="form-input"
+                    placeholder=" "
+                  />
+                  <label for="hero-business" class="form-floating-label">Business / Shop Name</label>
+                </div>
+              </div>
+
+              <!-- Row 4: City & PIN Code -->
+              <div class="form-row-2">
+                <div class="form-field-group" ng-class="{'has-focus': isFieldFocused('city'), 'has-value': !!formData.city}">
+                  <input
+                    type="text"
+                    id="hero-city"
+                    name="city"
+                    ng-model="formData.city"
+                    ng-focus="onFieldFocus('city')"
+                    ng-blur="onFieldBlur('city')"
+                    class="form-input"
+                    placeholder=" "
+                  />
+                  <label for="hero-city" class="form-floating-label">City</label>
+                </div>
+
+                <div class="form-field-group" ng-class="{'has-focus': isFieldFocused('pin'), 'has-value': !!formData.pin, 'has-error': touchedFields.pin && fieldErrors.pin}">
+                  <input
+                    type="text"
+                    id="hero-pin"
+                    name="pin"
+                    ng-model="formData.pin"
+                    ng-focus="onFieldFocus('pin')"
+                    ng-blur="onFieldBlur('pin')"
+                    class="form-input"
+                    placeholder=" "
+                    maxlength="6"
+                  />
+                  <label for="hero-pin" class="form-floating-label">PIN Code</label>
+                  <span ng-if="touchedFields.pin && fieldErrors.pin" class="form-field-error-text">{{fieldErrors.pin}}</span>
+                </div>
+              </div>
+
+              <!-- Primary Interest Selector -->
+              <div class="form-field-group is-select has-value">
+                <select
+                  id="hero-interested"
+                  name="interestedIn"
+                  ng-model="formData.interestedIn"
+                  class="form-input form-select"
+                >
+                  <option ng-repeat="opt in interestOptions" value="{{opt}}">{{opt}}</option>
+                </select>
+                <label for="hero-interested" class="form-floating-label">Interested in *</label>
+              </div>
+
+              <!-- CONDITIONAL BLOCK: Travel Packages -->
+              <div ng-if="formData.interestedIn === 'Travel packages'" class="form-conditional-block" style="background: #F8F6FF; border: 1px solid #E5DFF5; border-radius: 14px; padding: 14px; margin-bottom: 16px;">
+                <h4 style="font-size: 0.84rem; color: #5336A8; margin-bottom: 10px; font-weight: 700;">Package Preference</h4>
+
+                <div class="form-field-group has-value" style="margin-bottom: 10px;">
+                  <label for="travel-pkg-select" class="form-floating-label">Select Package *</label>
+                  <select id="travel-pkg-select" ng-model="formData.packageTitle" class="form-input form-select">
+                    <option value="Other destination">Other destination</option>
+                    <option ng-repeat="p in packagesList" value="{{p.title}}">{{p.title}} ({{p.destination}} &middot; {{p.duration}})</option>
+                  </select>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-field-group" ng-class="{'has-value': !!formData.travelDate, 'has-error': touchedFields.travelDate && fieldErrors.travelDate}">
+                    <label for="travel-date" class="form-floating-label">Travel Month *</label>
+                    <input type="text" id="travel-date" ng-model="formData.travelDate" placeholder="e.g. October 2026" class="form-input" required>
+                    <span ng-if="touchedFields.travelDate && fieldErrors.travelDate" class="form-field-error-text">{{fieldErrors.travelDate}}</span>
+                  </div>
+
+                  <div class="form-field-group has-value">
+                    <label class="form-floating-label">Travellers</label>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+                      <button type="button" class="btn btn-secondary" style="height: 32px; width: 32px; padding: 0;" ng-click="decrementAdults()">-</button>
+                      <strong style="min-width: 24px; text-align: center; font-size: 14px;">{{formData.adults}}</strong>
+                      <button type="button" class="btn btn-secondary" style="height: 32px; width: 32px; padding: 0;" ng-click="incrementAdults()">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CONDITIONAL BLOCK: Gift Cards -->
+              <div ng-if="formData.interestedIn === 'Gift cards'" class="form-conditional-block" style="background: #F8F6FF; border: 1px solid #E5DFF5; border-radius: 14px; padding: 14px; margin-bottom: 16px;">
+                <h4 style="font-size: 0.84rem; color: #5336A8; margin-bottom: 10px; font-weight: 700;">Gift Card Preference</h4>
+
+                <div class="form-field-group has-value" style="margin-bottom: 10px;">
+                  <label for="card-select" class="form-floating-label">Choose Gift Card</label>
+                  <select id="card-select" ng-model="formData.giftCardName" class="form-input form-select">
+                    <option value="">-- Select Gift Card --</option>
+                    <option ng-repeat="c in giftCardsList" value="{{c.name}}">{{c.name}} ({{c.category}})</option>
+                  </select>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-field-group has-value">
+                    <label for="card-amt" class="form-floating-label">Amount per card</label>
+                    <select id="card-amt" ng-model="formData.amount" class="form-input form-select">
+                      <option value="1000">₹1,000</option>
+                      <option value="2000">₹2,000</option>
+                      <option value="5000">₹5,000</option>
+                      <option value="10000">₹10,000</option>
+                    </select>
+                  </div>
+
+                  <div class="form-field-group has-value">
+                    <label for="card-qty" class="form-floating-label">Quantity</label>
+                    <input type="number" id="card-qty" ng-model="formData.quantity" min="1" max="1000" class="form-input">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Message (Optional) -->
+              <div class="form-field-group" ng-class="{'has-focus': isFieldFocused('message'), 'has-value': !!formData.message}">
+                <textarea
+                  id="hero-message"
+                  name="message"
+                  ng-model="formData.message"
+                  ng-focus="onFieldFocus('message')"
+                  ng-blur="onFieldBlur('message')"
+                  class="form-input form-textarea"
+                  rows="2"
+                  placeholder=" "
+                  maxlength="500"
+                ></textarea>
+                <label for="hero-message" class="form-floating-label">Your Message or Query (Optional)</label>
+              </div>
+
+              <!-- Consent Checkbox -->
+              <div class="form-checkbox-group" ng-class="{'has-error': touchedFields.consent && fieldErrors.consent}">
+                <label class="custom-checkbox-wrapper">
+                  <input
+                    type="checkbox"
+                    name="consent"
+                    ng-model="formData.consent"
+                    required
+                    class="custom-checkbox-input"
+                  />
+                  <span class="custom-checkbox-box" aria-hidden="true">
+                    <svg class="custom-checkbox-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span class="custom-checkbox-label">
+                    I agree to be contacted by Quirky Quest by phone, WhatsApp or email regarding my enquiry.
+                  </span>
+                </label>
+                <span ng-if="touchedFields.consent && fieldErrors.consent" class="form-field-error-text">{{fieldErrors.consent}}</span>
+              </div>
+
+              <!-- Submit Button -->
+              <button
+                type="submit"
+                class="btn btn-primary btn-block form-submit-btn"
+                ng-disabled="isSubmitting"
+              >
+                <span ng-if="!isSubmitting">Request a Callback &rarr;</span>
+                <span ng-if="isSubmitting">Connecting with our team...</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Success State -->
+          <div ng-if="isSuccess" class="form-success-card" role="region" aria-live="polite">
+            <div class="success-icon-wrap" aria-hidden="true">&#10003;</div>
+            <h3 class="success-title">Thank you! We've got your enquiry.</h3>
+            <p class="success-desc">
+              Your reference number: <strong style="color: var(--brand-700);">{{leadId}}</strong>.
+            </p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+              We've also emailed this enquiry to our sales team. A specialist will reach out shortly.
+            </p>
+            <button type="button" class="btn btn-secondary btn-sm" ng-click="resetForm()">
+              Send Another Enquiry
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>

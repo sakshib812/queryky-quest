@@ -1,0 +1,20 @@
+{
+  "redirect_old_travel_slug": true,
+  "travel_destinations_count": 5,
+  "travel_cards_count": 10,
+  "travel_has_no_prices": true,
+  "travel_has_no_filters": true,
+  "travel_modal_submission": true,
+  "giftcards_categories_count": 4,
+  "giftcards_brands_count": 10,
+  "giftcards_has_no_discounts": true,
+  "giftcard_detail_chips_count": 4,
+  "giftcard_detail_amount_selection": true,
+  "giftcard_modal_value_badge": true,
+  "giftcard_modal_submission": true,
+  "unknown_giftcard_friendly_not_found": true,
+  "blinkit_renders_placeholder": true,
+  "navbar_travel_link_present": true,
+  "navbar_giftcards_link_present": true,
+  "console_errors": []
+}

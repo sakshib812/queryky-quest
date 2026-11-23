@@ -1,0 +1,172 @@
+<!-- ==========================================================================
+     GIFT CARD DETAIL PAGE (/gift-cards/:slug)
+     Centered 2-column layout (max 920px), square 420px image, value panel, solid button
+     ========================================================================== -->
+<div class="giftcard-detail-page" ng-controller="GiftCardDetailController">
+
+  <!-- Friendly Not Found State -->
+  <div class="container" ng-if="notFound">
+    <div class="giftcard-not-found-box">
+      <div class="not-found-icon">?</div>
+      <h2 class="not-found-title">Gift card not found</h2>
+      <p class="not-found-sub">We could not find the gift card you are looking for.</p>
+      <a href="#/gift-cards" class="btn btn-primary">Browse all gift cards</a>
+    </div>
+  </div>
+
+  <!-- Detail Content (When Gift Card is Found) -->
+  <div class="giftcard-detail-wrapper" ng-if="!notFound && giftCard">
+
+    <!-- Header Block: Breadcrumb & Title aligned to wrapper's left edge -->
+    <header class="detail-header-block">
+      <nav aria-label="Breadcrumb" class="detail-breadcrumb">
+        <a href="#/">Home</a>
+        <span class="sep" aria-hidden="true">&rsaquo;</span>
+        <a href="#/gift-cards">Gift Cards</a>
+        <span class="sep" aria-hidden="true">&rsaquo;</span>
+        <a ng-href="#/gift-cards?category={{giftCard.categorySlug}}">{{giftCard.category}}</a>
+        <span class="sep" aria-hidden="true">&rsaquo;</span>
+        <span class="current">{{giftCard.name}}</span>
+      </nav>
+      <h1 class="detail-brand-title">{{giftCard.name}} Gift Card</h1>
+    </header>
+
+    <!-- 2 Columns Layout: Left Square Image (420px), Right Sticky Value Panel (1fr), 48px Gap -->
+    <div class="giftcard-detail-grid">
+
+      <!-- Left Column: Voucher Card Image (like image 3, ~16:10 / 1.71 ratio with rounded corners and no watermark) -->
+      <div class="detail-image-column">
+        <div class="detail-voucher-image-box" aria-label="{{giftCard.name}} gift card preview">
+          <img
+            ng-if="giftCard.voucherImage || giftCard.image"
+            ng-src="{{giftCard.voucherImage || giftCard.image}}"
+            class="detail-voucher-img"
+            alt="{{giftCard.name}} gift card"
+            loading="eager"
+            decoding="async"
+          />
+          <div ng-if="!giftCard.voucherImage && !giftCard.image" class="giftcard-square-fallback detail-fallback-box">
+            <span class="gc-fallback-name" style="font-size: 20px;">{{giftCard.name}}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Value Selection Panel -->
+      <aside class="detail-panel-column" aria-label="Select Gift Card Value">
+        <div class="detail-value-panel">
+          
+          <div class="panel-heading-row">
+            <h2 class="panel-title">Gift card value</h2>
+            <div class="panel-avatar-circle" aria-hidden="true">
+              <img
+                ng-if="giftCard.image"
+                ng-src="{{giftCard.image}}"
+                alt="{{giftCard.name}} logo"
+              />
+              <span ng-if="!giftCard.image">{{giftCard.name.slice(0, 2)}}</span>
+            </div>
+          </div>
+
+          <p class="panel-instruction">Select an amount to request callback:</p>
+
+          <!-- Amount Chips (Radio Group with Keyboard Arrow Support) -->
+          <div
+            class="amount-chips-group"
+            role="radiogroup"
+            aria-label="Available amounts"
+          >
+            <button
+              type="button"
+              role="radio"
+              ng-repeat="amt in amounts track by $index"
+              class="amount-chip-btn"
+              ng-class="{'is-active': selectedAmount === amt}"
+              aria-checked="{{selectedAmount === amt}}"
+              tabindex="{{selectedAmount === amt ? 0 : -1}}"
+              ng-click="selectAmount(amt)"
+              ng-keydown="onChipKeydown($event, $index)"
+            >
+              &#8377;{{amt | number:0}}
+            </button>
+          </div>
+
+          <!-- Dynamic Selected Value Summary -->
+          <div class="selected-amount-summary" aria-live="polite">
+            <span class="summary-label">Selected value:</span>
+            <span class="summary-value">&#8377;{{selectedAmount | number:0}}</span>
+          </div>
+
+          <!-- Solid Action Button (No gradient, no glow, no arrow) -->
+          <button
+            type="button"
+            class="detail-action-btn"
+            ng-click="openCardModal($event)"
+            aria-label="Get this {{giftCard.name}} card valued at {{selectedAmount}} rupees"
+          >
+            Get this card
+          </button>
+
+          <!-- Friendly Note -->
+          <p class="panel-note-text">
+            <span>&#10003;</span> We will confirm brand availability, validity and voucher delivery with you.
+          </p>
+
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- How It Works Strip -->
+    <section class="detail-how-it-works-strip" aria-label="How gift cards work">
+      <div class="how-step">
+        <div class="how-step-num">1</div>
+        <div class="how-step-body">
+          <h3 class="how-step-title">Select &amp; Enquire</h3>
+          <p class="how-step-desc">Pick your brand and desired denomination.</p>
+        </div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">2</div>
+        <div class="how-step-body">
+          <h3 class="how-step-title">Quick Callback</h3>
+          <p class="how-step-desc">Our sales team calls you with confirmed terms.</p>
+        </div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">3</div>
+        <div class="how-step-body">
+          <h3 class="how-step-title">Instant Digital Delivery</h3>
+          <p class="how-step-desc">Receive valid codes via SMS and email.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- More in Category Row (Using Square Tiles) -->
+    <section class="detail-more-section" ng-if="moreCards && moreCards.length > 0" aria-label="More cards in this category">
+      <h2 class="more-section-title">More in {{giftCard.category}}</h2>
+      <div class="giftcards-square-grid">
+        <a
+          ng-repeat="card in moreCards track by card.id"
+          class="giftcard-square-tile"
+          ng-href="#/gift-cards/{{card.slug}}"
+          aria-label="{{card.name}} gift card"
+        >
+          <div class="giftcard-square-frame">
+            <img
+              ng-if="card.image"
+              ng-src="{{card.image}}"
+              class="giftcard-square-img"
+              alt="{{card.name}} gift card"
+              loading="lazy"
+            />
+            <div ng-if="!card.image" class="giftcard-square-fallback">
+              <span class="gc-fallback-name">{{card.name}}</span>
+            </div>
+          </div>
+          <span class="giftcard-brand-name">{{card.name}}</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</div>

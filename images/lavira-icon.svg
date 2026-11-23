@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" width="64" height="64">
+  <defs>
+    <linearGradient id="laviraIconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5336A8" />
+      <stop offset="50%" stop-color="#6D4FC9" />
+      <stop offset="100%" stop-color="#9C82EA" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#laviraIconGrad)" />
+  <path d="M24 18 V42 C24 44.5 26 46 28.5 46 H42 C43.2 46 44 45.2 44 44 C44 42.8 43.2 42 42 42 H30 V18 C30 16.8 29.2 16 28 16 C26.8 16 25.5 16.8 24 18 Z" fill="#FFFFFF" />
+  <path d="M43 19 C43 23 47 23 47 23 C47 23 43 23 43 27 C43 23 39 23 39 23 C39 23 43 23 43 19 Z" fill="#EFEAFD" />
+</svg>

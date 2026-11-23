@@ -1,0 +1,239 @@
+<!-- ==========================================================================
+     CONTACT & PARTNER ENQUIRY VIEW (/contact)
+     ========================================================================== -->
+<div class="contact-page-view" ng-controller="HeroContactController">
+  <!-- Banner -->
+  <div class="page-banner" style="background: linear-gradient(135deg, #F3EFFE 0%, #E4DBFC 100%); padding: 60px 0 40px; border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: var(--brand-700); margin-bottom: 12px;">
+        <a href="#/" style="color: var(--brand-600); text-decoration: none;">Home</a> &rsaquo; <span>Contact</span>
+      </nav>
+      <h1 style="font-size: 2.4rem; font-weight: 800; color: var(--text-strong); margin-bottom: 8px;">Contact Us</h1>
+      <p style="font-size: 1.1rem; color: var(--text-body); max-width: 600px;">
+        Share a few details and our sales team will reach out with the right solutions.
+      </p>
+    </div>
+  </div>
+
+  <div class="container" style="padding: 60px 0 80px;">
+    <div class="contact-page-grid">
+      <!-- Left Column: Unified Enquiry Form Card -->
+      <div id="contact" class="hero-contact-card" style="box-shadow: var(--shadow-lift);" tabindex="-1">
+        <div ng-if="!isSuccess" class="hero-form-inner">
+          <div class="hero-card-header">
+            <span class="hero-card-badge">ENQUIRY FORM</span>
+            <h2 class="hero-card-title">Send us an enquiry</h2>
+            <p class="hero-card-subtitle">Fill in your information and our specialists will contact you.</p>
+          </div>
+
+          <div ng-if="errorMsg" class="form-global-error" role="alert">
+            <span>{{errorMsg}}</span>
+          </div>
+
+          <form ng-submit="submitCallback($event)" novalidate class="hero-form-body">
+            <!-- Row 1: Names -->
+            <div class="form-row-2">
+              <div class="form-field-group" ng-class="{\'has-value\': !!formData.firstName, \'has-error\': touchedFields.firstName && fieldErrors.firstName}">
+                <input type="text" id="contact-first" ng-model="formData.firstName" ng-blur="onFieldBlur(\'firstName\')" class="form-input" placeholder=" " required>
+                <label for="contact-first" class="form-floating-label">First Name *</label>
+                <span ng-if="touchedFields.firstName && fieldErrors.firstName" class="form-field-error-text">{{fieldErrors.firstName}}</span>
+              </div>
+              <div class="form-field-group" ng-class="{\'has-value\': !!formData.lastName, \'has-error\': touchedFields.lastName && fieldErrors.lastName}">
+                <input type="text" id="contact-last" ng-model="formData.lastName" ng-blur="onFieldBlur(\'lastName\')" class="form-input" placeholder=" " required>
+                <label for="contact-last" class="form-floating-label">Last Name *</label>
+                <span ng-if="touchedFields.lastName && fieldErrors.lastName" class="form-field-error-text">{{fieldErrors.lastName}}</span>
+              </div>
+            </div>
+
+            <!-- Row 2: Mobile & Email -->
+            <div class="form-row-2">
+              <div class="form-field-group" ng-class="{\'has-value\': !!formData.mobile, \'has-error\': touchedFields.mobile && fieldErrors.mobile}">
+                <div class="mobile-input-wrapper">
+                  <span class="mobile-country-code">+91</span>
+                  <input type="tel" id="contact-mobile" ng-model="formData.mobile" ng-blur="onFieldBlur(\'mobile\')" placeholder=" " maxlength="10" class="form-input mobile-input" required>
+                </div>
+                <label for="contact-mobile" class="form-floating-label phone-floating-label">Mobile Number *</label>
+                <span ng-if="touchedFields.mobile && fieldErrors.mobile" class="form-field-error-text">{{fieldErrors.mobile}}</span>
+              </div>
+              <div class="form-field-group" ng-class="{\'has-value\': !!formData.email, \'has-error\': touchedFields.email && fieldErrors.email}">
+                <input type="email" id="contact-email" ng-model="formData.email" ng-blur="onFieldBlur(\'email\')" placeholder=" " class="form-input" required>
+                <label for="contact-email" class="form-floating-label">Email Address *</label>
+                <span ng-if="touchedFields.email && fieldErrors.email" class="form-field-error-text">{{fieldErrors.email}}</span>
+              </div>
+            </div>
+
+            <!-- Row 3: User Type & Business -->
+            <div class="form-row-2">
+              <div class="form-field-group has-value">
+                <label class="form-floating-label">I am a *</label>
+                <select ng-model="formData.userType" class="form-input form-select">
+                  <option ng-repeat="ut in userTypes" value="{{ut}}">{{ut}}</option>
+                </select>
+              </div>
+              <div class="form-field-group" ng-if="formData.userType !== 'Customer'" ng-class="{'has-value': !!formData.businessName}">
+                <label class="form-floating-label">Business / Shop Name</label>
+                <input type="text" ng-model="formData.businessName" class="form-input">
+              </div>
+            </div>
+
+            <!-- Row 4: City & PIN -->
+            <div class="form-row-2">
+              <div class="form-field-group" ng-class="{'has-value': !!formData.city}">
+                <label class="form-floating-label">City</label>
+                <input type="text" ng-model="formData.city" class="form-input">
+              </div>
+              <div class="form-field-group" ng-class="{'has-value': !!formData.pin}">
+                <label class="form-floating-label">PIN Code</label>
+                <input type="text" ng-model="formData.pin" maxlength="6" class="form-input">
+              </div>
+            </div>
+
+            <!-- Interest -->
+            <div class="form-field-group has-value">
+              <label class="form-floating-label">Interested in *</label>
+              <select ng-model="formData.interestedIn" class="form-input form-select">
+                <option ng-repeat="opt in interestOptions" value="{{opt}}">{{opt}}</option>
+              </select>
+            </div>
+
+            <!-- CONDITIONAL BLOCK: Travel Packages -->
+            <div ng-if="formData.interestedIn === 'Travel packages'" class="form-conditional-block" style="background: #F8F6FF; border: 1px solid #E5DFF5; border-radius: 14px; padding: 14px; margin-bottom: 16px;">
+              <h4 style="font-size: 0.84rem; color: #5336A8; margin-bottom: 10px; font-weight: 700;">Package Preference</h4>
+
+              <div class="form-field-group has-value" style="margin-bottom: 10px;">
+                <label class="form-floating-label">Select Package *</label>
+                <select ng-model="formData.packageTitle" class="form-input form-select">
+                  <option value="Other destination">Other destination</option>
+                  <option ng-repeat="p in packagesList" value="{{p.title}}">{{p.title}} ({{p.destination}} &middot; {{p.duration}})</option>
+                </select>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field-group" ng-class="{'has-value': !!formData.travelDate, 'has-error': touchedFields.travelDate && fieldErrors.travelDate}">
+                  <label class="form-floating-label">Travel Month *</label>
+                  <input type="text" ng-model="formData.travelDate" placeholder="e.g. October 2026" class="form-input" required>
+                  <span ng-if="touchedFields.travelDate && fieldErrors.travelDate" class="form-field-error-text">{{fieldErrors.travelDate}}</span>
+                </div>
+
+                <div class="form-field-group has-value">
+                  <label class="form-floating-label">Travellers</label>
+                  <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+                    <button type="button" class="btn btn-secondary" style="height: 32px; width: 32px; padding: 0;" ng-click="decrementAdults()">-</button>
+                    <strong style="min-width: 24px; text-align: center; font-size: 14px;">{{formData.adults}}</strong>
+                    <button type="button" class="btn btn-secondary" style="height: 32px; width: 32px; padding: 0;" ng-click="incrementAdults()">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CONDITIONAL BLOCK: Gift Cards -->
+            <div ng-if="formData.interestedIn === 'Gift cards'" class="form-conditional-block" style="background: #F8F6FF; border: 1px solid #E5DFF5; border-radius: 14px; padding: 14px; margin-bottom: 16px;">
+              <h4 style="font-size: 0.84rem; color: #5336A8; margin-bottom: 10px; font-weight: 700;">Gift Card Preference</h4>
+
+              <div class="form-field-group has-value" style="margin-bottom: 10px;">
+                <label class="form-floating-label">Choose Gift Card</label>
+                <select ng-model="formData.giftCardName" class="form-input form-select">
+                  <option value="">-- Select Gift Card --</option>
+                  <option ng-repeat="c in giftCardsList" value="{{c.name}}">{{c.name}} ({{c.category}})</option>
+                </select>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field-group has-value">
+                  <label class="form-floating-label">Amount per card</label>
+                  <select ng-model="formData.amount" class="form-input form-select">
+                    <option value="1000">₹1,000</option>
+                    <option value="2000">₹2,000</option>
+                    <option value="5000">₹5,000</option>
+                    <option value="10000">₹10,000</option>
+                  </select>
+                </div>
+
+                <div class="form-field-group has-value">
+                  <label class="form-floating-label">Quantity</label>
+                  <input type="number" ng-model="formData.quantity" min="1" max="1000" class="form-input">
+                </div>
+              </div>
+            </div>
+
+            <!-- Message -->
+            <div class="form-field-group" ng-class="{'has-value': !!formData.message}">
+              <label class="form-floating-label">Message / Details</label>
+              <textarea ng-model="formData.message" rows="3" class="form-input form-textarea" maxlength="500"></textarea>
+            </div>
+
+            <!-- Consent Checkbox -->
+            <div class="form-checkbox-group" ng-class="{'has-error': touchedFields.consent && fieldErrors.consent}">
+              <label class="custom-checkbox-wrapper">
+                <input
+                  type="checkbox"
+                  name="consent"
+                  ng-model="formData.consent"
+                  required
+                  class="custom-checkbox-input"
+                />
+                <span class="custom-checkbox-box" aria-hidden="true">
+                  <svg class="custom-checkbox-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span class="custom-checkbox-label">
+                  I agree to be contacted by Quirky Quest by phone, WhatsApp or email regarding my enquiry.
+                </span>
+              </label>
+              <span ng-if="touchedFields.consent && fieldErrors.consent" class="form-field-error-text">{{fieldErrors.consent}}</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" ng-disabled="isSubmitting">
+              {{isSubmitting ? 'Submitting Enquiry...' : 'Request a Callback →'}}
+            </button>
+          </form>
+        </div>
+
+        <div ng-if="isSuccess" class="form-success-card">
+          <div class="success-icon-wrap">&#10003;</div>
+          <h3 class="success-title">Enquiry Received!</h3>
+          <p class="success-desc">Reference Number: <strong style="color: var(--brand-700);">{{leadId}}</strong></p>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+            We've also emailed this enquiry to our sales team. A specialist will call you back shortly.
+          </p>
+          <button type="button" class="btn btn-secondary btn-sm" ng-click="resetForm()">Submit Another Enquiry</button>
+        </div>
+      </div>
+
+      <!-- Right Column: Contact Information -->
+      <div class="contact-info-col">
+        <div style="background: var(--white); border: 1px solid var(--border); border-radius: 24px; padding: 24px; box-shadow: var(--shadow-soft); margin-bottom: 16px;">
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text-strong); margin-bottom: 20px;">Direct Communication</h3>
+
+          <div style="margin-bottom: 16px;">
+            <span style="font-size: 0.78rem; font-weight: 700; color: var(--brand-700); text-transform: uppercase; display: block; margin-bottom: 4px;">Public Email</span>
+            <a href="mailto:support@quirkyquest.in" style="font-size: 1rem; color: var(--text-strong); text-decoration: none; font-weight: 600;">support@quirkyquest.in</a>
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <span style="font-size: 0.78rem; font-weight: 700; color: var(--brand-700); text-transform: uppercase; display: block; margin-bottom: 4px;">Phone Hotline</span>
+            <a href="tel:+91 00000 00000" style="font-size: 1rem; color: var(--text-strong); text-decoration: none; font-weight: 600;">+91 00000 00000</a>
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <span style="font-size: 0.78rem; font-weight: 700; color: var(--brand-700); text-transform: uppercase; display: block; margin-bottom: 4px;">Registered Office</span>
+            <address style="font-style: normal; font-size: 0.95rem; color: var(--text-body); line-height: 1.5;">
+              <strong>Quirky Quest E Commerce and Travel Solutions Pvt Ltd</strong><br>
+              Near Darshan Dairy, Bus Stand Road<br>
+              Maur Mandi, Bathinda, Punjab 151509<br>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">GSTIN: 03AABCQ0036E1Z7</span><br>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Directors: Sapna Rani, Yash Kumar</span>
+            </address>
+          </div>
+
+          <div style="border-top: 1px solid var(--border); padding-top: 20px;">
+            <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; display: block; margin-bottom: 4px;">Operating Hours</span>
+            <p style="font-size: 0.88rem; color: var(--text-body); margin: 0;">Monday &ndash; Saturday: 9:30 AM to 6:30 PM IST</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

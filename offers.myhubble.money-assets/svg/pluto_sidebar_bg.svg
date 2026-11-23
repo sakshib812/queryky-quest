@@ -1,0 +1,21 @@
+<svg width="280" height="272" viewBox="0 0 280 272" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2693_68464)">
+<g filter="url(#filter0_f_2693_68464)">
+<ellipse cx="70.5016" cy="-72.5008" rx="180.5" ry="87.5" transform="rotate(-20.6454 70.5016 -72.5008)" fill="url(#paint0_linear_2693_68464)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_2693_68464" x="-345.23" y="-420.21" width="831.465" height="695.419" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="122" result="effect1_foregroundBlur_2693_68464"/>
+</filter>
+<linearGradient id="paint0_linear_2693_68464" x1="-109.998" y1="-72.5008" x2="251.002" y2="-72.5008" gradientUnits="userSpaceOnUse">
+<stop stop-color="#858FFF"/>
+<stop offset="1" stop-color="#ECA477"/>
+</linearGradient>
+<clipPath id="clip0_2693_68464">
+<rect width="280" height="272" fill="white"/>
+</clipPath>
+</defs>
+</svg>

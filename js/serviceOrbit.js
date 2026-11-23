@@ -1,5 +1,5 @@
 /**
- * Goyal Traders - Service Orbit Motion & Parallax Controller
+ * Lavira - Service Orbit Motion & Parallax Controller
  * Handles entrance animation, smooth rAF mouse parallax, off-screen pausing,
  * and prefers-reduced-motion accessibility.
  */

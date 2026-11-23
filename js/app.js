@@ -1,6 +1,7 @@
 /**
- * Paisara Fintech - Complete AngularJS 1.8 Application
+ * Lavira - Complete AngularJS 1.8 Application
  * Single Page Application Architecture
+ * Payments · Travel · Gifting for Retailers & Partners
  */
 
 (function () {
@@ -17,6 +18,27 @@
         templateUrl: 'views/home.html',
         controller: 'HomeController'
       })
+      .when('/travel', {
+        templateUrl: 'views/travel.html',
+        controller: 'TravelController'
+      })
+      .when('/travel/:slug', {
+        redirectTo: function () {
+          return '/travel';
+        }
+      })
+      .when('/gift-cards', {
+        templateUrl: 'views/gift-cards.html',
+        controller: 'GiftCardsController'
+      })
+      .when('/gift-cards/:slug', {
+        templateUrl: 'views/gift-card-detail.html',
+        controller: 'GiftCardDetailController'
+      })
+      .when('/contact', {
+        templateUrl: 'views/contact.html',
+        controller: 'ContactPageController'
+      })
       .when('/privacy-policy', {
         templateUrl: 'views/privacy-policy.html',
         controller: 'PolicyController'
@@ -29,16 +51,13 @@
         templateUrl: 'views/refund-policy.html',
         controller: 'PolicyController'
       })
-      .when('/contact', {
-        redirectTo: '/'
-      })
       .otherwise({
         redirectTo: '/'
       });
   }]);
 
-  // Root Controller (Global navigation & smooth scroll helpers)
-  app.controller('RootController', ['$scope', '$location', '$anchorScroll', '$window', '$timeout', function ($scope, $location, $anchorScroll, $window, $timeout) {
+  // Root Controller (Global navigation, scroll helpers, & Shared Reusable Popup Modal)
+  app.controller('RootController', ['$scope', '$rootScope', '$location', '$window', '$timeout', '$sce', function ($scope, $rootScope, $location, $window, $timeout, $sce) {
     $scope.isScrolled = false;
     $scope.showBackToTop = false;
 
@@ -74,19 +93,46 @@
     };
 
     function performScroll(targetId) {
-      if (targetId === 'hero' || targetId === 'hero-contact-card' || targetId === 'contact') {
-        var el = document.getElementById('hero') || document.getElementById('hero-contact-card');
+      if (targetId === 'hero') {
+        var el = document.getElementById('hero');
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          var input = el.querySelector('input');
-          if (input) {
-            $timeout(function () { input.focus(); }, 400);
+        }
+        return;
+      }
+      if (targetId === 'contact' || targetId === 'hero-contact-card') {
+        var el = document.getElementById('contact') || document.getElementById('hero-contact-card');
+        if (el) {
+          var headerOffset = 64;
+          var elementPosition = el.getBoundingClientRect().top + ($window.pageYOffset || 0);
+          var offsetPosition = elementPosition - headerOffset;
+          $window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
+          var card = document.getElementById('hero-contact-card') || el.querySelector('.hero-contact-card') || el;
+          if (card) {
+            card.classList.remove('form-glow-pulse', 'glow-pulse');
+            void card.offsetWidth;
+            card.classList.add('glow-pulse');
+            var input = card.querySelector('input:not([type=hidden])');
+            if (input) {
+              $timeout(function () { input.focus(); }, 400);
+            }
           }
         }
         return;
       }
       var el = document.getElementById(targetId);
       if (el) {
+        var allReveal = document.querySelectorAll('.reveal-on-scroll');
+        var targetTop = el.getBoundingClientRect().top + ($window.scrollY || 0);
+        for (var i = 0; i < allReveal.length; i++) {
+          var rTop = allReveal[i].getBoundingClientRect().top + ($window.scrollY || 0);
+          if (rTop <= targetTop + 500) {
+            allReveal[i].classList.add('is-revealed');
+          }
+        }
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else if (targetId && (targetId.indexOf('service') !== -1 || targetId === 'services')) {
         var servicesEl = document.getElementById('services');
@@ -95,778 +141,420 @@
         }
       }
     }
-  }]);
 
-  // Header Controller
-  
+    // =========================================================================
+    // SHARED REUSABLE POPUP MODAL (Travel & Gift Card Variants)
+    // FLIP Expand Animation from Card / Fallback Fade, 400px compact width
+    // =========================================================================
+    $scope.isModalOpen = false;
+    $scope.modalVariant = 'travel'; // 'travel' or 'gift_card'
+    $scope.modalData = {};
+    $scope.lastFocusedElement = null;
+    var activeSourceRect = null;
 
-  // Policy Pages Controller
-  app.controller('PolicyController', ['$scope', '$window', function ($scope, $window) {
-    // Scroll to top upon entering policy page
-    $window.scrollTo(0, 0);
-  }]);
-
-  // Home Page Controller
-  app.controller('HomeController', ['$scope', '$window', function ($scope, $window) {
-    // Initialize scroll-reveal on home page
-    angular.element(document).ready(function () {
-      var revealEls = document.querySelectorAll('.reveal-on-scroll');
-      if ('IntersectionObserver' in $window && revealEls.length > 0) {
-        var observer = new IntersectionObserver(function (entries, obs) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-revealed');
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.1 });
-
-        revealEls.forEach(function (el) {
-          observer.observe(el);
-        });
-      }
-    });
-  }]);
-
-  // Hero Contact Callback Card Controller
-  // ==========================================================================
-  // Partner Form Card Controller (Unified across Hero, #contact, and /contact)
-  // ==========================================================================
-  app.controller('HeroContactController', ['$scope', '$rootScope', '$location', '$window', '$timeout', function ($scope, $rootScope, $location, $window, $timeout) {
-    var initTimestamp = Date.now();
-
-    $scope.options = [
-      'Become a Retailer / Agent',
-      'Become a Distributor',
-      'Become a Master Distributor',
-      'Whitelabel partnership',
-      'Insurance services',
-      'Recharge & bill payment services',
-      'Other inquiries'
-    ];
-
-    $scope.formData = {
+    $scope.modalForm = {
       firstName: '',
       lastName: '',
       mobile: '',
       email: '',
-      businessName: '',
       city: '',
-      pin: '',
-      interestedIn: $scope.options[0],
+      travelMonth: '',
+      travellers: 2,
+      quantity: 1,
+      message: '',
       consent: false,
       honeypot: ''
     };
 
-    $scope.fieldErrors = {};
-    $scope.touchedFields = {};
-    $scope.focusedField = null;
-    $scope.isSubmitting = false;
-    $scope.isSuccess = false;
-    $scope.errorMsg = '';
-    $scope.lastThreeDigits = '***';
-    $scope.leadId = '';
-
-    // Restore draft from sessionStorage (excluding mobile and email for privacy)
-    try {
-      var savedDraft = $window.sessionStorage.getItem('gt_partner_draft');
-      if (savedDraft) {
-        var parsed = JSON.parse(savedDraft);
-        if (parsed.firstName) $scope.formData.firstName = parsed.firstName;
-        if (parsed.lastName) $scope.formData.lastName = parsed.lastName;
-        if (parsed.businessName) $scope.formData.businessName = parsed.businessName;
-        if (parsed.city) $scope.formData.city = parsed.city;
-        if (parsed.pin) $scope.formData.pin = parsed.pin;
-        if (parsed.interestedIn) $scope.formData.interestedIn = parsed.interestedIn;
-      }
-    } catch (e) {}
-
-    // Save non-sensitive draft on change
-    $scope.saveDraft = function () {
-      try {
-        var draft = {
-          firstName: $scope.formData.firstName,
-          lastName: $scope.formData.lastName,
-          businessName: $scope.formData.businessName,
-          city: $scope.formData.city,
-          pin: $scope.formData.pin,
-          interestedIn: $scope.formData.interestedIn
-        };
-        $window.sessionStorage.setItem('gt_partner_draft', JSON.stringify(draft));
-      } catch (e) {}
+    $scope.modalErrors = {};
+    $scope.modalState = {
+      isSubmitting: false,
+      isSuccess: false,
+      reference: '',
+      errorMessage: ''
     };
 
-    // Pre-select from URL query params: ?service= or ?role=
-    var queryParams = $location.search() || {};
-    var urlTarget = queryParams.service || queryParams.role;
-    if (!urlTarget && $window.location && $window.location.search) {
-      var match = $window.location.search.match(/[?&](service|role)=([^&]+)/);
-      if (match && match[2]) {
-        urlTarget = decodeURIComponent(match[2]);
-      }
-    }
-    if (urlTarget && $window.PartnerFormValidation) {
-      $scope.formData.interestedIn = $window.PartnerFormValidation.matchInterestedOption(urlTarget);
-    }
-
-    // Listen for interest pre-selection from Services cards or Roles cards
-    $rootScope.$on('selectServiceInterest', function (event, interest) {
-      $scope.$applyAsync(function () {
-        if ($window.PartnerFormValidation) {
-          $scope.formData.interestedIn = $window.PartnerFormValidation.matchInterestedOption(interest);
-        }
-      });
-    });
-
-    // Mobile input formatting: numeric only, max 10
-    $scope.onMobileChange = function () {
-      if ($window.PartnerFormValidation) {
-        $scope.formData.mobile = $window.PartnerFormValidation.formatMobile($scope.formData.mobile);
-      } else {
-        $scope.formData.mobile = String($scope.formData.mobile || '').replace(/\D/g, '').slice(0, 10);
-      }
-      if ($scope.touchedFields.mobile) {
-        $scope.validateSingleField('mobile');
-      }
-    };
-
-    // Mobile paste: strip spaces, dashes, +91, 0 prefix
-    $scope.onMobilePaste = function ($event) {
-      var clipboardData = $event.clipboardData || ($event.originalEvent && $event.originalEvent.clipboardData) || $window.clipboardData;
-      if (clipboardData) {
-        var text = clipboardData.getData('text');
-        if (text) {
-          $event.preventDefault();
-          var cleaned = $window.PartnerFormValidation ? $window.PartnerFormValidation.formatMobile(text) : text.replace(/\D/g, '').slice(0, 10);
-          $scope.formData.mobile = cleaned;
-          if ($scope.touchedFields.mobile) {
-            $scope.validateSingleField('mobile');
-          }
-        }
-      }
-    };
-
-    // Name formatting on blur: auto-trim and auto-capitalize
-    $scope.onNameBlur = function (fieldName) {
-      if ($scope.formData[fieldName] && $window.PartnerFormValidation) {
-        $scope.formData[fieldName] = $window.PartnerFormValidation.formatName($scope.formData[fieldName]);
-      }
-      $scope.onFieldBlur(fieldName);
-      $scope.saveDraft();
-    };
-
-    // Focus & Blur tracking for floating labels and touch validation
-    $scope.onFieldFocus = function (name) {
-      $scope.focusedField = name;
-    };
-
-    $scope.onFieldBlur = function (name) {
-      $scope.focusedField = null;
-      $scope.touchedFields[name] = true;
-      $scope.validateSingleField(name);
-      $scope.saveDraft();
-    };
-
-    $scope.isFieldFocused = function (name) {
-      return $scope.focusedField === name;
-    };
-
-    $scope.validateSingleField = function (name) {
-      if ($window.PartnerFormValidation) {
-        var err = $window.PartnerFormValidation.validateField(name, $scope.formData[name], $scope.formData);
-        if (err) {
-          $scope.fieldErrors[name] = err;
-        } else {
-          delete $scope.fieldErrors[name];
-        }
-      }
-    };
-
-    $scope.isFieldValid = function (name) {
-      if (!$scope.formData[name]) return false;
-      if ($scope.fieldErrors[name]) return false;
-      if (name === 'firstName' || name === 'lastName') {
-        return String($scope.formData[name]).trim().length >= 2;
-      }
-      if (name === 'mobile') {
-        return /^[6-9]\d{9}$/.test($scope.formData.mobile);
-      }
-      if (name === 'email') {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($scope.formData.email);
-      }
-      if (name === 'pin') {
-        return /^[1-9]\d{5}$/.test($scope.formData.pin);
-      }
-      return true;
-    };
-
-    // 3-Step Progress calculation
-    $scope.getProgressPercentage = function () {
-      var pct = 10;
-      if ($scope.isFieldValid('firstName') || $scope.isFieldValid('lastName')) pct += 15;
-      if ($scope.isFieldValid('mobile')) pct += 25;
-      if ($scope.formData.businessName || $scope.formData.city) pct += 20;
-      if ($scope.formData.interestedIn && $scope.formData.consent) pct += 30;
-      return Math.min(100, pct);
-    };
-
-    $scope.isStepComplete = function (step) {
-      if (step === 1) {
-        return $scope.isFieldValid('firstName') && $scope.isFieldValid('lastName') && $scope.isFieldValid('mobile');
-      }
-      if (step === 2) {
-        return $scope.isStepComplete(1) && (String($scope.formData.businessName || '').length > 0 || String($scope.formData.city || '').length > 0);
-      }
-      if (step === 3) {
-        return $scope.isStepComplete(1) && !!$scope.formData.interestedIn && $scope.formData.consent;
-      }
-      return false;
-    };
-
-    // Desktop 3D Tilt Effect (max 3deg)
-    $scope.onCardMouseMove = function ($event) {
-      if ($window.matchMedia && $window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      if ($window.innerWidth < 1024) return;
-      var card = $event.currentTarget;
-      if (!card) return;
-      var rect = card.getBoundingClientRect();
-      var x = $event.clientX - rect.left;
-      var y = $event.clientY - rect.top;
-      var centerX = rect.width / 2;
-      var centerY = rect.height / 2;
-      var rotX = ((y - centerY) / centerY) * -3;
-      var rotY = ((x - centerX) / centerX) * 3;
-      card.style.transform = 'perspective(1000px) rotateX(' + rotX.toFixed(2) + 'deg) rotateY(' + rotY.toFixed(2) + 'deg)';
-    };
-
-    $scope.onCardMouseLeave = function ($event) {
-      var card = $event.currentTarget;
-      if (card) {
-        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
-      }
-    };
-
-    // Form submission
-    $scope.submitCallback = function ($event) {
-      if ($event) $event.preventDefault();
-      if ($scope.isSubmitting) return;
-
-      // Mark all fields touched
-      var fields = ['firstName', 'lastName', 'mobile', 'email', 'businessName', 'city', 'pin', 'interestedIn', 'consent'];
-      for (var i = 0; i < fields.length; i++) {
-        $scope.touchedFields[fields[i]] = true;
-      }
-
-      if ($window.PartnerFormValidation) {
-        $scope.fieldErrors = $window.PartnerFormValidation.validateAll($scope.formData);
-      }
-
-      var hasErrors = Object.keys($scope.fieldErrors).length > 0;
-      if (hasErrors) {
-        $scope.errorMsg = 'Please review the highlighted fields above.';
-        $timeout(function () {
-          var firstErrField = Object.keys($scope.fieldErrors)[0];
-          var el = document.getElementById('hero-' + firstErrField.toLowerCase());
-          if (el) el.focus();
-        }, 50);
-        return;
-      }
-
-      $scope.errorMsg = '';
-      $scope.isSubmitting = true;
-
-      var payload = {
-        firstName: $scope.formData.firstName.trim(),
-        lastName: $scope.formData.lastName.trim(),
-        mobile: '+91' + $scope.formData.mobile.trim(),
-        email: $scope.formData.email ? $scope.formData.email.trim() : '',
-        businessName: $scope.formData.businessName ? $scope.formData.businessName.trim() : '',
-        city: $scope.formData.city ? $scope.formData.city.trim() : '',
-        pin: $scope.formData.pin ? $scope.formData.pin.trim() : '',
-        interestedIn: $scope.formData.interestedIn,
-        consent: $scope.formData.consent,
-        sourcePage: $window.location ? $window.location.pathname + $window.location.hash : 'hero-contact-card',
-        timestamp: new Date().toISOString(),
-        honeypot: $scope.formData.honeypot,
-        initTime: initTimestamp
-      };
-
-      var submitPromise = $window.submitLead ? $window.submitLead(payload) : Promise.resolve({ success: true, leadId: 'GT-LOCAL' });
-
-      submitPromise.then(function (result) {
-        $scope.$apply(function () {
-          $scope.isSubmitting = false;
-          $scope.isSuccess = true;
-          $scope.leadId = result.leadId || 'GT-' + Date.now();
-          var mob = $scope.formData.mobile;
-          $scope.lastThreeDigits = mob ? mob.slice(-3) : '***';
-
-          try {
-            $window.sessionStorage.removeItem('gt_partner_draft');
-          } catch (e) {}
-
-          // Move focus to success heading for accessibility
-          $timeout(function () {
-            var heading = document.getElementById('success-heading');
-            if (heading) heading.focus();
-          }, 150);
-        });
-      }).catch(function (err) {
-        $scope.$apply(function () {
-          $scope.isSubmitting = false;
-          $scope.errorMsg = (err && err.message) || 'Network error submitting enquiry. Please check your connection and retry.';
-        });
-      });
-    };
-
-    // Reset Form for another enquiry
-    $scope.resetForm = function () {
-      $scope.formData = {
+    function resetModalForm() {
+      $scope.modalForm = {
         firstName: '',
         lastName: '',
         mobile: '',
         email: '',
-        businessName: '',
         city: '',
-        pin: '',
-        interestedIn: $scope.options[0],
+        travelMonth: '',
+        travellers: 2,
+        quantity: 1,
+        message: '',
         consent: false,
         honeypot: ''
       };
-      $scope.fieldErrors = {};
-      $scope.touchedFields = {};
-      $scope.isSuccess = false;
-      $scope.errorMsg = '';
-      $timeout(function () {
-        var input = document.getElementById('hero-firstname');
-        if (input) input.focus();
-      }, 50);
-    };
-  }]);
-
-  app.controller('PartnerFormCardController', ['$controller', '$scope', function ($controller, $scope) {
-    $controller('HeroContactController', { $scope: $scope });
-  }]);
-
-  // ==========================================================================
-  // Animated Services Grid Controller (Desktop 3x2, Tablet 2x3, Mobile 1x6)
-  // ==========================================================================
-  app.controller('ServicesGridController', ['$scope', '$rootScope', '$sce', '$window', '$timeout', function ($scope, $rootScope, $sce, $window, $timeout) {
-    $scope.hoveredIndex = null;
-    $scope.reducedMotion = false;
-    $scope.isInView = false;
-    $scope.isJsReady = false;
-
-    // Check prefers-reduced-motion
-    if ($window.matchMedia) {
-      var mq = $window.matchMedia('(prefers-reduced-motion: reduce)');
-      $scope.reducedMotion = mq.matches;
-      mq.addEventListener('change', function (e) {
-        $scope.$applyAsync(function () {
-          $scope.reducedMotion = e.matches;
-        });
-      });
+      $scope.showModalNote = false;
+      $scope.modalErrors = {};
+      $scope.modalState = {
+        isSubmitting: false,
+        isSuccess: false,
+        reference: '',
+        errorMessage: ''
+      };
     }
 
-    // 6 Qualitative Services matching spec exactly
-    $scope.services = [
-      {
-        id: 'mobile-recharge-api',
-        title: 'Mobile Recharge API',
-        description: 'Offer prepaid recharges across operators through one API, with live status updates and automatic retries on failures.',
-        stat1: { value: 'Real-time', label: 'STATUS' },
-        stat2: { value: 'Multi-operator', label: 'COVERAGE' },
-        accentGradient: 'linear-gradient(135deg, #FF6B35 0%, #EA580C 100%)',
-        interest: 'API Integration',
-        iconSvg: $sce.trustAsHtml('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></svg>')
-      },
-      {
-        id: 'dth-recharge',
-        title: 'DTH Recharge',
-        description: 'Let customers renew DTH connections in seconds, with major providers supported and clean transaction records.',
-        stat1: { value: 'Instant', label: 'CONFIRMATION' },
-        stat2: { value: 'Full logs', label: 'TRANSACTIONS' },
-        accentGradient: 'linear-gradient(135deg, #EA580C 0%, #C20D06 100%)',
-        interest: 'API Integration',
-        iconSvg: $sce.trustAsHtml('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="15" x="2" y="7" rx="2" ry="2" /><polyline points="17 2 12 7 7 2" /></svg>')
-      },
-      {
-        id: 'electricity-bill-payments',
-        title: 'Electricity & Bill Payments',
-        description: 'Fetch bills, collect payments and issue digital receipts for electricity, broadband and postpaid, all inside your app.',
-        stat1: { value: 'Instant', label: 'BILL FETCH' },
-        stat2: { value: 'Multi-biller', label: 'COVERAGE' },
-        accentGradient: 'linear-gradient(135deg, #D9381E 0%, #F59E0B 100%)',
-        interest: 'API Integration',
-        iconSvg: $sce.trustAsHtml('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" /><path d="M12 17.5v.5" /><path d="M12 6v.5" /></svg>')
-      },
-      {
-        id: 'utility-fee-payments',
-        title: 'Utility & Fee Payments',
-        description: 'Bring FASTag, gas, water, municipal and school fee payments together in one unified payment flow.',
-        stat1: { value: 'FASTag + more', label: 'UTILITIES' },
-        stat2: { value: 'One flow', label: 'PAYMENTS' },
-        accentGradient: 'linear-gradient(135deg, #C20D06 0%, #FF6B35 100%)',
-        interest: 'API Integration',
-        iconSvg: $sce.trustAsHtml('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></svg>')
-      },
-      {
-        id: 'insurance-distribution',
-        title: 'Insurance Distribution',
-        description: 'Add insurance products to your platform and let your network offer and renew policies with guided journeys.',
-        stat1: { value: 'Guided', label: 'ONBOARDING' },
-        stat2: { value: 'Renewals', label: 'SUPPORTED' },
-        accentGradient: 'linear-gradient(135deg, #EA580C 0%, #FB923C 100%)',
-        interest: 'Partnership',
-        iconSvg: $sce.trustAsHtml('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>')
-      },
-      {
-        id: 'dedicated-partner-support',
-        title: 'Dedicated Partner Support',
-        description: 'Technical onboarding, quick issue resolution and clear communication from a team that knows your business.',
-        stat1: { value: 'Fast', label: 'RESOLUTION' },
-        stat2: { value: 'Hands-on', label: 'ONBOARDING' },
-        accentGradient: 'linear-gradient(135deg, #B91C1C 0%, #F97316 100%)',
-        interest: 'Support',
-        iconSvg: $sce.trustAsHtml('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" /><path d="M21 16v2a4 4 0 0 1-4 4h-5" /></svg>')      },
-      {
-        id: 'analytics-reports',
-        title: 'Analytics & Reports',
-        description: 'Real-time dashboards and downloadable reports across all services to track transaction volume, success rates and commissions.',
-        stat1: { value: 'Real-time', label: 'TRACKING' },
-        stat2: { value: 'Full logs', label: 'REPORTS' },
-        accentGradient: 'linear-gradient(135deg, #FF6B35 0%, #EA580C 100%)',
-        interest: 'Analytics & Reports',
-        iconSvg: $sce.trustAsHtml('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></svg>')
-      },
-      {
-        id: 'distributor-network-management',
-        title: 'Distributor & Network Management',
-        description: 'Create sub-retailer logins, assign service permissions, set commission slabs and manage your entire distribution network.',
-        stat1: { value: 'Multi-tier', label: 'NETWORK' },
-        stat2: { value: 'Live sync', label: 'COMMISSION' },
-        accentGradient: 'linear-gradient(135deg, #EA580C 0%, #C20D06 100%)',
-        interest: 'Distributor Management',
-        iconSvg: $sce.trustAsHtml('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="6" rx="1" /><rect x="2" y="15" width="6" height="6" rx="1" /><rect x="9" y="15" width="6" height="6" rx="1" /><rect x="16" y="15" width="6" height="6" rx="1" /><path d="M12 9v3" /><path d="M5 12h14" /><path d="M5 12v3" /><path d="M12 12v3" /><path d="M19 12v3" /></svg>')
+    $scope.toggleModalNote = function ($event) {
+      if ($event) $event.preventDefault();
+      $scope.showModalNote = !$scope.showModalNote;
+    };
+
+    function runFlipOpen(sourceEl) {
+      if (!sourceEl || typeof sourceEl.getBoundingClientRect !== 'function') {
+        activeSourceRect = null;
+        return;
       }
-    ];
+      var isReduced = $window.matchMedia && $window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (isReduced) {
+        activeSourceRect = null;
+        return;
+      }
+      activeSourceRect = sourceEl.getBoundingClientRect();
+      $timeout(function () {
+        var dialog = document.querySelector('.shared-modal-dialog');
+        var backdrop = document.querySelector('.shared-modal-backdrop');
+        if (!dialog || !activeSourceRect) return;
 
-    // Card Hover handling for spotlight and dimming
-    $scope.setCardHover = function (index) {
-      $scope.hoveredIndex = index;
-    };
+        var dRect = dialog.getBoundingClientRect();
+        var deltaX = (activeSourceRect.left + activeSourceRect.width / 2) - (dRect.left + dRect.width / 2);
+        var deltaY = (activeSourceRect.top + activeSourceRect.height / 2) - (dRect.top + dRect.height / 2);
+        var scaleX = Math.max(0.18, Math.min(1.0, activeSourceRect.width / dRect.width));
+        var scaleY = Math.max(0.18, Math.min(1.0, activeSourceRect.height / dRect.height));
 
-    $scope.clearCardHover = function () {
-      $scope.hoveredIndex = null;
-    };
+        dialog.style.transition = 'none';
+        dialog.style.transformOrigin = 'center center';
+        dialog.style.transform = 'translate(' + deltaX + 'px, ' + deltaY + 'px) scale(' + scaleX + ', ' + scaleY + ')';
+        dialog.style.opacity = '0.35';
+        if (backdrop) backdrop.style.opacity = '0';
 
-    $scope.onCardMouseMove = function ($event) {
-      var card = $event.currentTarget.querySelector('.service-grid-card') || $event.currentTarget;
-      if (!card) return;
-      var rect = card.getBoundingClientRect();
-      var x = $event.clientX - rect.left;
-      var y = $event.clientY - rect.top;
-      card.style.setProperty('--mx', x + 'px');
-      card.style.setProperty('--my', y + 'px');
-    };
+        // Force reflow
+        void dialog.offsetHeight;
 
-    // Card click / Learn More click:
-    // 1. Smooth scroll to #contact / #hero-contact-card with sticky header offset
-    // 2. Pre-select matching interest
-    // 3. 1.2s soft glow pulse on form card
-    $scope.onServiceClick = function (service, $event) {
+        dialog.style.transition = 'transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 320ms ease';
+        if (backdrop) backdrop.style.transition = 'opacity 320ms ease';
+
+        dialog.style.transform = 'translate(0, 0) scale(1)';
+        dialog.style.opacity = '1';
+        if (backdrop) backdrop.style.opacity = '1';
+      }, 10);
+    }
+
+    // Open Travel Modal
+    $scope.openTravelModal = function (pkg, $event) {
+      var sourceEl = null;
       if ($event) {
-        $event.preventDefault();
+        sourceEl = $event.currentTarget || $event.target;
+        $scope.lastFocusedElement = sourceEl;
       }
+      resetModalForm();
+      $scope.modalVariant = 'travel';
+      $scope.modalData = {
+        id: pkg ? pkg.id : 'other',
+        title: pkg ? pkg.title : 'Other destination',
+        destination: pkg ? pkg.destination : '',
+        duration: pkg ? pkg.duration : '',
+        alt: pkg ? (pkg.alt || pkg.title) : 'Holiday package',
+        image: pkg ? pkg.image : null,
+        isPlaceholder: pkg ? pkg.isPlaceholder : false
+      };
+      $scope.isModalOpen = true;
+      runFlipOpen(sourceEl);
 
-      // Broadcast pre-selection event
-      $rootScope.$broadcast('selectServiceInterest', service.interest);
-
-      // Target contact element
-      var contactEl = document.getElementById('hero-contact-card') || document.getElementById('contact');
-      if (contactEl) {
-        var headerOffset = 90;
-        var elementPosition = contactEl.getBoundingClientRect().top + ($window.pageYOffset || document.documentElement.scrollTop || 0);
-        var offsetPosition = elementPosition - headerOffset;
-
-        if ($window.scrollTo) {
-          $window.scrollTo({
-            top: offsetPosition,
-            behavior: 'smooth'
-          });
-        }
-
-        // Soft glow pulse for ~1.2s
-        contactEl.classList.remove('form-highlight-pulse');
-        void contactEl.offsetWidth; // trigger reflow
-        contactEl.classList.add('form-highlight-pulse');
-
-        $timeout(function () {
-          contactEl.classList.remove('form-highlight-pulse');
-        }, 1250);
-
-        var input = contactEl.querySelector('input');
-        if (input) {
-          $timeout(function () {
-            input.focus({ preventScroll: true });
-          }, 450);
-        }
-      }
-
-      // Update URL hash smoothly
-      if ($window.history && $window.history.pushState) {
-        $window.history.pushState(null, null, '#contact');
-      }
-    };
-
-    // Keyboard navigation (Enter / Space activation on card or link)
-    $scope.onCardKeydown = function ($event, service) {
-      if ($event.key === 'Enter' || $event.key === ' ') {
-        $event.preventDefault();
-        $scope.onServiceClick(service, $event);
-      }
-    };
-
-    // IntersectionObserver for entrance animation
-    $timeout(function () {
-      $scope.isJsReady = true;
-
-      var sectionEl = document.getElementById('services');
-      if (!sectionEl || !('IntersectionObserver' in $window)) {
-        $scope.isInView = true;
-        return;
-      }
-
-      // If already in view on load, play immediately
-      var initialRect = sectionEl.getBoundingClientRect();
-      if (initialRect.top < ($window.innerHeight || 800) && initialRect.bottom > 0) {
-        $scope.isInView = true;
-        return;
-      }
-
-      var observer = new $window.IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting || entry.intersectionRatio > 0.15) {
-            $scope.$applyAsync(function () {
-              $scope.isInView = true;
-            });
-            observer.unobserve(entry.target);
-            observer.disconnect();
-          }
-        });
-      }, {
-        threshold: 0.15
-      });
-
-      observer.observe(sectionEl);
-
-      // Fallback timer: ensure visible within 1.5s even if observer doesn't fire
       $timeout(function () {
-        if (!$scope.isInView) {
-          $scope.isInView = true;
-        }
-      }, 1500);
-    }, 50);
-  }]);
+        var input = document.getElementById('m-fname');
+        if (input) input.focus();
+      }, 100);
+    };
 
-  // Maintain alias for any legacy reference
-  app.controller('ServicesCoverflowController', ['$controller', '$scope', function ($controller, $scope) {
-    $controller('ServicesGridController', { $scope: $scope });
-  }]);
-
-  // Floating Stats Panel Controller
-  app.controller('StatsController', ['$scope', '$window', '$timeout', function ($scope, $window, $timeout) {
-    // 1. Load config from SITE_CONTENT
-    var contentSource = (window.SITE_CONTENT && window.SITE_CONTENT.stats && window.SITE_CONTENT.stats.items)
-      ? window.SITE_CONTENT.stats.items
-      : [
-          { id: 'core-services', enabled: true, icon: 'layers', number: 6, suffix: '', label: 'Core services', text: 'Recharge, DTH, bills, utilities, insurance and partner support.' },
-          { id: 'bill-types', enabled: true, icon: 'receipt', number: 20, suffix: '+', label: 'Bill & recharge types', text: 'Electricity, water, gas, telecom, FASTag, fees and more.' },
-          { id: 'partner-roles', enabled: true, icon: 'network', number: 4, suffix: '', label: 'Partner roles', text: 'Whitelabel, master distributor, distributor and retailer.' },
-          { id: 'wallet', enabled: true, icon: 'wallet', number: 1, suffix: '', label: 'Wallet', text: 'A single balance to serve every service.' }
-        ];
-
-    // Deep clone items so controller state does not mutate shared config
-    var rawItems = JSON.parse(JSON.stringify(contentSource));
-
-    // 2. Keep item 2's "20+" in sync with the number of enabled tiles in Bill categories section
-    if (window.SITE_CONTENT && window.SITE_CONTENT.billPayments && window.SITE_CONTENT.billPayments.tiles) {
-      var enabledBillTilesCount = window.SITE_CONTENT.billPayments.tiles.length;
-      var billStat = rawItems.find(function (it) { return it.id === 'bill-types'; });
-      if (billStat && enabledBillTilesCount > 0) {
-        billStat.number = enabledBillTilesCount;
+    // Open Gift Card Modal
+    $scope.openGiftCardModal = function (card, amount, $event) {
+      var sourceEl = null;
+      if ($event) {
+        sourceEl = $event.currentTarget || $event.target;
+        $scope.lastFocusedElement = sourceEl;
       }
-    }
+      resetModalForm();
+      $scope.modalVariant = 'gift_card';
+      $scope.modalData = {
+        id: card ? card.id : 'other',
+        slug: card ? card.slug : 'other',
+        name: card ? card.name : 'Other brand',
+        category: card ? card.category : 'General',
+        image: card ? card.image : null,
+        isPlaceholder: card ? card.isPlaceholder : false,
+        amount: amount || (card && card.amounts ? card.amounts[0] : 2000)
+      };
+      $scope.isModalOpen = true;
+      runFlipOpen(sourceEl);
 
-    // 3. Render ONLY items with enabled: true
-    $scope.stats = rawItems.filter(function (item) {
-      return item.enabled === true;
+      $timeout(function () {
+        var input = document.getElementById('m-fname');
+        if (input) input.focus();
+      }, 100);
+    };
+
+    // Global Event Listeners to trigger modal from child controllers
+    $rootScope.$on('openTravelModal', function (evt, pkg, originalEvent) {
+      $scope.openTravelModal(pkg, originalEvent);
     });
 
-    // Initial values
-    $scope.stats.forEach(function (stat) {
-      var finalValText = (typeof stat.number === 'number')
-        ? stat.number.toLocaleString('en-IN') + (stat.suffix || '')
-        : (stat.text || '');
-      stat.finalAriaText = finalValText + ' ' + stat.label + '. ' + stat.text;
-      stat.displayValue = (typeof stat.number === 'number') ? '0' : (stat.text || '');
+    $rootScope.$on('openGiftCardModal', function (evt, card, amount, originalEvent) {
+      $scope.openGiftCardModal(card, amount, originalEvent);
     });
 
-    $scope.isInView = false;
-    $scope.hasAnimated = false;
+    // Close Modal & Return Focus with Reverse FLIP Animation
+    $scope.closeModal = function () {
+      var isReduced = $window.matchMedia && $window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var dialog = document.querySelector('.shared-modal-dialog');
+      var backdrop = document.querySelector('.shared-modal-backdrop');
 
-    var prefersReducedMotion = $window.matchMedia && $window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function triggerAnimations() {
-      if ($scope.hasAnimated) return;
-      $scope.hasAnimated = true;
-      $scope.isInView = true;
-
-      // prefers-reduced-motion: show final values immediately, no count-up
-      if (prefersReducedMotion) {
-        $scope.stats.forEach(function (stat) {
-          if (typeof stat.number === 'number') {
-            stat.displayValue = stat.number.toLocaleString('en-IN');
-          } else {
-            stat.displayValue = stat.text || '';
-          }
-        });
-        $scope.$applyAsync();
-        return;
+      function finishClose() {
+        $scope.isModalOpen = false;
+        activeSourceRect = null;
+        if ($scope.lastFocusedElement && typeof $scope.lastFocusedElement.focus === 'function') {
+          $timeout(function () {
+            $scope.lastFocusedElement.focus();
+          }, 50);
+        }
       }
 
-      // Count-up animation for numeric stats: 1400ms duration, ease-out-cubic, 120ms stagger
-      $scope.stats.forEach(function (stat, index) {
-        if (typeof stat.number !== 'number') {
-          stat.displayValue = stat.text || '';
-          return;
-        }
+      if (!isReduced && activeSourceRect && dialog) {
+        var dRect = dialog.getBoundingClientRect();
+        var deltaX = (activeSourceRect.left + activeSourceRect.width / 2) - (dRect.left + dRect.width / 2);
+        var deltaY = (activeSourceRect.top + activeSourceRect.height / 2) - (dRect.top + dRect.height / 2);
+        var scaleX = Math.max(0.18, Math.min(1.0, activeSourceRect.width / dRect.width));
+        var scaleY = Math.max(0.18, Math.min(1.0, activeSourceRect.height / dRect.height));
 
-        var target = stat.number;
-        var duration = 1400;
-        var staggerDelay = index * 120;
+        dialog.style.transition = 'transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 240ms ease';
+        if (backdrop) backdrop.style.transition = 'opacity 240ms ease';
+
+        dialog.style.transform = 'translate(' + deltaX + 'px, ' + deltaY + 'px) scale(' + scaleX + ', ' + scaleY + ')';
+        dialog.style.opacity = '0';
+        if (backdrop) backdrop.style.opacity = '0';
 
         $timeout(function () {
-          var startTime = null;
-          function step(timestamp) {
-            if (!startTime) startTime = timestamp;
-            var elapsed = timestamp - startTime;
-            var progress = Math.min(elapsed / duration, 1);
-            // Ease-out cubic: 1 - (1 - t)^3
-            var easeOut = 1 - Math.pow(1 - progress, 3);
-            var current = Math.floor(easeOut * target);
+          $scope.$apply(function () {
+            finishClose();
+          });
+        }, 240);
+      } else {
+        finishClose();
+      }
+    };
 
-            $scope.$applyAsync(function () {
-              stat.displayValue = current.toLocaleString('en-IN');
-            });
+    // Close modal automatically on route change
+    $rootScope.$on('$routeChangeStart', function () {
+      $scope.closeModal();
+    });
 
-            if (progress < 1) {
-              $window.requestAnimationFrame(step);
-            } else {
-              $scope.$applyAsync(function () {
-                stat.displayValue = target.toLocaleString('en-IN');
-              });
-            }
-          }
-          $window.requestAnimationFrame(step);
-        }, staggerDelay);
-      });
-    }
+    $scope.handleBackdropClick = function ($event) {
+      if ($event.target === $event.currentTarget) {
+        $scope.closeModal();
+      }
+    };
 
-    $timeout(function () {
-      var sectionEl = document.getElementById('stats');
-      if (!sectionEl) return;
+    // Esc Key listener
+    angular.element($window).on('keydown', function (e) {
+      if (e.key === 'Escape' && $scope.isModalOpen) {
+        $scope.$apply(function () {
+          $scope.closeModal();
+        });
+      }
+    });
 
-      if (prefersReducedMotion) {
-        triggerAnimations();
+    // Steppers
+    $scope.incrementTravellers = function () {
+      if ($scope.modalForm.travellers < 20) $scope.modalForm.travellers++;
+    };
+    $scope.decrementTravellers = function () {
+      if ($scope.modalForm.travellers > 1) $scope.modalForm.travellers--;
+    };
+    $scope.incrementQuantity = function () {
+      if ($scope.modalForm.quantity < 1000) $scope.modalForm.quantity++;
+    };
+    $scope.decrementQuantity = function () {
+      if ($scope.modalForm.quantity > 1) $scope.modalForm.quantity--;
+    };
+
+    // Submit Popup Modal Form
+    $scope.submitModal = function ($event) {
+      if ($event) $event.preventDefault();
+      if ($scope.modalState.isSubmitting) return;
+
+      $scope.modalErrors = {};
+      var errors = {};
+
+      // Name validation
+      if (!String($scope.modalForm.firstName).trim()) {
+        errors.firstName = 'First name is required.';
+      } else if (!/^[A-Za-z\s]{2,40}$/.test(String($scope.modalForm.firstName).trim())) {
+        errors.firstName = 'Letters only, min 2 characters.';
+      }
+
+      if (!String($scope.modalForm.lastName).trim()) {
+        errors.lastName = 'Last name is required.';
+      } else if (!/^[A-Za-z\s]{2,40}$/.test(String($scope.modalForm.lastName).trim())) {
+        errors.lastName = 'Letters only, min 2 characters.';
+      }
+
+      // Mobile validation
+      var cleanMob = String($scope.modalForm.mobile || '').replace(/[\s\-\(\)\.]/g, '').replace(/^(\+91|91|0)/, '');
+      if (!cleanMob) {
+        errors.mobile = 'Mobile number is required.';
+      } else if (!/^[6-9]\d{9}$/.test(cleanMob)) {
+        errors.mobile = 'Enter a valid 10-digit Indian mobile number.';
+      }
+
+      // Email validation
+      if (!String($scope.modalForm.email).trim()) {
+        errors.email = 'Email address is required.';
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String($scope.modalForm.email).trim())) {
+        errors.email = 'Enter a valid email address.';
+      }
+
+      // Consent validation
+      if (!$scope.modalForm.consent) {
+        errors.consent = 'Consent is required to be contacted.';
+      }
+
+      if (Object.keys(errors).length > 0) {
+        $scope.modalErrors = errors;
         return;
       }
 
-      if ('IntersectionObserver' in $window) {
-        // Entrance observer: threshold 0.3, play once
-        var entranceObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              $scope.$applyAsync(function () {
-                $scope.isInView = true;
-              });
-              triggerAnimations();
-              entranceObserver.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.3 });
-        entranceObserver.observe(sectionEl);
+      $scope.modalState.isSubmitting = true;
+      $scope.modalState.errorMessage = '';
 
-        // Idle animation pause observer (pause off-screen)
-        var idleObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              sectionEl.classList.remove('idle-paused');
-            } else {
-              sectionEl.classList.add('idle-paused');
-            }
-          });
-        }, { threshold: 0.05 });
-        idleObserver.observe(sectionEl);
+      var payload = {
+        type: $scope.modalVariant === 'travel' ? 'travel' : 'gift_card',
+        sourcePage: $location.path() || '/',
+        firstName: String($scope.modalForm.firstName).trim(),
+        lastName: String($scope.modalForm.lastName).trim(),
+        mobile: cleanMob,
+        email: String($scope.modalForm.email).trim(),
+        message: String($scope.modalForm.message || '').trim(),
+        consent: true,
+        honeypot: $scope.modalForm.honeypot || ''
+      };
 
-        // Pause idle animations when browser tab is hidden
-        document.addEventListener('visibilitychange', function () {
-          if (document.hidden) {
-            sectionEl.classList.add('idle-paused');
-          } else if ($scope.isInView) {
-            sectionEl.classList.remove('idle-paused');
-          }
+      if ($scope.modalVariant === 'travel') {
+        payload.packageId = $scope.modalData.id || '';
+        payload.packageTitle = $scope.modalData.title || '';
+        payload.destination = $scope.modalData.destination || '';
+        payload.city = String($scope.modalForm.city || '').trim();
+        payload.travelDate = String($scope.modalForm.travelMonth || '').trim();
+        payload.adults = Number($scope.modalForm.travellers || 2);
+        payload.interestedIn = 'Travel packages';
+      } else {
+        payload.giftCardId = $scope.modalData.id || '';
+        payload.giftCardName = $scope.modalData.name || '';
+        payload.category = $scope.modalData.category || '';
+        payload.amount = Number($scope.modalData.amount || 1000);
+        payload.quantity = Number($scope.modalForm.quantity || 1);
+        payload.interestedIn = 'Gift cards';
+      }
+
+      if ($window.submitEnquiry) {
+        $window.submitEnquiry(payload).then(function (res) {
+          $scope.$apply(function () {
+            $scope.modalState.isSubmitting = false;
+            $scope.modalState.isSuccess = true;
+            $scope.modalState.reference = res.reference || 'ENQ-2026-0001';
+          });
+        }).catch(function (err) {
+          $scope.$apply(function () {
+            $scope.modalState.isSubmitting = false;
+            $scope.modalState.errorMessage = err.message || 'Error submitting enquiry. Please try again.';
+          });
         });
       } else {
-        triggerAnimations();
+        $scope.modalState.isSubmitting = false;
+        $scope.modalState.isSuccess = true;
+        $scope.modalState.reference = 'ENQ-2026-0001';
       }
-    }, 150);
+    };
+
   }]);
 
-  // Footer Controller
-  app.controller('FooterController', ['$scope', function ($scope) {
-    // Current year
-    $scope.currentYear = new Date().getFullYear();
+  // Policy Pages Controller
+  app.controller('PolicyController', ['$scope', '$window', function ($scope, $window) {
+    $window.scrollTo(0, 0);
   }]);
 
-
-  // Enhanced Header Controller with Dropdown, Scroll-Spy and Mobile Menu
-  app.controller('HeaderController', ['$scope', '$rootScope', '$location', '$window', '$timeout', function ($scope, $rootScope, $location, $window, $timeout) {
+  // Header Controller (Floating Pill Navbar, Dropdowns & Mobile Menu)
+  app.controller('HeaderController', ['$scope', '$location', '$window', '$timeout', function ($scope, $location, $window, $timeout) {
+    $scope.isTravelDropdownOpen = false;
     $scope.isRolesDropdownOpen = false;
+    $scope.isMoreDropdownOpen = false;
     $scope.isMobileMenuOpen = false;
     $scope.activeSection = 'hero';
+
+    $scope.isActive = function (path, section) {
+      var curPath = $location.path();
+      if (section) {
+        return curPath === '/' && $scope.activeSection === section;
+      }
+      if (path === '/') {
+        return curPath === '/' && ($scope.activeSection === 'hero' || !$scope.activeSection);
+      }
+      return curPath.indexOf(path) === 0;
+    };
+
+    angular.element($window).on('scroll', function () {
+      if ($location.path() !== '/') return;
+      var scrollPos = ($window.scrollY || document.documentElement.scrollTop || 0) + 160;
+      var sections = ['faq', 'roles', 'why-partner', 'brands', 'services', 'hero'];
+      for (var i = 0; i < sections.length; i++) {
+        var secEl = document.getElementById(sections[i]);
+        if (secEl && secEl.offsetTop <= scrollPos) {
+          if ($scope.activeSection !== sections[i]) {
+            $scope.$apply(function () {
+              $scope.activeSection = sections[i];
+            });
+          }
+          break;
+        }
+      }
+    });
 
     $scope.toggleRolesDropdown = function ($event) {
       if ($event) $event.stopPropagation();
       $scope.isRolesDropdownOpen = !$scope.isRolesDropdownOpen;
+      $scope.isMoreDropdownOpen = false;
     };
 
-    $scope.closeRolesDropdown = function () {
+    $scope.closeAllDropdowns = function () {
       $scope.isRolesDropdownOpen = false;
+      $scope.isMoreDropdownOpen = false;
     };
 
     $scope.toggleMobileMenu = function () {
       $scope.isMobileMenuOpen = !$scope.isMobileMenuOpen;
+      $scope.closeAllDropdowns();
     };
 
     $scope.closeMobileMenu = function () {
       $scope.isMobileMenuOpen = false;
-      $scope.isRolesDropdownOpen = false;
+      $scope.closeAllDropdowns();
     };
 
-    // Close on click outside or Esc key
-    angular.element($window).on('click', function (e) {
-      if ($scope.isRolesDropdownOpen) {
+    // Close on outside click or Esc
+    angular.element($window).on('click', function () {
+      if ($scope.isRolesDropdownOpen || $scope.isMoreDropdownOpen) {
         $scope.$apply(function () {
-          $scope.isRolesDropdownOpen = false;
+          $scope.closeAllDropdowns();
         });
       }
     });
 
     angular.element($window).on('keydown', function (e) {
-      if (e.key === 'Escape' && ($scope.isRolesDropdownOpen || $scope.isMobileMenuOpen)) {
+      if (e.key === 'Escape') {
         $scope.$apply(function () {
-          $scope.isRolesDropdownOpen = false;
+          $scope.closeAllDropdowns();
           $scope.isMobileMenuOpen = false;
         });
       }
@@ -877,7 +565,7 @@
         $event.preventDefault();
         $event.stopPropagation();
       }
-      $scope.closeRolesDropdown();
+      $scope.closeAllDropdowns();
       $scope.closeMobileMenu();
 
       var currentPath = $location.path();
@@ -892,160 +580,1160 @@
     };
 
     function performRoleScroll(roleId) {
-      var rolesSec = document.getElementById('roles');
-      if (rolesSec) {
-        rolesSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var rolesEl = document.getElementById('roles');
+      if (rolesEl) {
+        rolesEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        $rootScope.$broadcast('switchRoleTab', roleId);
       }
-      $timeout(function () {
-        var card = document.getElementById('role-card-' + roleId);
-        if (card) {
-          card.classList.remove('role-card-highlight-pulse');
-          void card.offsetWidth; // trigger reflow
-          card.classList.add('role-card-highlight-pulse');
-          card.focus();
+    }
+  }]);
+
+  // Home Controller
+  app.controller('HomeController', ['$scope', '$rootScope', '$location', '$window', '$timeout', '$sce', function ($scope, $rootScope, $location, $window, $timeout, $sce) {
+    // 4 Featured packages: first package of Dubai, Thailand, Bali and Kashmir
+    var destinations = ($window.LaviraData && $window.LaviraData.travelDestinations) || [];
+    var teaserList = [];
+    if (destinations.length > 0) {
+      // Pick first package from Dubai (0), Thailand (1), Bali (2), Kashmir (3)
+      for (var d = 0; d < Math.min(4, destinations.length); d++) {
+        if (destinations[d].packages && destinations[d].packages.length > 0) {
+          teaserList.push(destinations[d].packages[0]);
         }
-      }, 400);
+      }
+    } else {
+      teaserList = ($window.LaviraData && $window.LaviraData.travelPackages || []).slice(0, 4);
     }
 
-    // Scroll-Spy: detect active section
-    var sections = ['hero', 'services', 'roles', 'how-we-work', 'faq'];
-    angular.element($window).on('scroll', function () {
-      var scrollPos = ($window.pageYOffset || document.documentElement.scrollTop) + 120;
-      for (var i = sections.length - 1; i >= 0; i--) {
-        var el = document.getElementById(sections[i]);
-        if (el) {
-          var top = el.offsetTop;
-          if (scrollPos >= top) {
-            if ($scope.activeSection !== sections[i]) {
-              $scope.$applyAsync(function () {
-                $scope.activeSection = sections[i];
-              });
-            }
-            break;
-          }
-        }
+    $scope.teaserPackages = teaserList.map(function (pkg) {
+      var copy = angular.copy(pkg);
+      if ($window.LaviraData && $window.LaviraData.illustrations && pkg.imageKey) {
+        copy.trustedSvg = $sce.trustAsHtml($window.LaviraData.illustrations.getSvg(pkg.imageKey, pkg.accent || '#6D4FC9'));
       }
-    });
-  }]);
-
-  // Roles & Hierarchy Controller
-  // ==========================================================================
-  // Partner Ticker / Marquee Controller (Continuous Auto-Scrolling)
-  // ==========================================================================
-  app.controller('PartnerTickerController', ['$scope', '$sce', '$window', function ($scope, $sce, $window) {
-    var tickerConfig = ($window.siteContent && $window.siteContent.partnerTicker) || {};
-    $scope.row1Chips = (tickerConfig.row1 && tickerConfig.row1.chips) || [
-      'Retail Shops', 'Kirana & General Stores', 'Mobile Recharge Shops', 'Telecom Retailers',
-      'Cyber Cafes', 'Common Service Centres', 'Stationery & Photocopy Shops', 'Medical & Pharmacy Stores',
-      'Mobile Accessory Stores', 'Insurance Advisors', 'Local Distributors', 'Master Distributors',
-      'Whitelabel Partners', 'Small Business Owners', 'Local Entrepreneurs'
-    ];
-
-    var iconMap = {
-      'Mobile Recharge': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>',
-      'DTH Recharge': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>',
-      'Electricity Bills': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-      'Broadband Bills': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>',
-      'Postpaid Bills': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v.5"/><path d="M12 6v.5"/></svg>',
-      'FASTag Recharge': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>',
-      'Gas Bills': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
-      'Water Bills': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 0 1-11.95 4.95"/></svg>',
-      'Municipal Payments': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>',
-      'School Fee Payments': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
-      'Insurance Premiums': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>',
-      'Policy Renewals': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>',
-      'Wallet Top-up': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>',
-      'Partner Support': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg>'
-    };
-
-    var rawRow2 = (tickerConfig.row2 && tickerConfig.row2.chips) || [
-      'Mobile Recharge', 'DTH Recharge', 'Electricity Bills', 'Broadband Bills',
-      'Postpaid Bills', 'FASTag Recharge', 'Gas Bills', 'Water Bills',
-      'Municipal Payments', 'School Fee Payments', 'Insurance Premiums',
-      'Policy Renewals', 'Wallet Top-up', 'Partner Support'
-    ];
-
-    $scope.row2Chips = rawRow2.map(function (title) {
-      return {
-        text: title,
-        iconSvg: $sce.trustAsHtml(iconMap[title] || '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>')
-      };
+      return copy;
     });
 
-    $scope.isJsReady = true;
-    $scope.isInView = true;
-  }]);
+    // 4 Featured gift cards: Amazon, Flipkart, Zomato, Starbucks
+    var allCards = ($window.LaviraData && $window.LaviraData.giftCards) || [];
+    var targetSlugs = ['amazon', 'flipkart', 'zomato', 'starbucks'];
+    $scope.teaserGiftCards = targetSlugs.map(function (slug) {
+      return allCards.find(function (c) { return c.slug === slug; });
+    }).filter(Boolean);
 
-  app.controller('RolesController', ['$scope', '$rootScope', '$timeout', function ($scope, $rootScope, $timeout) {
-    $scope.applyForRole = function (roleTitle, $event) {
-      if ($event) $event.preventDefault();
+    if ($scope.teaserGiftCards.length === 0) {
+      $scope.teaserGiftCards = allCards.slice(0, 4);
+    }
 
-      // Pre-select interest in contact form
-      $rootScope.$broadcast('selectServiceInterest', roleTitle);
+    
+    // Top Mobile Brands with SVGs and details for horizontal scrolling
+    var rawBrands = [
+      {
+        id: 'apple',
+        name: 'Apple',
+        badge: 'Premium Flagship',
+        tagline: 'iPhone 16 Pro · 15 · SE Ecosystem',
+        popularModels: ['iPhone 16 Pro', 'iPhone 15', 'iPhone 14'],
+        perk: 'Instant Recharges & Apple Store Cards',
+        bgGradient: 'linear-gradient(135deg, #1c1c1e 0%, #000000 100%)',
+        textColor: '#ffffff',
+        svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-2 .6-2.65 1.34-.56.63-.99 1.68-.86 2.69 1.01.08 2.02-.51 2.59-1.18z"/></svg>'
+      },
+      {
+        id: 'samsung',
+        name: 'Samsung',
+        badge: 'Global #1',
+        tagline: 'Galaxy S25 Ultra · Z Fold6 · A-Series',
+        popularModels: ['Galaxy S24 Ultra', 'Z Flip6', 'Galaxy A55'],
+        perk: 'Galaxy AI Support & High Demand Plans',
+        bgGradient: 'linear-gradient(135deg, #0c2340 0%, #1428a0 100%)',
+        textColor: '#ffffff',
+        svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><circle cx="12" cy="17" r="1" fill="currentColor"/><line x1="10" y1="8" x2="14" y2="8"/></svg>'
+      },
+      {
+        id: 'oneplus',
+        name: 'OnePlus',
+        badge: 'Fast & Smooth',
+        tagline: 'OnePlus 12 · 12R · Nord 4 5G',
+        popularModels: ['OnePlus 12', 'Nord CE4', 'OnePlus Open'],
+        perk: '100W SuperVOOC & 5G Data Add-ons',
+        bgGradient: 'linear-gradient(135deg, #b80512 0%, #eb0028 100%)',
+        textColor: '#ffffff',
+        svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M2 3h20v18H2V3zm18 16V5H4v14h16zM8 7h2v10H8V7zm4 4h4v2h-4v-2zm1-3h2v8h-2V8z"/></svg>'
+      },
+      {
+        id: 'xiaomi',
+        name: 'Xiaomi',
+        badge: 'Best Seller',
+        tagline: 'Xiaomi 14 · Redmi Note 13 Pro+ · HyperOS',
+        popularModels: ['Xiaomi 14', 'Redmi Note 13', 'Redmi 13 5G'],
+        perk: 'Leica Optics & Maximum Counter Volume',
+        bgGradient: 'linear-gradient(135deg, #e65100 0%, #ff6900 100%)',
+        textColor: '#ffffff',
+        svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="15.5" font-family="system-ui, sans-serif" font-size="10" font-weight="900" text-anchor="middle" fill="currentColor">mi</text></svg>'
+      },
+      {
+        id: 'google-pixel',
+        name: 'Google Pixel',
+        badge: 'Pure Google AI',
+        tagline: 'Pixel 9 Pro · 8a · Tensor G4 AI',
+        popularModels: ['Pixel 9 Pro XL', 'Pixel 9', 'Pixel 8a'],
+        perk: 'Gemini Assistant & Studio Pro Photography',
+        bgGradient: 'linear-gradient(135deg, #1a73e8 0%, #4285f4 100%)',
+        textColor: '#ffffff',
+        svg: '<svg width="24" height="24" viewBox="0 0 24 24"><path fill="#ffffff" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.8 11.2h-4.8v-2.4h7.1a7.4 7.4 0 0 1-7.1 6 7.2 7.2 0 1 1 5.1-12.3l-1.7 1.7A4.8 4.8 0 1 0 12 16.8a4.8 4.8 0 0 0 4.8-3.6z"/></svg>'
+      },
+      {
+        id: 'vivo',
+        name: 'Vivo',
+        badge: 'ZEISS Optics',
+        tagline: 'Vivo X100 Pro · V40 5G · T3 Ultra',
+        popularModels: ['Vivo X100', 'V40 Pro', 'T3x 5G'],
+        perk: 'Studio Portraits & Ultra-Long Battery Life',
+        bgGradient: 'linear-gradient(135deg, #0d47a1 0%, #2979ff 100%)',
+        textColor: '#ffffff',
+        svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><text x="12" y="16" font-family="system-ui, sans-serif" font-size="11" font-weight="900" font-style="italic" text-anchor="middle">vivo</text></svg>'
+      },
+      {
+        id: 'oppo',
+        name: 'Oppo',
+        badge: 'Portrait Expert',
+        tagline: 'Find X7 Ultra · Reno 12 Pro 5G · ColorOS',
+        popularModels: ['Reno 12 Pro', 'Find N3 Flip', 'F27 Pro+'],
+        perk: 'AI Portrait Eraser & Rapid Flash Charge',
+        bgGradient: 'linear-gradient(135deg, #004d40 0%, #00897b 100%)',
+        textColor: '#ffffff',
+        svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><text x="12" y="16" font-family="system-ui, sans-serif" font-size="11" font-weight="900" text-anchor="middle">oppo</text></svg>'
+      },
+      {
+        id: 'realme',
+        name: 'Realme',
+        badge: 'Youth Flagship',
+        tagline: 'Realme GT 6 · 13 Pro+ · Narzo 70 Turbo',
+        popularModels: ['GT 6 5G', '13 Pro+ 5G', 'Narzo 70'],
+        perk: 'Snapdragon 8s Gen 3 & Sony LYT Sensor',
+        bgGradient: 'linear-gradient(135deg, #d84315 0%, #ff8f00 100%)',
+        textColor: '#ffffff',
+        svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16.5" font-family="system-ui, sans-serif" font-size="13" font-weight="900" text-anchor="middle">r</text></svg>'
+      },
+      {
+        id: 'motorola',
+        name: 'Motorola',
+        badge: 'Clean Android',
+        tagline: 'Edge 50 Ultra · Razr 50 Ultra · Moto G85',
+        popularModels: ['Razr 50 Ultra', 'Edge 50 Pro', 'G85 5G'],
+        perk: 'Pantone Curated Colors & Moto AI Suite',
+        bgGradient: 'linear-gradient(135deg, #002244 0%, #004080 100%)',
+        textColor: '#ffffff',
+        svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 15l2.5-6L12 13l2.5-4L17 15"/></svg>'
+      },
+      {
+        id: 'nothing',
+        name: 'Nothing',
+        badge: 'Design Icon',
+        tagline: 'Phone (2) · Phone (2a) Plus · CMF Phone 1',
+        popularModels: ['Phone 2a Plus', 'Phone 2', 'CMF Phone 1'],
+        perk: 'Glyph Matrix Interface & Minimalist UI',
+        bgGradient: 'linear-gradient(135deg, #18181b 0%, #27272a 100%)',
+        textColor: '#ffffff',
+        svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="8" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/></svg>'
+      },
+      {
+        id: 'iqoo',
+        name: 'iQOO',
+        badge: 'Gaming Power',
+        tagline: 'iQOO 12 5G · Neo 9 Pro · Z9s Pro',
+        popularModels: ['iQOO 12 5G', 'Neo 9 Pro', 'Z9s 5G'],
+        perk: 'Supercomputing Q1 Chip & 144FPS Gaming',
+        bgGradient: 'linear-gradient(135deg, #bf360c 0%, #e65100 100%)',
+        textColor: '#ffffff',
+        svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><text x="12" y="16" font-family="system-ui, sans-serif" font-size="10" font-weight="900" font-style="italic" text-anchor="middle">iQOO</text></svg>'
+      },
+      {
+        id: 'poco',
+        name: 'POCO',
+        badge: 'Disruptive Speed',
+        tagline: 'POCO F6 Pro · X6 Pro 5G · M6 Plus',
+        popularModels: ['POCO F6 5G', 'X6 Pro', 'M6 Pro 5G'],
+        perk: 'WildBoost 3.0 & Flagship Chip Performance',
+        bgGradient: 'linear-gradient(135deg, #e5a800 0%, #ffcc00 100%)',
+        textColor: '#1a1a1a',
+        svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><text x="12" y="16" font-family="system-ui, sans-serif" font-size="10" font-weight="900" text-anchor="middle">POCO</text></svg>'
+      }
+    ];
 
-      // Scroll to contact form
-      var contactEl = document.getElementById('hero-contact-card') || document.getElementById('contact');
-      if (contactEl) {
-        contactEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        $timeout(function () {
-          contactEl.classList.remove('form-highlight-pulse');
-          void contactEl.offsetWidth;
-          contactEl.classList.add('form-highlight-pulse');
-          var input = contactEl.querySelector('input');
-          if (input) input.focus();
-        }, 400);
+    $scope.mobileBrands = rawBrands.map(function (b) {
+      var copy = angular.copy(b);
+      copy.trustedSvg = $sce.trustAsHtml(b.svg);
+      return copy;
+    });
+
+    $scope.scrollBrandsLeft = function () {
+      var el = document.getElementById('brands-scroll-track');
+      if (el) {
+        el.scrollBy({ left: -320, behavior: 'smooth' });
       }
     };
-  }]);
 
-  // How We Work Stepper Controller
-  app.controller('HowWeWorkController', ['$scope', '$window', '$timeout', function ($scope, $window, $timeout) {
-    $scope.isLineAnimated = false;
+    $scope.scrollBrandsRight = function () {
+      var el = document.getElementById('brands-scroll-track');
+      if (el) {
+        el.scrollBy({ left: 320, behavior: 'smooth' });
+      }
+    };
 
-    $timeout(function () {
-      var sec = document.getElementById('how-we-work');
-      if (sec && 'IntersectionObserver' in $window) {
-        var obs = new IntersectionObserver(function (entries) {
+    $scope.openEnquiryModal = function (pkg, $event) {
+      $rootScope.$broadcast('openTravelModal', pkg, $event);
+    };
+
+    // FAQ items populated for home page
+    var siteContent = $window.SITE_CONTENT || $window.LaviraSiteContent || {};
+    $scope.faqItems = (siteContent.faq && siteContent.faq.items) || [];
+    $scope.openIndex = -1;
+    $scope.isOpen = function (idx) {
+      return $scope.openIndex === idx;
+    };
+    $scope.toggleFaq = function (idx) {
+      $scope.openIndex = ($scope.openIndex === idx ? -1 : idx);
+    };
+
+    // Initialize scroll-reveal on home page
+    angular.element(document).ready(function () {
+      var revealEls = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in $window && revealEls.length > 0) {
+        document.documentElement.classList.add('js-has-observer');
+        var observer = new IntersectionObserver(function (entries, obs) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
-              $scope.$applyAsync(function () {
-                $scope.isLineAnimated = true;
-              });
+              entry.target.classList.add('is-revealed');
               obs.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.2 });
-        obs.observe(sec);
-      } else {
-        $scope.isLineAnimated = true;
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+          $timeout(function () {
+            el.classList.add('is-revealed');
+          }, 1500);
+        });
       }
-    }, 200);
+    });
   }]);
 
-  // FAQ Controller
-  app.controller('FaqController', ['$scope', function ($scope) {
-    // FAQ Accordion: All questions closed by default on page load
+  // Faq Controller
+  app.controller('FaqController', ['$scope', '$window', function ($scope, $window) {
+    var siteContent = $window.SITE_CONTENT || $window.LaviraSiteContent || {};
+    $scope.faq = siteContent.faq || {};
     $scope.openIndex = -1;
+    $scope.isOpen = function (idx) {
+      return $scope.openIndex === idx;
+    };
+    $scope.toggleFaq = function (idx) {
+      $scope.openIndex = ($scope.openIndex === idx ? -1 : idx);
+    };
+  }]);
 
-    $scope.toggleFaq = function (index) {
-      if ($scope.openIndex === index) {
-        $scope.openIndex = -1; // close if currently open
-      } else {
-        $scope.openIndex = index;
+  // Hero & Contact Form Controller
+  app.controller('HeroContactController', ['$scope', '$rootScope', '$location', '$window', '$timeout', function ($scope, $rootScope, $location, $window, $timeout) {
+    var initTimestamp = Date.now();
+
+    $scope.packagesList = ($window.LaviraData && $window.LaviraData.travelPackages) || [];
+    $scope.giftCardsList = ($window.LaviraData && $window.LaviraData.giftCards) || [];
+
+    $scope.interestOptions = [
+      'Payment services',
+      'Become a Retailer / Agent',
+      'Become a Distributor',
+      'Become a Master Distributor',
+      'Whitelabel partnership',
+      'Insurance services',
+      'Travel packages',
+      'Gift cards',
+      'Other'
+    ];
+
+    $scope.userTypes = [
+      'Customer',
+      'Travel agent / Partner',
+      'Retailer',
+      'Distributor',
+      'Other'
+    ];
+
+    $scope.formData = {
+      firstName: '',
+      lastName: '',
+      mobile: '',
+      email: '',
+      userType: 'Customer',
+      businessName: '',
+      city: '',
+      pin: '',
+      interestedIn: 'Payment services',
+      message: '',
+      consent: false,
+      honeypot: '',
+
+      // Travel fields
+      packageTitle: $scope.packagesList.length > 0 ? $scope.packagesList[0].title : 'Dubai City & Desert',
+      travelDate: '',
+      adults: 2,
+
+      // Gift card fields
+      giftCardName: '',
+      amount: 1000,
+      quantity: 1
+    };
+
+    $scope.fieldErrors = {};
+    $scope.touchedFields = {};
+    $scope.focusedField = null;
+    $scope.isSubmitting = false;
+    $scope.isSuccess = false;
+    $scope.errorMsg = '';
+    $scope.leadId = '';
+
+    function checkUrlPreselection() {
+      var query = $location.search() || {};
+      if (query.role) {
+        if (query.role === 'retailer') $scope.formData.interestedIn = 'Become a Retailer / Agent';
+        else if (query.role === 'distributor') $scope.formData.interestedIn = 'Become a Distributor';
+        else if (query.role === 'master-distributor') $scope.formData.interestedIn = 'Become a Master Distributor';
+        else if (query.role === 'whitelabel') $scope.formData.interestedIn = 'Whitelabel partnership';
+        else $scope.formData.interestedIn = query.role;
+      } else if (query.service === 'travel' || query.package) {
+        $scope.formData.interestedIn = 'Travel packages';
+        if (query.package) {
+          var matchedPkg = $scope.packagesList.find(function (p) { return p.slug === query.package || p.id === query.package; });
+          if (matchedPkg) {
+            $scope.formData.packageTitle = matchedPkg.title;
+          } else {
+            $scope.formData.packageTitle = 'Other destination';
+          }
+        }
+      } else if (query.service === 'gift-card' || query.card) {
+        $scope.formData.interestedIn = 'Gift cards';
+        if (query.card) {
+          var matchedCard = $scope.giftCardsList.find(function (c) { return c.id === query.card || c.slug === query.card; });
+          if (matchedCard) {
+            $scope.formData.giftCardName = matchedCard.name;
+          }
+        }
+      } else if (query.service) {
+        $scope.formData.interestedIn = query.service;
+      }
+    }
+
+    checkUrlPreselection();
+
+    $rootScope.$on('selectServiceInterest', function (event, interest) {
+      $scope.$applyAsync(function () {
+        if (interest === 'Travel Packages' || interest === 'travel') {
+          $scope.formData.interestedIn = 'Travel packages';
+        } else if (interest === 'Gift Cards' || interest === 'gift-card') {
+          $scope.formData.interestedIn = 'Gift cards';
+        } else {
+          $scope.formData.interestedIn = interest;
+        }
+      });
+    });
+
+    $rootScope.$on('prefillEnquiryInterest', function (event, interest) {
+      $scope.$applyAsync(function () {
+        $scope.formData.interestedIn = interest;
+      });
+    });
+
+    $scope.onFieldFocus = function (fieldName) {
+      $scope.focusedField = fieldName;
+    };
+
+    $scope.onFieldBlur = function (fieldName) {
+      $scope.focusedField = null;
+      $scope.touchedFields[fieldName] = true;
+      if ($window.PartnerFormValidation) {
+        var error = $window.PartnerFormValidation.validateField(fieldName, $scope.formData[fieldName], $scope.formData);
+        if (error) {
+          $scope.fieldErrors[fieldName] = error;
+        } else {
+          delete $scope.fieldErrors[fieldName];
+        }
       }
     };
 
-    $scope.isOpen = function (index) {
-      return $scope.openIndex === index;
+    $scope.isFieldFocused = function (fieldName) {
+      return $scope.focusedField === fieldName;
     };
 
-    $scope.onKeyDown = function ($event, index) {
-      if ($event.key === 'Enter' || $event.key === ' ') {
-        $event.preventDefault();
-        $scope.toggleFaq(index);
+    $scope.incrementAdults = function () {
+      if ($scope.formData.adults < 20) $scope.formData.adults++;
+    };
+    $scope.decrementAdults = function () {
+      if ($scope.formData.adults > 1) $scope.formData.adults--;
+    };
+
+    // Submission
+    $scope.submitCallback = function ($event) {
+      if ($event) $event.preventDefault();
+      if ($scope.isSubmitting) return;
+
+      var allFields = ['firstName', 'lastName', 'mobile', 'email', 'consent'];
+      if ($scope.formData.interestedIn === 'Travel packages') {
+        allFields.push('travelDate');
+      }
+      for (var i = 0; i < allFields.length; i++) {
+        $scope.touchedFields[allFields[i]] = true;
+      }
+
+      if ($window.PartnerFormValidation) {
+        $scope.fieldErrors = $window.PartnerFormValidation.validateAll($scope.formData);
+      }
+
+      if (Object.keys($scope.fieldErrors).length > 0) {
+        $scope.errorMsg = 'Please complete all required fields correctly.';
+        return;
+      }
+
+      $scope.errorMsg = '';
+      $scope.isSubmitting = true;
+
+      var payload = angular.copy($scope.formData);
+      payload.sourcePage = $location.path() || '/';
+      payload.initTime = initTimestamp;
+
+      $window.submitEnquiry(payload).then(function (res) {
+        $scope.$apply(function () {
+          $scope.isSubmitting = false;
+          $scope.isSuccess = true;
+          $scope.leadId = res.reference || 'ENQ-2026-0001';
+        });
+      }).catch(function (err) {
+        $scope.$apply(function () {
+          $scope.isSubmitting = false;
+          $scope.errorMsg = err.message || 'Error sending enquiry. Please retry.';
+        });
+      });
+    };
+
+    $scope.resetForm = function () {
+      $scope.isSuccess = false;
+      $scope.errorMsg = '';
+      $scope.fieldErrors = {};
+      $scope.touchedFields = {};
+      $scope.formData.firstName = '';
+      $scope.formData.lastName = '';
+      $scope.formData.mobile = '';
+      $scope.formData.email = '';
+      $scope.formData.message = '';
+      $scope.formData.consent = false;
+    };
+  }]);
+
+  // Partner Form Card Controller (Alias for component reusability)
+  app.controller('PartnerFormCardController', ['$controller', '$scope', function ($controller, $scope) {
+    $controller('HeroContactController', { $scope: $scope });
+  }]);
+
+  // Contact Page Controller
+  app.controller('ContactPageController', ['$controller', '$scope', '$window', function ($controller, $scope, $window) {
+    $window.scrollTo(0, 0);
+    $controller('HeroContactController', { $scope: $scope });
+  }]);
+
+  // Services Grid Controller (10 Cards: Mobile, DTH, Electricity, Utility, Insurance, Support, Reports, Distributor, Travel Packages, Gift Cards)
+  app.controller('ServicesGridController', ['$scope', '$rootScope', '$location', '$sce', '$window', '$timeout', function ($scope, $rootScope, $location, $sce, $window, $timeout) {
+    $scope.hoveredIndex = null;
+    $scope.isInView = true;
+
+    $scope.services = [
+      {
+        id: 'mobile-recharge-api',
+        title: 'Mobile Recharge API',
+        tagline: 'High-speed multi-operator mobile top-ups',
+        description: 'Offer prepaid and postpaid recharges across all Indian telecom operators with automated retries and real-time status webhooks.',
+        stat1: { value: 'Real-time', label: 'STATUS' },
+        stat2: { value: 'Multi-operator', label: 'COVERAGE' },
+        interest: 'Payment services',
+        iconSvg: $sce.trustAsHtml('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></svg>')
+      },
+      {
+        id: 'dth-recharge',
+        title: 'DTH Recharge',
+        tagline: 'Direct-to-home satellite recharges',
+        description: 'Provide instant DTH balance renewals across Tata Play, Airtel Digital TV, Dish TV, and Sun Direct with accurate customer balance lookups.',
+        stat1: { value: 'Instant', label: 'CONFIRMATION' },
+        stat2: { value: 'Full logs', label: 'TRANSACTIONS' },
+        interest: 'Payment services',
+        iconSvg: $sce.trustAsHtml('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="7" rx="2" ry="2" /><polyline points="17 2 12 7 7 2" /></svg>')
+      },
+      {
+        id: 'electricity-bill-payments',
+        title: 'Electricity & Bill Payments',
+        tagline: 'Nationwide electricity boards & utility dues',
+        description: 'Fetch electricity dues dynamically across 100+ state boards and private utilities with instant receipt printing for customers.',
+        stat1: { value: 'Instant', label: 'BILL FETCH' },
+        stat2: { value: '100+ Boards', label: 'COVERAGE' },
+        interest: 'Payment services',
+        iconSvg: $sce.trustAsHtml('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" /></svg>')
+      },
+      {
+        id: 'utility-fee-payments',
+        title: 'Utility & Fee Payments',
+        tagline: 'FASTag, municipal taxes, gas & school fees',
+        description: 'Accept highway FASTag top-ups, piped gas bills, drinking water tariffs, property taxes, and school fee collections from one counter.',
+        stat1: { value: 'Unified', label: 'COUNTER' },
+        stat2: { value: 'One flow', label: 'SETTLEMENT' },
+        interest: 'Payment services',
+        iconSvg: $sce.trustAsHtml('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></svg>')
+      },
+      {
+        id: 'insurance-distribution',
+        title: 'Insurance Services',
+        tagline: 'Life, two-wheeler, commercial & health cover',
+        description: 'Help customers pay existing insurance premiums and acquire tailored cover policies with guided workflows and prompt digital issuance.',
+        stat1: { value: 'Multi-insurer', label: 'PARTNERS' },
+        stat2: { value: 'Renewals', label: 'INSTANT' },
+        interest: 'Insurance services',
+        iconSvg: $sce.trustAsHtml('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>')
+      },
+      
+      
+      {
+        id: 'distributor-network',
+        title: 'Distributor & Network Management',
+        tagline: 'Multi-tier channel governance and margin control',
+        description: 'Structure custom sub-distributor and agent tiers, assign service permissions, calibrate margin splits, and manage liquidity.',
+        stat1: { value: 'Multi-tier', label: 'HIERARCHY' },
+        stat2: { value: 'Instant', label: 'COMMISSION' },
+        interest: 'Become a Distributor',
+        iconSvg: $sce.trustAsHtml('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="6" rx="1" /><rect x="2" y="15" width="6" height="6" rx="1" /><rect x="9" y="15" width="6" height="6" rx="1" /><rect x="16" y="15" width="6" height="6" rx="1" /><path d="M12 9v3" /><path d="M5 12h14" /></svg>')
+      },
+      {
+        id: 'travel-packages',
+        title: 'Travel Packages',
+        tagline: 'Curated holiday itineraries',
+        description: 'Offer holiday packages with curated itineraries and personalized assistance. Customers send an enquiry and our team takes it from there.',
+        stat1: { value: 'Popular Spots', label: 'DESTINATIONS' },
+        stat2: { value: '10 Packages', label: 'CURATED' },
+        link: '#/travel',
+        chips: ['Dubai', 'Thailand', 'Bali'],
+        isFeatured: true,
+        iconSvg: $sce.trustAsHtml('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>')
+      },
+      {
+        id: 'gift-cards',
+        title: 'Gift Cards',
+        tagline: 'Thoughtful gifting, made simple',
+        description: 'Browse gift cards across popular brands and categories. Pick a card and send us an enquiry for personal or corporate requirements.',
+        stat1: { value: 'Multiple values', label: 'AMOUNTS' },
+        stat2: { value: '4 Categories', label: 'BRANDS' },
+        link: '#/gift-cards',
+        chips: ['E-commerce', 'Travel', 'Food'],
+        isFeatured: true,
+        iconSvg: $sce.trustAsHtml('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="14" rx="2"/><path d="M12 8v14"/><path d="M19.5 8a2.5 2.5 0 0 0 0-5A4.5 4.5 0 0 0 12 7.5a4.5 4.5 0 0 0-7.5-4.5 2.5 2.5 0 0 0 0 5"/></svg>')
+      },
+      {
+        id: 'analytics-reports',
+        title: 'Analytics & Reports',
+        tagline: 'Real-time sales insights and settlement ledgers',
+        description: 'Comprehensive counter summaries, commission breakdowns, customer order trends, and exportable financial reconciliations.',
+        stat1: { value: 'Live sync', label: 'INSIGHTS' },
+        stat2: { value: 'CSV / PDF', label: 'EXPORTS' },
+        interest: 'Payment services',
+        iconSvg: $sce.trustAsHtml('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></svg>')
+      },
+      {
+        id: 'partner-support',
+        title: 'Dedicated Partner Support',
+        tagline: 'Responsive technical & operational desk',
+        description: 'Direct human support for fast transaction resolution, ledger reconciliations, dispute assistance, and retailer onboarding guidance.',
+        stat1: { value: 'Priority', label: 'DESK' },
+        stat2: { value: 'Dedicated', label: 'MANAGERS' },
+        interest: 'Payment services',
+        iconSvg: $sce.trustAsHtml('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" /></svg>')
+      }
+    ];
+
+    $scope.onServiceClick = function (service, $event) {
+      if (service.link) {
+        $location.path(service.link.replace('#', ''));
+        return;
+      }
+      if ($event) $event.preventDefault();
+      $rootScope.$broadcast('selectServiceInterest', service.interest);
+      var contactEl = document.getElementById('contact') || document.getElementById('hero-contact-card');
+      if (contactEl) {
+        var headerOffset = 64;
+        var elementPosition = contactEl.getBoundingClientRect().top + ($window.pageYOffset || 0);
+        var offsetPosition = elementPosition - headerOffset;
+        $window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+        var card = document.getElementById('hero-contact-card') || contactEl.querySelector('.hero-contact-card') || contactEl;
+        if (card) {
+          card.classList.remove('form-glow-pulse', 'glow-pulse');
+          void card.offsetWidth;
+          card.classList.add('glow-pulse');
+        }
       }
     };
   }]);
+  // Roles Controller (Partner Network Tiers)
+  app.controller('RolesController', ['$scope', '$rootScope', '$timeout', function ($scope, $rootScope, $timeout) {
+    $scope.rolesList = [
+      {
+        id: 'whitelabel',
+        label: 'Whitelabel',
+        title: 'Complete Brand Ownership',
+        tag: 'Full Brand Ownership',
+        description: 'Deploy your own branded platform with customized portal URLs, bespoke app builds, and comprehensive multi-tier network margins.',
+        bullets: [
+          'Full web & Android white-label solution under your brand name',
+          'Dedicated server instance with custom domains and SSL',
+          'Set custom commission tiers and real-time ledger overrides',
+          'Direct API integration and custom payment gateway setup'
+        ],
+        interestValue: 'Whitelabel',
+        ctaLabel: 'Apply for Whitelabel'
+      },
+      {
+        id: 'master-distributor',
+        label: 'Master Distributor',
+        title: 'Regional Network Authority',
+        tag: 'Regional Network',
+        description: 'Build and manage large distributor networks across multiple districts with consolidated ledgers and override earnings.',
+        bullets: [
+          'Appoint distributors and agents across state/district zones',
+          'Bulk liquidity balance transfer with instant margin credits',
+          'Real-time hierarchy reporting and commission reconciliation',
+          'Dedicated key account manager and priority tech support'
+        ],
+        interestValue: 'Become a Master Distributor',
+        ctaLabel: 'Apply as Master Distributor'
+      },
+      {
+        id: 'distributor',
+        label: 'Distributor',
+        title: 'Local Channel Partner',
+        tag: 'Local Distributor',
+        description: 'Onboard and support retail outlets within your local market with real-time liquidity management.',
+        bullets: [
+          'Onboard local retailers, travel desks and general stores',
+          'Instant float balance dispensing via unified wallet',
+          'Earn recurring margin on every transaction across your counter network',
+          'Free localized marketing collateral and digital training'
+        ],
+        interestValue: 'Become a Distributor',
+        ctaLabel: 'Apply as Distributor'
+      },
+      {
+        id: 'retailer',
+        label: 'Retailer / Agent',
+        title: 'Direct Customer Counter',
+        tag: 'Storefront Counter',
+        description: 'Offer bill payments, recharges, travel bookings and gift cards directly to walk-in consumers with instant margins.',
+        bullets: [
+          'Single unified wallet for 100+ services and billers',
+          'High commission on mobile, DTH and holiday bookings',
+          'Zero hardware lock-in — runs on smartphone, tablet or PC',
+          'Instant digital receipts with SMS/WhatsApp confirmation'
+        ],
+        interestValue: 'Become a Retailer',
+        ctaLabel: 'Start as Retailer'
+      }
+    ];
+
+    $scope.roles = $scope.rolesList;
+    $scope.selectedRoleId = 'retailer';
+    $scope.activeRoleId = 'retailer';
+
+    $scope.selectRole = function (roleId) {
+      $scope.selectedRoleId = roleId;
+      $scope.activeRoleId = roleId;
+    };
+
+    $scope.applyForRole = function (interestValue, $event) {
+      if ($event) $event.preventDefault();
+      $rootScope.$broadcast('selectServiceInterest', interestValue || 'Become a Partner');
+      $rootScope.$broadcast('prefillEnquiryInterest', interestValue || 'Become a Partner');
+      var contactEl = document.getElementById('contact') || document.getElementById('hero-contact-card');
+      if (contactEl) {
+        var headerOffset = 64;
+        var elementPosition = contactEl.getBoundingClientRect().top + (window.pageYOffset || 0);
+        var offsetPosition = elementPosition - headerOffset;
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+        var card = document.getElementById('hero-contact-card') || contactEl.querySelector('.hero-contact-card') || contactEl;
+        if (card) {
+          card.classList.remove('form-glow-pulse', 'glow-pulse');
+          void card.offsetWidth;
+          card.classList.add('glow-pulse');
+        }
+      }
+    };
+
+    $rootScope.$on('switchRoleTab', function (event, roleId) {
+      $timeout(function () {
+        $scope.selectedRoleId = roleId;
+        $scope.activeRoleId = roleId;
+      }, 0);
+    });
+  }]);
+
+  // Stats Controller
+  app.controller('StatsController', ['$scope', function ($scope) {
+    var rawStats = (window.SITE_CONTENT && window.SITE_CONTENT.stats && window.SITE_CONTENT.stats.items) || [];
+    $scope.stats = rawStats.map(function (s) {
+      return {
+        id: s.id,
+        number: s.number,
+        suffix: s.suffix || '',
+        label: s.label,
+        text: s.text,
+        icon: s.icon
+      };
+    });
+  }]);
+
+    // ==========================================================================
+  // TRAVEL PACKAGES CONTROLLER (/travel)
+  // Minimal text tabs, sliding underline, image-led cards (4:3), URL sync (?destination=)
+  // ==========================================================================
+  app.controller('TravelController', ['$scope', '$rootScope', '$location', '$window', '$timeout', function ($scope, $rootScope, $location, $window, $timeout) {
+    $window.scrollTo(0, 0);
+
+    var rawDestinations = ($window.LaviraData && $window.LaviraData.travelDestinations) || [];
+    var allPackages = ($window.LaviraData && $window.LaviraData.travelPackages) || [];
+
+    // Travel tabs: All | Dubai | Thailand | Bali | Kashmir | Goa (NO COUNTS!)
+    var tabs = [{ id: 'all', name: 'All' }];
+    rawDestinations.forEach(function (d) {
+      tabs.push({ id: d.id, name: d.name, tagline: d.tagline });
+    });
+    $scope.destinationTabs = tabs;
+
+    function syncIndicator(retries) {
+      if (typeof retries === 'undefined') retries = 8;
+      $timeout(function () {
+        var btn = document.getElementById('tab-dest-' + $scope.activeTab);
+        var tablist = btn ? btn.closest('.minimal-tablist') : null;
+        var indicator = tablist ? tablist.querySelector('.minimal-tab-indicator') : null;
+        if (btn && indicator && btn.offsetWidth > 0) {
+          indicator.style.left = btn.offsetLeft + 'px';
+          indicator.style.width = btn.offsetWidth + 'px';
+          if (typeof btn.scrollIntoView === 'function') {
+            btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
+        } else if (retries > 0) {
+          syncIndicator(retries - 1);
+        }
+      }, 50);
+    }
+
+    function syncFromUrl() {
+      var searchParams = $location.search() || {};
+      var destParam = (searchParams.destination || 'all').toLowerCase();
+      var validIds = tabs.map(function (t) { return t.id; });
+      if (validIds.indexOf(destParam) === -1) {
+        destParam = 'all';
+      }
+      $scope.activeTab = destParam;
+      updateVisiblePackages();
+      syncIndicator();
+    }
+
+    function updateVisiblePackages() {
+      if ($scope.activeTab === 'all') {
+        $scope.visiblePackages = allPackages;
+        $scope.activeDestination = null;
+      } else {
+        var foundDest = tabs.find(function (t) { return t.id === $scope.activeTab; });
+        $scope.activeDestination = foundDest || null;
+        $scope.visiblePackages = allPackages.filter(function (p) {
+          return p.destination.toLowerCase() === (foundDest ? foundDest.name.toLowerCase() : '');
+        });
+      }
+    }
+
+    syncFromUrl();
+
+    $scope.selectTab = function (tabId) {
+      if ($scope.activeTab === tabId) return;
+      $scope.activeTab = tabId;
+      if (tabId === 'all') {
+        $location.search('destination', null);
+      } else {
+        $location.search('destination', tabId);
+      }
+      updateVisiblePackages();
+      syncIndicator();
+    };
+
+    $scope.onTabKeydown = function ($event, index) {
+      var key = $event.key;
+      var newIndex = -1;
+      if (key === 'ArrowRight' || key === 'ArrowDown') {
+        newIndex = (index + 1) % tabs.length;
+      } else if (key === 'ArrowLeft' || key === 'ArrowUp') {
+        newIndex = (index - 1 + tabs.length) % tabs.length;
+      } else if (key === 'Home') {
+        newIndex = 0;
+      } else if (key === 'End') {
+        newIndex = tabs.length - 1;
+      }
+      if (newIndex >= 0) {
+        $event.preventDefault();
+        var nextTab = tabs[newIndex];
+        $scope.selectTab(nextTab.id);
+        $timeout(function () {
+          var btn = document.getElementById('tab-dest-' + nextTab.id);
+          if (btn) btn.focus();
+        }, 50);
+      }
+    };
+
+    angular.element($window).on('resize', syncIndicator);
+    $scope.$on('$destroy', function () {
+      angular.element($window).off('resize', syncIndicator);
+    });
+
+    $scope.$on('$locationChangeSuccess', function () {
+      syncFromUrl();
+    });
+
+    $scope.openEnquiryModal = function (pkg, $event) {
+      $rootScope.$broadcast('openTravelModal', pkg, $event);
+    };
+
+    $scope.openOtherDestinationModal = function ($event) {
+      $rootScope.$broadcast('openTravelModal', {
+        id: 'other',
+        title: 'Other destination',
+        destination: 'Custom',
+        duration: '',
+        alt: 'Looking for another destination',
+        image: null
+      }, $event);
+    };
+  }]);
+
+  // ==========================================================================
+  // GIFT CARDS LISTING CONTROLLER (/gift-cards)
+  // Minimal text tabs, sliding underline, square tiles, URL sync (?category=)
+  // ==========================================================================
+  app.controller('GiftCardsController', ['$scope', '$rootScope', '$location', '$window', '$timeout', function ($scope, $rootScope, $location, $window, $timeout) {
+    $window.scrollTo(0, 0);
+
+    var allCards = ($window.LaviraData && $window.LaviraData.giftCards) || [];
+    var categories = ($window.LaviraData && $window.LaviraData.giftCards && $window.LaviraData.giftCards.categories) || [
+      { id: 'e-commerce', slug: 'e-commerce', title: 'E-commerce' },
+      { id: 'travel', slug: 'travel', title: 'Travel' },
+      { id: 'food', slug: 'food', title: 'Food' },
+      { id: 'hot-deals', slug: 'hot-deals', title: 'Hot Deals' }
+    ];
+
+    // Gift card tabs: All | E-commerce | Travel | Food | Hot Deals (NO COUNTS!)
+    var tabs = [{ slug: 'all', title: 'All' }];
+    categories.forEach(function (cat) {
+      tabs.push({ slug: cat.slug, title: cat.title });
+    });
+    $scope.categoryTabs = tabs;
+
+    function syncIndicator() {
+      $timeout(function () {
+        var btn = document.getElementById('tab-cat-' + $scope.activeCategory);
+        var tablist = btn ? btn.closest('.minimal-tablist') : null;
+        var indicator = tablist ? tablist.querySelector('.minimal-tab-indicator') : null;
+        if (btn && indicator) {
+          indicator.style.left = btn.offsetLeft + 'px';
+          indicator.style.width = btn.offsetWidth + 'px';
+          if (typeof btn.scrollIntoView === 'function') {
+            btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
+        }
+      }, 30);
+    }
+
+    function syncFromUrl() {
+      var searchParams = $location.search() || {};
+      var catParam = (searchParams.category || 'all').toLowerCase();
+      var validSlugs = tabs.map(function (t) { return t.slug; });
+      if (validSlugs.indexOf(catParam) === -1) {
+        catParam = 'all';
+      }
+      $scope.activeCategory = catParam;
+      updateVisibleCards();
+      syncIndicator();
+    }
+
+    function updateVisibleCards() {
+      if ($scope.activeCategory === 'all') {
+        $scope.visibleCards = allCards;
+        $scope.currentCategoryObj = null;
+      } else {
+        var foundCat = tabs.find(function (t) { return t.slug === $scope.activeCategory; });
+        $scope.currentCategoryObj = foundCat || null;
+        $scope.visibleCards = allCards.filter(function (c) {
+          return c.categorySlug === $scope.activeCategory || c.category.toLowerCase() === (foundCat ? foundCat.title.toLowerCase() : '');
+        });
+      }
+    }
+
+    syncFromUrl();
+
+    $scope.selectCategory = function (catSlug) {
+      if ($scope.activeCategory === catSlug) return;
+      $scope.activeCategory = catSlug;
+      if (catSlug === 'all') {
+        $location.search('category', null);
+      } else {
+        $location.search('category', catSlug);
+      }
+      updateVisibleCards();
+      syncIndicator();
+    };
+
+    $scope.onTabKeydown = function ($event, index) {
+      var key = $event.key;
+      var newIndex = -1;
+      if (key === 'ArrowRight' || key === 'ArrowDown') {
+        newIndex = (index + 1) % tabs.length;
+      } else if (key === 'ArrowLeft' || key === 'ArrowUp') {
+        newIndex = (index - 1 + tabs.length) % tabs.length;
+      } else if (key === 'Home') {
+        newIndex = 0;
+      } else if (key === 'End') {
+        newIndex = tabs.length - 1;
+      }
+      if (newIndex >= 0) {
+        $event.preventDefault();
+        var nextTab = tabs[newIndex];
+        $scope.selectCategory(nextTab.slug);
+        $timeout(function () {
+          var btn = document.getElementById('tab-cat-' + nextTab.slug);
+          if (btn) btn.focus();
+        }, 50);
+      }
+    };
+
+    angular.element($window).on('resize', syncIndicator);
+    $scope.$on('$destroy', function () {
+      angular.element($window).off('resize', syncIndicator);
+    });
+
+    $scope.$on('$locationChangeSuccess', function () {
+      syncFromUrl();
+    });
+
+    $scope.openOtherBrandModal = function ($event) {
+      $rootScope.$broadcast('openGiftCardModal', {
+        id: 'other-brand',
+        slug: 'other',
+        name: 'Other brand',
+        category: 'Gift card',
+        image: null,
+        isPlaceholder: true,
+        amounts: [2000]
+      }, 2000, $event);
+    };
+  }]);
+
+  app.controller('GiftCardDetailController', ['$scope', '$rootScope', '$routeParams', '$location', '$window', '$timeout', function ($scope, $rootScope, $routeParams, $location, $window, $timeout) {
+    $window.scrollTo(0, 0);
+
+    var slug = $routeParams.slug;
+    var allCards = ($window.LaviraData && $window.LaviraData.giftCards) || [];
+    var matchedCard = allCards.find(function (c) { return c.slug === slug || c.id === slug; });
+
+    if (matchedCard) {
+      $scope.notFound = false;
+      $scope.giftCard = matchedCard;
+      $scope.amounts = matchedCard.amounts || [1000, 2000, 5000, 10000];
+      $scope.selectedAmount = $scope.amounts[0] || 1000;
+      $window.document.title = matchedCard.name + ' Gift Card | Lavira';
+
+      // Calculate "More in Category" (other cards from same category, or from All if none)
+      var sameCatCards = allCards.filter(function (c) {
+        return c.slug !== matchedCard.slug && c.category === matchedCard.category;
+      });
+      if (sameCatCards.length === 0) {
+        sameCatCards = allCards.filter(function (c) { return c.slug !== matchedCard.slug; }).slice(0, 5);
+      }
+      $scope.moreCards = sameCatCards.slice(0, 5);
+    } else {
+      $scope.notFound = true;
+      $scope.giftCard = null;
+      $window.document.title = 'Gift Card Not Found | Lavira';
+    }
+
+    $scope.selectAmount = function (amt) {
+      $scope.selectedAmount = amt;
+    };
+
+    // Keyboard navigation for amount chips (Arrow keys + space/enter)
+    $scope.onChipKeydown = function ($event, index) {
+      var key = $event.key;
+      var newIndex = -1;
+      if (key === 'ArrowRight' || key === 'ArrowDown') {
+        newIndex = (index + 1) % $scope.amounts.length;
+      } else if (key === 'ArrowLeft' || key === 'ArrowUp') {
+        newIndex = (index - 1 + $scope.amounts.length) % $scope.amounts.length;
+      }
+      if (newIndex >= 0) {
+        $event.preventDefault();
+        $scope.selectedAmount = $scope.amounts[newIndex];
+      }
+    };
+
+    $scope.openCardModal = function ($event) {
+      if ($scope.giftCard) {
+        $rootScope.$broadcast('openGiftCardModal', $scope.giftCard, $scope.selectedAmount, $event);
+      }
+    };
+  }]);
+
+  app.controller('PartnerTickerController', ['$scope', '$sce', function ($scope, $sce) {
+    var tickerConfig = (window.SITE_CONTENT && window.SITE_CONTENT.partnerTicker) || {};
+    $scope.row1Chips = (tickerConfig.row1 && tickerConfig.row1.chips) || [];
+    var row2Strings = (tickerConfig.row2 && tickerConfig.row2.chips) || [];
+
+    $scope.row2Chips = row2Strings.map(function (item) {
+      return {
+        text: item,
+        iconSvg: $sce.trustAsHtml('<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>')
+      };
+    });
+  }]);
+
+  // Footer Controller
+  app.controller('FooterController', ['$scope', function ($scope) {
+    $scope.currentYear = new Date().getFullYear();
+  }]);
+
+  // Directive to render raw SVG HTML safely
+  app.directive('renderSvg', ['$sce', function ($sce) {
+    return {
+      restrict: 'A',
+      scope: {
+        renderSvg: '='
+      },
+      link: function (scope, element) {
+        scope.$watch('renderSvg', function (svgHtml) {
+          if (svgHtml) {
+            element.html(svgHtml);
+          }
+        });
+      }
+    };
+  }]);
+
+
+  // HeroVisualController
+  app.controller('HeroVisualController', ['$scope', '$interval', '$element', function ($scope, $interval, $element) {
+ var services = ['recharge', 'bills', 'travel', 'gift'];
+ $scope.activeService = 'recharge';
+ $scope.isHovered = false;
+ var timer = null;
+ var isVisible = true;
+
+ function startCycle() {
+ stopCycle();
+ timer = $interval(function () {
+ if (!$scope.isHovered && isVisible && !document.hidden) {
+ var currentIdx = services.indexOf($scope.activeService);
+ var nextIdx = (currentIdx + 1) % services.length;
+ $scope.activeService = services[nextIdx];
+ }
+ }, 3200);
+ }
+
+ function stopCycle() {
+ if (timer) {
+ $interval.cancel(timer);
+ timer = null;
+ }
+ }
+
+ $scope.onTileHover = function (serviceName) {
+ $scope.isHovered = true;
+ $scope.activeService = serviceName;
+ };
+
+ $scope.onTileLeave = function () {
+ $scope.isHovered = false;
+ };
+
+ startCycle();
+
+ var el = $element[0];
+
+ var observer;
+ if ('IntersectionObserver' in window) {
+ observer = new IntersectionObserver(function (entries) {
+ entries.forEach(function (entry) {
+ isVisible = entry.isIntersecting;
+ if (isVisible && !document.hidden) {
+ el.classList.remove('hv-paused');
+ } else {
+ el.classList.add('hv-paused');
+ }
+ });
+ }, { threshold: 0.1 });
+ observer.observe(el);
+ }
+
+ function onVisibilityChange() {
+ if (document.hidden) {
+ el.classList.add('hv-paused');
+ } else if (isVisible) {
+ el.classList.remove('hv-paused');
+ }
+ }
+ document.addEventListener('visibilitychange', onVisibilityChange);
+
+ var parallaxCleanup = null;
+ if (window.innerWidth >= 992 && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+ var heroSection = el.closest('.hero-section') || el;
+ var phoneGroup = el.querySelector('.hv-phone-group');
+ var tilesGroup = el.querySelector('.hv-tiles-group');
+ var orbitGroup = el.querySelector('.hv-orbit-group');
+
+ function onMouseMove(e) {
+ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ var rect = heroSection.getBoundingClientRect();
+ var cx = rect.left + rect.width / 2;
+ var cy = rect.top + rect.height / 2;
+ var dx = (e.clientX - cx) / (rect.width / 2);
+ var dy = (e.clientY - cy) / (rect.height / 2);
+
+ if (phoneGroup) phoneGroup.style.transform = 'translate(' + (dx * 4).toFixed(1) + 'px, ' + (dy * 4).toFixed(1) + 'px)';
+ if (tilesGroup) tilesGroup.style.transform = 'translate(' + (dx * 8).toFixed(1) + 'px, ' + (dy * 8).toFixed(1) + 'px)';
+ if (orbitGroup) orbitGroup.style.transform = 'translate(' + (dx * 12).toFixed(1) + 'px, ' + (dy * 12).toFixed(1) + 'px)';
+ }
+
+ function onMouseLeave() {
+ if (phoneGroup) phoneGroup.style.transform = '';
+ if (tilesGroup) tilesGroup.style.transform = '';
+ if (orbitGroup) orbitGroup.style.transform = '';
+ }
+
+ heroSection.addEventListener('mousemove', onMouseMove);
+ heroSection.addEventListener('mouseleave', onMouseLeave);
+
+ parallaxCleanup = function () {
+ heroSection.removeEventListener('mousemove', onMouseMove);
+ heroSection.removeEventListener('mouseleave', onMouseLeave);
+ };
+ }
+
+ $scope.$on('$destroy', function () {
+ stopCycle();
+ if (observer) observer.disconnect();
+ document.removeEventListener('visibilitychange', onVisibilityChange);
+ if (parallaxCleanup) parallaxCleanup();
+ });
+ }]);
 
 })();
-

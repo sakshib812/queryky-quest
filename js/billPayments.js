@@ -1,5 +1,5 @@
 /**
- * Goyal Traders - Bill Payments Motion & Idle Controller
+ * Lavira - Bill Payments Motion & Idle Controller
  * Handles sequential left column entrance, diagonal grid pop-in wave,
  * random idle tile light-up, and prefers-reduced-motion accessibility.
  */

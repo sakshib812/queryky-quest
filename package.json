@@ -8,6 +8,8 @@
     "serve": "node server.js",
     "build": "echo 'Static AngularJS site ready'"
   },
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "nodemailer": "^10.6.0"
+  }
 }

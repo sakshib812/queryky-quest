@@ -1,88 +1,165 @@
 /**
- * Goyal Traders - Public Partner-Acquisition Site Content & Placeholders Config
- * Single Source of Truth for all copy, role definitions, steps, checklist, FAQ and placeholders.
+ * Lavira - Site Content & Configuration
+ * Single Source of Truth for brand constants, copy, roles, FAQs and placeholders.
  */
 
 (function () {
   'use strict';
 
+  var BRAND = "Lavira";
+
   var content = {
     brand: {
-      name: "GOYAL TRADERS",
-      tagline: "B2B digital payments for retailers & distributors",
-      metaTitle: "Goyal Traders | B2B Partner Network - Recharge, Bills & Insurance",
-      metaDescription: "Become a Goyal Traders partner. Offer mobile & DTH recharge, electricity & bill payments, utility & fees, and insurance premiums from your shop or distribution network."
+      name: BRAND,
+      tagline: "Payments, travel & gifting for retailers & partners",
+      descriptor: "Payments · Travel · Gifting",
+      metaTitle: "Lavira | Payments, Travel & Gifting for Retailers & Partners",
+      metaDescription: "Lavira helps retailers, travel agents and local businesses offer recharges, bill payments, holiday packages and gift cards, all from one simple platform."
     },
 
-    // Placeholders required by prompt (marked with [PLACEHOLDER])
+    contact: {
+      phone: "[PHONE]",
+      publicEmail: "[PUBLIC_EMAIL]",
+      address: "[ADDRESS]"
+    },
+
+    // Google Apps Script Webhook URL for serverless mail & Google Sheets logging.
+    // Follow google-script/SETUP_GUIDE.md to deploy your web app and paste the URL here:
+    googleScriptUrl: "https://script.google.com/macros/s/AKfycbw2iJbovCidtyxjEsf_C1zc9BXC-TJ7-v1h182PfrFI-z2lKy6mxgst2CHYw9px2fHU/exec",
+
     placeholders: {
-      whitelabelButtonLabel: "Enquire", // [CONFIRM: if Goyal Traders does not offer Whitelabel publicly, label button "Enquire" instead of "Apply"]
-      whitelabelButtonAction: "Whitelabel Partnership",
-      activationTime: "1 to 2 working days after verification", // [Typical activation time: X working days after verification]
+      phone: "[PHONE]",
+      publicEmail: "[PUBLIC_EMAIL]",
+      address: "[ADDRESS]",
+      salesTeam: ["Anand Verma", "Priya Nair", "Rohit Sen", "Kavita Rao"], // [CONFIRM names]
+      whitelabelButtonLabel: "Enquire as Whitelabel",
+      activationTime: "1 to 2 working days after verification [CONFIRM]",
       gstRequirement: "GST registration (if applicable) [CONFIRM per role]",
-      faq1Eligibility: "Subject to business verification and regional availability. [CONFIRM eligibility]",
-      faq4JoiningFee: "There are no hidden application fees. Any role-specific security deposit or wallet minimums are shared transparently upfront before you start. [CONFIRM: joining or registration fee details]",
-      faq5WalletTopup: "Wallet balance can be topped up through instant UPI, IMPS/NEFT bank transfer, or via your mapped distributor. [CONFIRM: wallet top-up methods]",
-      faq6ActivationTime: "Activation typically takes 24 to 48 hours once your KYC documents are reviewed and approved. [CONFIRM: typical time]",
-      faq8RetailerGrowth: "Yes. High-performing retailers with solid transaction volumes and local presence can be promoted to area distributors. [CONFIRM]"
+      travelCancellation: "Cancellation and refund terms are shared with each quote [CONFIRM]",
+      giftCardRefund: "Once issued, gift cards are non-refundable except where required by law [CONFIRM]",
+      giftCardDelivery: "Digital delivery via email or SMS within minutes [CONFIRM]",
+      bulkGiftingTerms: "Custom branding and volume pricing available for orders over ₹50,000 [CONFIRM]",
+      visaAssistance: "Visa assistance available on request. Fee extra. [CONFIRM]"
     },
 
     // Hero Section Copy
     hero: {
-      pillTag: "Recharge · Bill Payments · Insurance",
-      headingMain: "Powering businesses with",
-      headingAccent: "seamless financial services.",
-      leadText: "Goyal Traders brings recharge, bill payments, digital verification and banking services together through a unified platform, helping businesses simplify service delivery and expand their digital offerings.",
-      ctaPrimary: "Explore Our Services",
-      ctaSecondary: "Become a Partner",
+      eyebrow: "PAYMENTS · TRAVEL · GIFTING",
+      heading: "One partner for every payment, trip and gift.",
+      text: "Lavira helps retailers, travel agents and local businesses offer recharges, bill payments, holiday packages and gift cards, all from one simple platform.",
+      ctaPrimary: "Explore Services",
+      ctaSecondary: "Plan a Trip",
+      ctaTertiary: "Become a Partner",
       trustChips: [
-        { label: "Recharge & bill payments", icon: "zap" },
-        { label: "Insurance premiums", icon: "shield" },
-        { label: "Growing partner network", icon: "users" }
+        { label: "Bills & recharges", icon: "zap" },
+        { label: "Holiday packages", icon: "palmtree" },
+        { label: "Gift cards", icon: "gift" }
+      ],
+      formHeading: "Talk to our team",
+      formSubtext: "Tell us what you need and we'll call you back."
+    },
+
+    // Services Section Copy
+    services: {
+      eyebrow: "OUR SERVICES",
+      title: "Everything your counter can offer",
+      subtitle: "From everyday bills to dream holidays and thoughtful gifts."
+    },
+
+    // Bill Payments Section Copy
+    billPayments: {
+      eyebrow: "BILL PAYMENTS",
+      heading: "Every everyday bill, one friendly counter",
+      paragraph: "Let customers pay their utility and municipal dues right at your shop. Fetch bill details in real time, process instant settlements, and provide immediate digital confirmation.",
+      bullets: [
+        "Fetch verified consumer bill details before collecting payment",
+        "Instant settlement notifications and printable transaction slips",
+        "Funded securely from your unified Lavira working wallet"
+      ],
+      ctaLabel: "Start Collecting Payments",
+      tiles: [
+        { id: "electricity", label: "Electricity", icon: "zap", row: 0, col: 0 },
+        { id: "water", label: "Water", icon: "droplets", row: 0, col: 1 },
+        { id: "gas", label: "Piped Gas", icon: "flame", row: 0, col: 2 },
+        { id: "lpg-gas", label: "LPG Cylinder", icon: "cylinder", row: 0, col: 3 },
+        { id: "mobile-prepaid", label: "Mobile Prepaid", icon: "smartphone", row: 1, col: 0 },
+        { id: "mobile-postpaid", label: "Mobile Postpaid", icon: "smartphone-nfc", row: 1, col: 1 },
+        { id: "dth", label: "DTH Connection", icon: "tv", row: 1, col: 2 },
+        { id: "cable-tv", label: "Cable TV", icon: "tv-minimal", row: 1, col: 3 },
+        { id: "broadband", label: "Broadband", icon: "wifi", row: 2, col: 0 },
+        { id: "landline-postpaid", label: "Landline Bill", icon: "phone", row: 2, col: 1 },
+        { id: "fastag", label: "FASTag Toll", icon: "car", row: 2, col: 2 },
+        { id: "municipal-taxes", label: "Municipal Tax", icon: "landmark", row: 2, col: 3 },
+        { id: "municipal-services", label: "Civic Services", icon: "building-2", row: 3, col: 0 },
+        { id: "education-fees", label: "College Fees", icon: "graduation-cap", row: 3, col: 1 },
+        { id: "school-fees", label: "School Fees", icon: "school", row: 3, col: 2 },
+        { id: "life-insurance", label: "Life Insurance", icon: "heart-pulse", row: 3, col: 3 },
+        { id: "health-insurance", label: "Health Cover", icon: "stethoscope", row: 4, col: 0 },
+        { id: "general-insurance", label: "General Policy", icon: "shield-check", row: 4, col: 1 },
+        { id: "insurance-renewals", label: "Policy Renewals", icon: "refresh-cw", row: 4, col: 2 },
+        { id: "wallet-topup", label: "Wallet Top-up", icon: "wallet", row: 4, col: 3 }
       ]
     },
 
-    // Why Partner With Us Section (6 minimal tiles)
-    whyPartner: {
-      eyebrow: "WHY GOYAL TRADERS",
-      title: "Everything a partner needs, in one place",
-      subtitle: "Add more services to your counter or network without managing many different providers.",
+    // Travel Teaser Copy
+    travelTeaser: {
+      eyebrow: "TRAVEL",
+      heading: "Holidays your customers will remember",
+      subtitle: "Browse domestic and international packages and send an enquiry in seconds.",
+      ctaLabel: "View all packages"
+    },
+
+    // Gift Card Teaser Copy
+    giftCardTeaser: {
+      eyebrow: "GIFTING",
+      heading: "A gift for every occasion",
+      subtitle: "Choose from cards across shopping, dining, travel and more.",
+      ctaLabel: "View all gift cards"
+    },
+
+    // Why Choose Us Section (Bento Grid)
+    whyUs: {
+      eyebrow: "WHY LAVIRA",
+      title: "Simple tools that help your business grow",
+      subtitle: "Deliver more to your local community and grow your counter earnings without operational hassle.",
       tiles: [
         {
           id: "layers",
           icon: "layers",
-          title: "Many Services, One Platform",
-          desc: "Recharges, bill payments and insurance premiums from a single login."
+          title: "Many Services, One Unified Platform",
+          desc: "Offer mobile recharges, utility bill payments, curated holiday travel packages, and digital gift cards through a single clean dashboard.",
+          isLarge: true
         },
         {
-          id: "badge-percent",
+          id: "commission",
           icon: "badge-percent",
-          title: "Commission On Every Transaction",
-          desc: "Earn on each completed transaction. Plans are shared during onboarding."
+          title: "Transparent Commission on Every Transaction",
+          desc: "Boost your retail revenue with upfront commission slabs, instant wallet credits on successful operations, and zero hidden deductions.",
+          isLarge: true
         },
         {
           id: "wallet",
           icon: "wallet",
-          title: "Simple Wallet-Based Working",
-          desc: "Top up your wallet and serve customers instantly."
+          title: "Single Wallet Simplicity",
+          desc: "Top up your business balance through instant UPI or bank transfer to power every service seamlessly without multiple lock-ins."
         },
         {
-          id: "file-check",
+          id: "onboarding",
           icon: "file-check",
-          title: "Easy Digital Onboarding",
-          desc: "Share your details and KYC documents online, with guidance from our team."
+          title: "Paperless Digital Onboarding",
+          desc: "Complete your partner verification online with prompt KYC guidance and start serving customers within 1 to 2 business days."
         },
         {
-          id: "bar-chart",
+          id: "reports",
           icon: "bar-chart-3",
-          title: "Clear Reports",
-          desc: "See your transactions, commissions and balances in your dashboard."
+          title: "Real-Time Business Reports",
+          desc: "Track transaction status, sales volume, customer inquiries, and earned commissions with instant downloadable summaries."
         },
         {
-          id: "headset",
+          id: "support",
           icon: "headset",
-          title: "Support When You Need It",
-          desc: "A dedicated team to help with onboarding, queries and failed transactions."
+          title: "Dedicated Partner Desk",
+          desc: "Get prompt human assistance for operational queries, reconciliation checks, and booking support from our specialized desk."
         }
       ]
     },
@@ -90,94 +167,94 @@
     // Roles & Hierarchy Section
     roles: {
       eyebrow: "PARTNER NETWORK",
-      title: "Roles & Hierarchy",
-      subtitle: "Our network is organised in clear levels, each with its own dashboard, permissions and earning model, so everyone knows what they handle and what they earn.",
-      footnote: "Which roles are open for new partners may vary by region. Talk to our team to find the right fit.",
+      title: "Find your place in the network",
+      subtitle: "Our ecosystem offers transparent tiers with distinct operational tools, territory options, and earnings potential.",
+      footnote: "Role availability may vary by district. Reach out to our partner acquisition team to explore open territories.",
       cards: [
         {
           id: "whitelabel",
-          title: "Whitelabel",
-          tag: "Top-level partner",
+          title: "Whitelabel Partner",
+          tag: "Brand Owner",
           icon: "crown",
-          description: "Runs the services under its own brand. Builds the network below it, chooses which services are switched on and sets the commission plan for every level.",
+          description: "Deploy the complete fintech, travel, and gifting platform under your own proprietary brand and domain. Structure customized commission models for distributors and retailers across your territory.",
           bullets: [
-            "Launch services under your own brand",
-            "Create and manage master distributors, distributors and retailers",
-            "Control active services and commissions"
+            "Operate custom web portals under your enterprise brand",
+            "Establish and govern master distributor, distributor and agent tiers",
+            "Define custom margin schedules and commission payouts across services"
           ],
-          ctaLabel: "Enquire as Whitelabel", // Using the [CONFIRM] placeholder logic
-          interestValue: "Whitelabel"
+          ctaLabel: "Enquire as Whitelabel",
+          interestValue: "Whitelabel partnership"
         },
         {
           id: "master-distributor",
           title: "Master Distributor",
-          tag: "Network builder",
+          tag: "Regional Leader",
           icon: "network",
-          description: "Appoints and supports distributors and retailers across a wider region, keeps their wallets funded and watches how the whole network performs.",
+          description: "Build and oversee large distributor clusters across regional territories. Oversee working balance allocation and monitor consolidated transaction volumes.",
           bullets: [
-            "Onboard distributors and retailers",
-            "Manage commissions and wallet balances",
-            "Track network-wide performance"
+            "Onboard and guide area distributors and high-volume retail agents",
+            "Distribute operational liquidity and manage credit cycles smoothly",
+            "Gain holistic visibility over regional counter volumes and override margins"
           ],
           ctaLabel: "Apply as Master Distributor",
-          interestValue: "Master Distributor"
+          interestValue: "Become a Master Distributor"
         },
         {
           id: "distributor",
-          title: "Distributor",
-          tag: "Area partner",
+          title: "Area Distributor",
+          tag: "Territory Builder",
           icon: "users",
-          description: "Brings local shops onto the platform, enables the right services for them and supports them day to day. Earns on the transactions of the retailers in the area.",
+          description: "Connect retail stores, internet kiosks, and travel desks in your locality to Lavira. Assist new retailers with setup and earn overriding margins on daily transactions.",
           bullets: [
-            "Onboard and train retailers",
-            "Assign services and pricing to retailers",
-            "Top up retailer wallets and view area reports"
+            "Enroll local shopkeepers, agents, and boutique stores",
+            "Provide ongoing operational assistance and credit distribution",
+            "Earn perpetual commissions on all recharge, bill, travel and gift sales in your area"
           ],
           ctaLabel: "Apply as Distributor",
-          interestValue: "Distributor"
+          interestValue: "Become a Distributor"
         },
         {
           id: "retailer",
           title: "Retailer / Agent",
-          tag: "Counter partner",
+          tag: "Counter Partner",
           icon: "store",
-          description: "Serves walk-in customers at the shop for recharges, bill payments and insurance premiums, and earns a commission on each completed transaction.",
+          description: "Turn your local shop into an all-in-one community hub for bill payments, mobile recharges, holiday package bookings, and gift vouchers.",
           bullets: [
-            "Recharge mobiles and DTH",
-            "Collect electricity, utility and fee payments",
-            "Earn commission and view your transaction history"
+            "Process mobile & DTH top-ups, FASTag recharges, and utility bills",
+            "Offer holiday packages and gift cards to your customers",
+            "Earn dependable commissions on every completed customer request"
           ],
           ctaLabel: "Apply as Retailer",
-          interestValue: "Retailer"
+          interestValue: "Become a Retailer / Agent"
         }
       ]
     },
 
-    // How We Work Section (4 Steps)
+    // How We Work (Zigzag timeline)
     howItWorks: {
       eyebrow: "HOW IT WORKS",
-      title: "Become a partner in four simple steps",
-      subtitle: "From your first call to your first transaction, we guide you through every step.",
+      title: "From first hello to first sale",
+      subtitle: "Four simple, guided milestones to launching your multi-service counter.",
       steps: [
         {
           number: "01",
-          title: "Get in touch",
-          text: "Fill in the callback form or call us. Tell us your location, your business and the role you are interested in."
+          title: "Submit an Enquiry",
+          text: "Share your business details and contact preferences through our quick form. A regional partnership manager connects with you directly."
         },
         {
           number: "02",
-          title: "Submit your documents",
-          text: "Share your KYC documents digitally. Our team checks them and helps if anything is missing."
+          title: "Digital Verification",
+          text: "Upload standard business identity and address credentials securely. Our compliance team verifies your profile with minimal turnaround."
         },
         {
           number: "03",
-          title: "Get activated",
-          text: "Once verified, your account is activated, your wallet is set up and the services for your role are switched on. [Typical activation time: 1 to 2 working days after verification]"
+          title: "Account Activation",
+          text: "Receive authenticated credentials, fund your initial working balance, and enable payment, travel, and gift card capabilities."
         },
         {
           number: "04",
-          title: "Start earning",
-          text: "Serve customers or onboard your network, and track every transaction and commission from your dashboard."
+          title: "Serve & Earn",
+          text: "Start catering to neighbourhood walk-ins and customers, tracking commissions and inquiries transparently in real time."
         }
       ],
       ctaLabel: "Request a Callback"
@@ -185,428 +262,209 @@
 
     // Documents Checklist Section
     documents: {
-      title: "Documents you will need",
-      subtitle: "Keep these ready for a smooth onboarding.",
+      eyebrow: "ONBOARDING READY",
+      title: "Keep these handy",
+      subtitle: "Standard verification records required for seamless account activation.",
       items: [
-        "Aadhaar card (mobile number linked to Aadhaar)",
-        "PAN card",
-        "Recent passport-size photograph",
-        "Photograph of your shop or business premises",
-        "GST registration (if applicable) [CONFIRM per role]"
+        "Aadhaar card with linked active mobile number",
+        "Permanent Account Number (PAN) card",
+        "Recent passport-sized photograph",
+        "Clear photograph of commercial storefront or office premises",
+        "GST certificate (if registered and applicable) [CONFIRM per role]"
       ],
       tips: [
-        "Use clear, original documents",
-        "Blurry or edited images may be rejected",
-        "Details must match across documents"
+        "Ensure scans or photos are crisp, well-lit, and uncropped",
+        "Name and date of birth must match consistently across documents",
+        "Registered business address must align with operational premises"
       ],
-      note: "Requirements can differ by role. Our team will confirm the exact list when you apply."
+      note: "Documentation prerequisites can vary slightly based on selected partner tier. Our representative will confirm exact checklist details."
     },
 
     // FAQ Section
     faq: {
-      title: "Frequently asked questions",
+      eyebrow: "GOT QUESTIONS?",
+      title: "Questions, answered",
+      subtitle: "Find answers to common queries regarding partner onboarding, payment handling, travel inquiries, and gift vouchers.",
       items: [
         {
-          q: "Who can become a Goyal Traders partner?",
-          a: "Shop owners, local businesses and entrepreneurs who want to offer recharge, bill payment and insurance services can apply as a retailer. Larger businesses can explore distributor, master distributor or whitelabel roles. [CONFIRM eligibility: Subject to business verification and regional availability.]"
+          q: "Who is eligible to partner with Lavira?",
+          a: "Retail shop owners, travel agents, digital service center operators, and regional business entrepreneurs can register as partner agents or distributors. Eligibility depends on basic document verification and local zone allocation. [CONFIRM]"
         },
         {
-          q: "Which services can I offer to my customers?",
-          a: "Mobile and DTH recharges, electricity and other bill payments, utility and fee payments such as FASTag, gas, water and school fees, and insurance premium payments."
+          q: "What services can I offer from my counter?",
+          a: "You can process mobile and DTH recharges, settle electricity, water, gas, FASTag, broadband, and institutional fee dues, offer curated holiday tour packages, and distribute popular brand gift vouchers."
         },
         {
-          q: "How do I earn?",
-          a: "Partners earn a commission on completed transactions. Distributors and above also earn from the activity of the network they build. Commission plans are shared during onboarding."
+          q: "How are partner commissions structured and paid?",
+          a: "Partners receive a commission on every successful bill and recharge transaction, credited straight into their working wallet. Distributor tiers also receive overriding commissions on network activity. Holiday package bookings and bulk gift vouchers earn attractive partner margins."
         },
         {
-          q: "Is there a joining fee?",
-          a: "There are no hidden application fees. Any role-specific security deposit or wallet minimums are shared transparently upfront before you start. [CONFIRM: joining or registration fee details]"
+          q: "Is there any upfront joining or enrollment fee?",
+          a: "There are no undisclosed application charges. Role-specific onboarding deposits or minimum wallet funding thresholds are shared openly upfront before you start. [CONFIRM]"
         },
         {
-          q: "How do I add balance to my wallet?",
-          a: "Wallet balance can be added through instant UPI, IMPS/NEFT bank transfer, or via your mapped distributor. [CONFIRM: wallet top-up methods]"
+          q: "How do I top up my working wallet balance?",
+          a: "You can add liquidity to your operational wallet through instant UPI handles, virtual accounts, IMPS/NEFT transfers, or cash-in arrangements with your assigned area distributor. [CONFIRM]"
         },
         {
-          q: "How long does activation take?",
-          a: "Activation happens after your documents are verified. [CONFIRM: typical time: 24 to 48 hours once verified]"
+          q: "How long does partner verification and activation take?",
+          a: "Activation typically finishes within 1 to 2 business days after our compliance desk reviews your KYC documents. [CONFIRM]"
         },
         {
-          q: "What happens if a transaction fails?",
-          a: "Failed transactions are handled as described in our Refund Policy, and our support team can help you track them.",
-          linkText: "View our Refund Policy",
+          q: "What is the procedure when a recharge or bill payment is interrupted?",
+          a: "Pending and failed transactions are handled automatically according to our transparent Refund Policy, and our support desk is on hand to assist with tracking and reconciliations.",
+          linkText: "Read our Refund Policy",
           linkUrl: "#/refund-policy"
         },
         {
-          q: "Can a retailer grow into a distributor?",
-          a: "Yes. Active retailers with consistent transaction volume and strong local reach can be upgraded to area distributors. Talk to our team about growth options as your business expands. [CONFIRM]"
+          q: "Can a retail agent expand into an area distributor later?",
+          a: "Yes. High-performing retailers with consistent transaction momentum and local network relationships can be elevated to area distributors. [CONFIRM]"
+        },
+        {
+          q: "How do I enquire about a holiday package?",
+          a: "Open any package, press Enquire Now and share your travel plans. Our team will contact you with a tailored quote."
+        },
+        {
+          q: "Can a package be customised?",
+          a: "Yes. Tell us your dates and group size and we will adjust hotels, activities and the itinerary where possible."
+        },
+        {
+          q: "Are flights and visas included?",
+          a: "Each package lists its inclusions and exclusions. Flights and visas are usually extra unless stated. [CONFIRM]"
+        },
+        {
+          q: "How do I order gift cards?",
+          a: "Pick a card and send us a short enquiry with the amount and quantity. We'll confirm availability and pricing. [CONFIRM delivery method]"
+        },
+        {
+          q: "Do you offer bulk or corporate gifting?",
+          a: "Yes, share your requirement and we'll get back to you with options. [CONFIRM]"
         }
       ]
     },
 
-    // Partner Ticker / Marquee Section (Auto-scrolling pill chips)
-    serviceOrbit: {
-      innerRing: [
-        { name: "Mobile Recharge", icon: "smartphone" },
-        { name: "Bill Payments", icon: "receipt" },
-        { name: "Insurance", icon: "shield-check" },
-        { name: "Wallet", icon: "wallet" }
-      ],
-      outerRing: [
-        { name: "DTH", icon: "tv" },
-        { name: "Electricity", icon: "zap" },
-        { name: "FASTag", icon: "car" },
-        { name: "Gas & Water", icon: "droplets" },
-        { name: "School Fees", icon: "graduation-cap" },
-        { name: "Broadband", icon: "wifi" }
-      ]
-    },
-        // Bill Payments Section (Between Services & Why Us)
-    billPayments: {
-      "tagPill": "BILL PAYMENTS",
-      "heading": "Collect every bill from a single counter",
-      "paragraph": "Let customers pay their everyday bills at your shop. Fetch the bill, take the payment and hand over a receipt in moments, while you earn a commission on every completed transaction.",
-      "bullets": [
-            "Fetch the bill details before you collect payment",
-            "Instant status and a printable receipt",
-            "Paid from your Goyal Traders wallet"
-      ],
-      "ctaButton": {
-            "label": "Start Collecting Payments",
-            "target": "hero"
-      },
-      "tiles": [
-            {
-                  "id": "electricity",
-                  "label": "Electricity",
-                  "icon": "zap",
-                  "row": 0,
-                  "col": 0
-            },
-            {
-                  "id": "water",
-                  "label": "Water",
-                  "icon": "droplets",
-                  "row": 0,
-                  "col": 1
-            },
-            {
-                  "id": "gas",
-                  "label": "Gas",
-                  "icon": "flame",
-                  "row": 0,
-                  "col": 2
-            },
-            {
-                  "id": "lpg-gas",
-                  "label": "LPG Gas",
-                  "icon": "cylinder",
-                  "row": 0,
-                  "col": 3
-            },
-            {
-                  "id": "mobile-prepaid",
-                  "label": "Mobile Prepaid",
-                  "icon": "smartphone",
-                  "row": 1,
-                  "col": 0
-            },
-            {
-                  "id": "mobile-postpaid",
-                  "label": "Mobile Postpaid",
-                  "icon": "smartphone-nfc",
-                  "row": 1,
-                  "col": 1
-            },
-            {
-                  "id": "dth",
-                  "label": "DTH",
-                  "icon": "tv",
-                  "row": 1,
-                  "col": 2
-            },
-            {
-                  "id": "cable-tv",
-                  "label": "Cable TV",
-                  "icon": "tv-minimal",
-                  "row": 1,
-                  "col": 3
-            },
-            {
-                  "id": "broadband",
-                  "label": "Broadband",
-                  "icon": "wifi",
-                  "row": 2,
-                  "col": 0
-            },
-            {
-                  "id": "landline-postpaid",
-                  "label": "Landline Postpaid",
-                  "icon": "phone",
-                  "row": 2,
-                  "col": 1
-            },
-            {
-                  "id": "fastag",
-                  "label": "FASTag",
-                  "icon": "car",
-                  "row": 2,
-                  "col": 2
-            },
-            {
-                  "id": "municipal-taxes",
-                  "label": "Municipal Taxes",
-                  "icon": "landmark",
-                  "row": 2,
-                  "col": 3
-            },
-            {
-                  "id": "municipal-services",
-                  "label": "Municipal Services",
-                  "icon": "building-2",
-                  "row": 3,
-                  "col": 0
-            },
-            {
-                  "id": "education-fees",
-                  "label": "Education Fees",
-                  "icon": "graduation-cap",
-                  "row": 3,
-                  "col": 1
-            },
-            {
-                  "id": "school-fees",
-                  "label": "School Fees",
-                  "icon": "school",
-                  "row": 3,
-                  "col": 2
-            },
-            {
-                  "id": "life-insurance",
-                  "label": "Life Insurance",
-                  "icon": "heart-pulse",
-                  "row": 3,
-                  "col": 3
-            },
-            {
-                  "id": "health-insurance",
-                  "label": "Health Insurance",
-                  "icon": "stethoscope",
-                  "row": 4,
-                  "col": 0
-            },
-            {
-                  "id": "general-insurance",
-                  "label": "General Insurance",
-                  "icon": "shield-check",
-                  "row": 4,
-                  "col": 1
-            },
-            {
-                  "id": "insurance-renewals",
-                  "label": "Insurance Renewals",
-                  "icon": "refresh-cw",
-                  "row": 4,
-                  "col": 2
-            },
-            {
-                  "id": "wallet-topup",
-                  "label": "Wallet Top-up",
-                  "icon": "wallet",
-                  "row": 4,
-                  "col": 3
-            }
-      ],
-      "optionalTiles": [
-            {
-                  "id": "credit-card",
-                  "label": "Credit Card",
-                  "icon": "credit-card",
-                  "enabled": false
-            },
-            {
-                  "id": "loan-repayment",
-                  "label": "Loan Repayment",
-                  "icon": "banknote",
-                  "enabled": false
-            },
-            {
-                  "id": "housing-society",
-                  "label": "Housing Society",
-                  "icon": "home",
-                  "enabled": false
-            },
-            {
-                  "id": "rental",
-                  "label": "Rental",
-                  "icon": "key",
-                  "enabled": false
-            }
-      ]
-    },
-
-    // Floating Statistics Panel Configuration
-    stats: {
-      items: [
-        {
-          id: "core-services",
-          enabled: true,
-          icon: "layers",
-          number: 6,
-          suffix: "",
-          label: "Core services",
-          text: "Recharge, DTH, bills, utilities, insurance and partner support."
-        },
-        {
-          id: "bill-types",
-          enabled: true,
-          icon: "receipt",
-          number: 20, // Kept in sync with billPayments.tiles.length
-          suffix: "+",
-          label: "Bill & recharge types",
-          text: "Electricity, water, gas, telecom, FASTag, fees and more."
-        },
-        {
-          id: "partner-roles",
-          enabled: true,
-          icon: "network",
-          number: 4,
-          suffix: "",
-          label: "Partner roles",
-          text: "Whitelabel, master distributor, distributor and retailer."
-        },
-        {
-          id: "wallet",
-          enabled: true,
-          icon: "wallet",
-          number: 1,
-          suffix: "",
-          label: "Wallet",
-          text: "A single balance to serve every service."
-        },
-        // Optional items, disabled by default until verified figures are confirmed [CONFIRM]
-        {
-          id: "partners-onboarded",
-          enabled: false,
-          icon: "users",
-          number: 0,
-          suffix: "+",
-          label: "Partners onboarded",
-          text: "Active retail and distribution network. [CONFIRM: verified partner count]",
-          confirmRequired: true
-        },
-        {
-          id: "transactions-processed",
-          enabled: false,
-          icon: "activity",
-          number: 0,
-          suffix: "K+",
-          label: "Transactions processed",
-          text: "Monthly utility, recharge and bill requests. [CONFIRM: verified transaction volume]",
-          confirmRequired: true
-        },
-        {
-          id: "states-covered",
-          enabled: false,
-          icon: "map-pin",
-          number: 0,
-          suffix: "+",
-          label: "States covered",
-          text: "Regional distribution reach. [CONFIRM: verified list of states]",
-          confirmRequired: true
-        },
-        {
-          id: "years-in-business",
-          enabled: false,
-          icon: "calendar",
-          number: 0,
-          suffix: "+",
-          label: "Years in business",
-          text: "Serving businesses and retail partners. [CONFIRM: year of establishment]",
-          confirmRequired: true
-        },
-        {
-          id: "support-availability",
-          enabled: false,
-          icon: "clock",
-          text: "Mon-Sat, 10 AM - 6 PM",
-          label: "Support availability",
-          description: "Dedicated support desk for partners. [CONFIRM: exact operating hours]",
-          confirmRequired: true
-        }
-      ]
-    },
+    // Partner Ticker / Marquee
     partnerTicker: {
       row1: {
         label: "WHO CAN PARTNER WITH US",
         chips: [
-          "Retail Shops",
+          "Travel Agents",
+          "Tour Operators",
+          "Gift Shops",
+          "Corporate Buyers",
+          "Retail Shopkeepers",
           "Kirana & General Stores",
-          "Mobile Recharge Shops",
-          "Telecom Retailers",
+          "Mobile Stores",
           "Cyber Cafes",
           "Common Service Centres",
-          "Stationery & Photocopy Shops",
-          "Medical & Pharmacy Stores",
-          "Mobile Accessory Stores",
-          "Insurance Advisors",
-          "Local Distributors",
-          "Master Distributors",
-          "Whitelabel Partners",
-          "Small Business Owners",
+          "Stationery Stores",
+          "Pharmacy Outlets",
           "Local Entrepreneurs"
         ]
       },
       row2: {
         label: "SERVICES YOU CAN OFFER YOUR CUSTOMERS",
         chips: [
+          "Holiday Packages",
+          "Gift Cards",
           "Mobile Recharge",
           "DTH Recharge",
           "Electricity Bills",
           "Broadband Bills",
-          "Postpaid Bills",
-          "FASTag Recharge",
-          "Gas Bills",
-          "Water Bills",
-          "Municipal Payments",
-          "School Fee Payments",
-          "Insurance Premiums",
-          "Policy Renewals",
-          "Wallet Top-up",
-          "Partner Support"
+          "FASTag Tolls",
+          "Piped Gas & LPG",
+          "Water Dues",
+          "School & College Fees",
+          "Insurance Premiums"
         ]
       }
     },
+
+    // Stats Panel (Values computed dynamically or from constants)
+    stats: {
+      items: [
+        {
+          id: "core-services",
+          icon: "layers",
+          number: 10,
+          suffix: "",
+          label: "Core services",
+          text: "Payments, utility bills, holiday packages, gift cards & partner support."
+        },
+        {
+          id: "bill-types",
+          icon: "receipt",
+          number: 20,
+          suffix: "+",
+          label: "Bill & recharge types",
+          text: "Power, water, gas, telecom, FASTag, education fees & policies."
+        },
+        {
+          id: "holiday-packages",
+          icon: "palmtree",
+          number: 10,
+          suffix: "",
+          label: "Holiday packages listed",
+          text: "Curated holiday itineraries."
+        },
+        {
+          id: "gift-categories",
+          icon: "gift",
+          number: 4,
+          suffix: "",
+          label: "Gift card categories",
+          text: "E-commerce, travel, food & hot deals."
+        }
+      ]
+    },
+
+    // Service Orbit chips
+    serviceOrbit: {
+      innerRing: [
+        { name: "Mobile Recharge", icon: "smartphone" },
+        { name: "Bill Payments", icon: "receipt" },
+        { name: "Travel Packages", icon: "plane" },
+        { name: "Gift Cards", icon: "gift" }
+      ],
+      outerRing: [
+        { name: "DTH", icon: "tv" },
+        { name: "Electricity", icon: "zap" },
+        { name: "FASTag", icon: "car" },
+        { name: "Gas & Water", icon: "droplets" },
+        { name: "Insurance", icon: "shield-check" },
+        { name: "Holiday Packages", icon: "palmtree" },
+        { name: "Broadband", icon: "wifi" }
+      ]
+    },
+
     // Final CTA Band
     finalCta: {
-      heading: "Ready to grow with Goyal Traders?",
-      text: "Tell us about your business and our team will call you back to guide you through the next steps.",
+      heading: "Ready to grow with Lavira?",
+      text: "Share a few details and our team will get back to you soon.",
       ctaLabel: "Request a Callback"
     },
+
     corporateAddress: {
-      label: "CORPORATE ADDRESS",
-      company: "Goyal Traders",
-      street: "Ram Bagh Road, Anaj Mandi Road",
-      city: "Barnala",
-      district: "Barnala",
-      state: "Punjab",
-      pincode: "148101",
-      full: "Goyal Traders, Ram Bagh Road, Anaj Mandi Road, Barnala, Punjab - 148101"
+      label: "REGISTERED OFFICE",
+      company: BRAND,
+      full: "[ADDRESS]"
     }
   };
 
-  // Expose globally and as AngularJS constant if available
+  // Expose globally and as AngularJS constant
   if (typeof window !== 'undefined') {
     window.SITE_CONTENT = content;
+    window.BRAND = BRAND;
   }
   if (typeof angular !== 'undefined') {
     try {
       angular.module('paisaraApp').constant('SITE_CONTENT', content);
+      angular.module('paisaraApp').constant('BRAND', BRAND);
     } catch (e) {
-      // module will attach when loaded
+      // module attaches when loaded
     }
   }
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = content;
   }
 })();
-

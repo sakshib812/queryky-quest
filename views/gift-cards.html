@@ -1,0 +1,105 @@
+<!-- ==========================================================================
+     GIFT CARDS PAGE (/gift-cards)
+     Minimal text tabs, image-only square tiles, 1:1 ratio, clean 5/4/3/2 grid
+     ========================================================================== -->
+<div class="giftcards-page-wrap" ng-controller="GiftCardsController">
+
+  <!-- Compact Page Banner (~140px, top padding handles floating navbar) -->
+  <section class="compact-page-banner" aria-label="Gift Cards Banner">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="compact-banner-breadcrumb">
+        <a href="#/">Home</a>
+        <span class="sep" aria-hidden="true">&rsaquo;</span>
+        <span class="current">Gift Cards</span>
+      </nav>
+      <h1 class="compact-banner-title">Gift Cards</h1>
+      <p class="compact-banner-sub">Choose a gift card and send us an enquiry.</p>
+    </div>
+  </section>
+
+  <!-- Category Tabs Row (Minimal text tabs on 1px border, sliding underline, NO counts) -->
+  <div class="container">
+    <div class="minimal-tablist-wrap" role="region" aria-label="Gift card category tabs">
+      <div class="minimal-tablist" role="tablist" aria-label="Categories">
+        <button
+          type="button"
+          role="tab"
+          ng-repeat="tab in categoryTabs"
+          id="tab-cat-{{tab.slug}}"
+          class="minimal-tab"
+          ng-class="{'is-active': activeCategory === tab.slug}"
+          aria-selected="{{activeCategory === tab.slug}}"
+          tabindex="{{activeCategory === tab.slug ? 0 : -1}}"
+          ng-click="selectCategory(tab.slug)"
+          ng-keydown="onTabKeydown($event, $index)"
+        >
+          {{tab.title}}
+        </button>
+        <span class="minimal-tab-indicator" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cards Grid Area -->
+  <main class="giftcards-page-container container" id="panel-cat-{{activeCategory}}" role="tabpanel" aria-labelledby="tab-cat-{{activeCategory}}">
+
+    <!-- Category Heading in Category Tabs (No count) -->
+    <div class="category-tab-heading" ng-if="activeCategory !== 'all' && currentCategoryObj">
+      <h2 class="cat-heading-title">{{currentCategoryObj.title}}</h2>
+    </div>
+
+    <!-- Responsive Square Tiles Grid (5 cols >=1200px, 4 cols >=992px, 3 cols >=700px, 2 below; 20px gap; left-aligned) -->
+    <div class="tab-swap-container">
+      <div class="giftcards-square-grid tab-enter-active" key="activeCategory">
+        
+        <!-- Standard Brand Tiles -->
+        <a
+          ng-repeat="card in visibleCards track by card.id"
+          class="giftcard-square-tile"
+          ng-href="#/gift-cards/{{card.slug}}"
+          aria-label="{{card.name}} gift card"
+          style="--stagger-delay: {{$index * 40}}ms"
+        >
+          <!-- Square Frame (1:1 aspect ratio, 18px radius, NO background colour) -->
+          <div class="giftcard-square-frame">
+            <img
+              ng-if="card.image"
+              ng-src="{{card.image}}"
+              class="giftcard-square-img"
+              alt="{{card.name}} gift card"
+              loading="lazy"
+              decoding="async"
+            />
+            <!-- Fallback tile for Blinkit (square, 1px dashed border, brand name centered 14px, no fill) -->
+            <div ng-if="!card.image" class="giftcard-square-fallback">
+              <span class="gc-fallback-name">{{card.name}}</span>
+            </div>
+          </div>
+          <!-- Brand Name below image (14px medium, 1 line, 10px gap) -->
+          <span class="giftcard-brand-name">{{card.name}}</span>
+        </a>
+
+        <!-- Extra Dashed Tile in specific categories ("Need another brand?") -->
+        <div
+          ng-if="activeCategory !== 'all'"
+          class="giftcard-square-tile giftcard-square-tile-dashed"
+          ng-click="openOtherBrandModal($event)"
+          role="button"
+          tabindex="0"
+          aria-label="Request another brand"
+          style="--stagger-delay: {{visibleCards.length * 40}}ms"
+        >
+          <div class="giftcard-square-frame giftcard-dashed-frame">
+            <div class="gc-dashed-content">
+              <span class="gc-dashed-icon" aria-hidden="true">+</span>
+              <span class="gc-dashed-title">Need another brand?</span>
+              <span class="gc-dashed-sub">Request it</span>
+            </div>
+          </div>
+          <span class="giftcard-brand-name">Custom Request</span>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>

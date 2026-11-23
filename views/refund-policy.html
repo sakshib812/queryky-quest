@@ -1,131 +1,65 @@
-<div class="legal-page">
-  <div class="legal-container">
-    <!-- Breadcrumb Navigation -->
-    <nav aria-label="Breadcrumb" class="legal-breadcrumbs">
-      <a href="#/">Home</a>
-      <span class="legal-breadcrumb-sep" aria-hidden="true">&rsaquo;</span>
-      <span class="legal-breadcrumb-current" aria-current="page">Refund Policy</span>
-    </nav>
-
-    <!-- Page Title & Last Updated (Above Card) -->
-    <div class="legal-header">
-      <h1 class="legal-page-title">Refund Policy</h1>
-      <p class="legal-last-updated">Last updated: November 16, 2026</p>
+<div class="policy-page-container">
+  <div class="policy-header-band">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="policy-breadcrumb">
+        <a href="#/">Home</a> &rsaquo; <span>Refund Policy</span>
+      </nav>
+      <h1 class="policy-page-title">Refund Policy</h1>
+      <p class="policy-meta-line">
+        Effective Date: <span class="policy-placeholder-tag">[PLACEHOLDER: Date]</span> &nbsp;|&nbsp;
+        Last Updated: <span class="policy-placeholder-tag">[PLACEHOLDER: Date]</span>
+      </p>
     </div>
+  </div>
 
-    <!-- Single White Content Card -->
-    <div class="legal-content-card">
-      <!-- Section 1 -->
-      <section class="legal-section">
-        <h2 class="legal-section-heading">1. Scope &amp; Core Principles</h2>
-        <p class="legal-text">
-          At Goyal Traders, we prioritize transparent, prompt, and predictable financial reconciliation.
-          This Refund &amp; Cancellation Policy applies to all digital recharge transactions, utility bill payments, insurance distribution premiums,
-          FASTag top-ups, and partner API ledger settlements processed through our platform.
+  <div class="container policy-body-container">
+    <div class="policy-content-card">
+      <div class="policy-summary-callout">
+        <h3>Policy Overview</h3>
+        <p>
+          At Lavira, we emphasize transparent, timely, and predictable transaction reconciliation. This policy defines refund protocols across bill payments, recharges, travel packages, and gift cards.
         </p>
-        <p class="legal-text">
-          Our automated switching engine implements real-time reconciliation with downstream operator switches, National Payments Corporation of India (NPCI)
-          Bharat BillPay nodes, and acquiring partner banks to ensure that no merchant or consumer is unfairly penalized for failed transactions.
-        </p>
-        <div class="legal-callout">
-          <strong>Guiding Standard:</strong> All refund timelines and dispute mechanisms follow the Reserve Bank of India (RBI) circular on
-          <em>&ldquo;Harmonisation of Turn Around Time (TAT) and customer compensation for failed transactions using authorized Payment Systems&rdquo;</em>.
-        </div>
-      </section>
+      </div>
 
-      <!-- Section 2 -->
       <section class="legal-section">
-        <h2 class="legal-section-heading">2. Transaction Classification &amp; Reversal Guidelines</h2>
+        <h2 class="legal-section-heading">1. Digital Recharges and Utility Bill Payments</h2>
         <p class="legal-text">
-          Every digital payment request dispatched through Goyal Traders falls into one of three operational states:
+          Every electronic transaction processed through Lavira falls into one of three statuses:
         </p>
-
-        <div class="legal-grid-2col">
-          <div class="legal-grid-item">
-            <h4>Successful Transactions</h4>
-            <p>Operator acknowledges receipt and plan credit. Once delivered, utility and airtime transactions are irrevocable and cannot be cancelled.</p>
-          </div>
-          <div class="legal-grid-item">
-            <h4>Immediate Failed Transactions</h4>
-            <p>Operator responds with an explicit failure status code. Funds are instantly auto-reversed back to the partner ledger within seconds.</p>
-          </div>
-          <div class="legal-grid-item">
-            <h4>Pending / Processing Status</h4>
-            <p>Downstream network latency prevents immediate confirmation. Final status is reconciled within 2 to 24 hours via automated status polling.</p>
-          </div>
-          <div class="legal-grid-item">
-            <h4>Duplicate Deductions</h4>
-            <p>Where multiple debits occur for a single request, redundant deductions are flagged by our anti-duplication engine and reversed promptly.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 3 -->
-      <section class="legal-section">
-        <h2 class="legal-section-heading">3. Service-Specific Refund Mechanisms</h2>
-
-        <h3 class="legal-subheading">A. Mobile &amp; DTH Recharge Transactions</h3>
         <ul class="legal-list">
-          <li><strong>Incorrect Destination Number / Subscriber ID:</strong> Customers and retail agents are responsible for verifying input parameters prior to submission. In instances where an operator marks a transaction as successfully credited to the submitted number, Goyal Traders cannot reverse or recall funds due to operator regulatory limits.</li>
-          <li><strong>Failed Recharges:</strong> In the event of network timeout, technical failure, or operator service downtime where funds were debited from the partner&rsquo;s wallet, our auto-retry engine will either complete the delivery or trigger an automatic reversal within 15 to 30 minutes.</li>
-        </ul>
-
-        <h3 class="legal-subheading">B. Electricity, Water, Gas &amp; BBPS Bill Payments</h3>
-        <ul class="legal-list">
-          <li><strong>Bill Processing Latency:</strong> Some municipal boards and electricity distribution companies (DISCOMs) require 24 to 48 hours to update their consumer-facing ledgers after receiving payment confirmation from the BBPS central switch.</li>
-          <li><strong>Rejected by Biller:</strong> If a biller rejects a payment (e.g. account already paid, overdue threshold passed, or incorrect consumer ID), the entire debited amount is returned to the originating source within T+2 working days.</li>
-        </ul>
-
-        <h3 class="legal-subheading">C. Partner Wallet &amp; API Pre-funding Top-Ups</h3>
-        <ul class="legal-list">
-          <li>Partner wallet deposits via UPI, IMPS, NEFT, or RTGS that fail to reflect due to banking inter-switch latency will be credited automatically upon receipt of the downstream bank reconciliation file (typically within 2 to 4 business hours).</li>
+          <li><strong>Successful Transactions:</strong> Credited to the biller or telecom operator. These are final and non-reversible.</li>
+          <li><strong>Failed Transactions:</strong> Amount debited from the working wallet is auto-reversed back to the wallet balance immediately.</li>
+          <li><strong>Pending Transactions:</strong> Awaiting confirmation from the upstream utility switch. If confirmation is not received within standard operator reconciliation cycles, funds are credited back automatically.</li>
         </ul>
       </section>
 
-      <!-- Section 4 -->
       <section class="legal-section">
-        <h2 class="legal-section-heading">4. Turn Around Time (TAT) Matrix</h2>
+        <h2 class="legal-section-heading">2. Travel Packages and Holiday Bookings</h2>
         <p class="legal-text">
-          The table below outlines our standard resolution and refund disbursement turnaround times:
+          Travel packages: cancellation and refund terms are shared with each quote [CONFIRM].
         </p>
-
-        <ul class="legal-list">
-          <li><strong>Partner Virtual Wallet Reversals:</strong> Instantaneous to maximum 30 minutes for confirmed failed API requests.</li>
-          <li><strong>Consumer Bank Account / UPI Reversals:</strong> 3 to 5 business days, subject to the cardholder&rsquo;s issuing bank processing cycles.</li>
-          <li><strong>Pending Transaction Resolution:</strong> Final status determined within 24 hours of transaction initiation.</li>
-          <li><strong>Grievance Escalation Review:</strong> Acknowledged within 24 hours; closed within 3 business days.</li>
-        </ul>
+        <p class="legal-text">
+          Hotels, transport carriers, and local tour operators enforce specific advance cancellation timeframes. Any refundable amounts determined upon formal booking cancellation will be processed back to the original funding account within 5 to 7 business days following operator settlement.
+        </p>
       </section>
 
-      <!-- Section 5 -->
       <section class="legal-section">
-        <h2 class="legal-section-heading">5. How to Initiate a Refund Inquiry or Dispute</h2>
+        <h2 class="legal-section-heading">3. Gift Cards</h2>
         <p class="legal-text">
-          If an authorized partner, retailer, or end-consumer identifies an uncredited transaction or duplicate charge, please submit a formal inquiry with the following mandatory details:
+          Gift cards: once issued, gift cards are non-refundable except where required by law [CONFIRM].
         </p>
-        <ul class="legal-list">
-          <li>Unique Goyal Traders Transaction ID or API Reference Number</li>
-          <li>Date and exact timestamp of the transaction</li>
-          <li>Consumer identifier (Mobile number, CA number, or DTH ID)</li>
-          <li>Exact transaction amount in INR</li>
-          <li>Bank reference number / UTR number (for wallet top-up debits)</li>
-        </ul>
+        <p class="legal-text">
+          Due to instantaneous digital delivery and direct merchant balance authorization, gift cards cannot be recalled, exchanged, or converted into cash balance once the voucher code has been dispatched.
+        </p>
+      </section>
 
+      <section class="legal-section">
+        <h2 class="legal-section-heading">4. Contacting Reconciliation Desk</h2>
         <div class="legal-info-card">
-          <h4>Refund Support &amp; Dispute Desk</h4>
-          <p class="legal-text">
-            Submit transaction dispute logs directly to our dedicated reconciliation team:
-          </p>
-          <div class="policy-grievance-grid">
-            <div>
-              <p class="legal-text"><strong>Email:</strong> <a href="mailto:support@goyaltraders.example" style="color: var(--blue);">support@goyaltraders.example</a></p>
-              <p class="legal-text"><strong>Escalations:</strong> <a href="mailto:refunds@goyaltraders.example" style="color: var(--blue);">refunds@goyaltraders.example</a></p>
-            </div>
-            <div>
-              <p class="legal-text"><strong>Phone Hotline:</strong> +91 00000 00000</p>
-              <p class="legal-text"><strong>Operating Hours:</strong> Monday &ndash; Saturday, 9:30 AM to 6:30 PM IST</p>
-            </div>
-          </div>
+          <h4>Support &amp; Dispute Desk</h4>
+          <p class="legal-text"><strong>Email:</strong> <a href="mailto:[PUBLIC_EMAIL]">[PUBLIC_EMAIL]</a></p>
+          <p class="legal-text"><strong>Hotline:</strong> [PHONE]</p>
+          <p class="legal-text"><strong>Operating Hours:</strong> Monday &ndash; Saturday, 9:30 AM to 6:30 PM IST</p>
         </div>
       </section>
     </div>

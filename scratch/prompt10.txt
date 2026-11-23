@@ -1,0 +1,218 @@
+<USER_REQUEST>
+You are a senior front-end developer. The Lavira website (lavender and white theme) already has Travel Packages and Gift Cards features. I want to SIMPLIFY both and make the WHOLE website smaller in scale. Read the whole prompt before changing anything. Do not change the lavender theme colours, the email enquiry API, or any other feature that is not named here.
+
+====================================================================
+## 0. FINAL RESULT AT A GLANCE (the single source of truth)
+
+| Where | What the visitor sees and does |
+|---|---|
+| Menu "Travel" | A plain link (NO dropdown). Clicking it opens /travel directly. |
+| /travel | A simple page. 5 destination sections, each with exactly 2 package cards (10 packages in total). No price, no filters, no tabs, no search, no sorting. Each card has one button: "Enquire Now". |
+| "Enquire Now" | Opens a popup form for that package. The form's submit button says "Request a Callback". |
+| Menu "Gift Cards" | A plain link. Clicking it opens /gift-cards. |
+| /gift-cards | 4 categories (E-commerce, Travel, Food, Hot Deals) with 10 gift card brand cards in total. No discounts anywhere. |
+| Click a gift card | Opens that card's detail page /gift-cards/:slug (layout described in section 6.4). |
+| "Get this card" button | Opens a popup form for that gift card. Its submit button says "Request a Callback". |
+| Whole website | Smaller typography, spacing and components (section 2). |
+
+Terms used in this prompt:
+- "Popup form" = ONE reusable modal component with two variants (Travel, Gift card). It sends the enquiry through the existing enquiry API, which emails the sales inbox.
+- "Asset folder" = the folder inside THIS project that already contains the gift card images (see section 6.1).
+
+====================================================================
+## 1. MENU AND ROUTES
+Final main menu (order): Home | Services | Travel | Gift Cards | Roles ▾ | How We Work | FAQ | [Talk to us].
+- "Travel" is a simple link to /travel. Remove its dropdown (Domestic, International, Custom Trip, All Packages).
+- "Gift Cards" is a simple link to /gift-cards.
+- Keep the "Roles" dropdown as it is. Keep the active-link highlight for Travel and Gift Cards on their pages.
+
+Routes after this change:
+- /travel (Travel Packages page)
+- /gift-cards (Gift Cards page)
+- /gift-cards/:slug (Gift card detail page)
+- /travel/:slug no longer exists: redirect it to /travel. Query strings like /travel?type=domestic are ignored.
+- Delete the Travel detail page component and every link to it.
+
+====================================================================
+## 2. SMALLER UI FOR THE WHOLE WEBSITE
+Everything is too big right now. Reduce the scale on every section and every page (home, travel, gift cards, about, contact, policies, footer, popups). Change it centrally in the design tokens (font-size scale, spacing scale, radii, component heights) and then fix any hard-coded sizes. Target sizes (desktop; scale mobile proportionally, keep body text at least 14px on mobile):
+
+| Element | Target |
+|---|---|
+| Body text | 14-15px, line-height 1.6 |
+| Small / meta text | 12-13px |
+| Hero H1 | max 40px (clamp(28px, 3.4vw, 40px)) |
+| Page title (Travel, Gift Cards, etc.) | max 30px |
+| Section H2 | max 28px (clamp(22px, 2.4vw, 28px)) |
+| Card titles / H3 | 15-17px |
+| Buttons | height 40px (44px for the primary hero button), text 14px, padding 0 18px |
+| Inputs and selects | height 44px, text 14px |
+| Cards | padding 16-20px, radius 16px, softer shadow |
+| Icons | 16-20px (icon tiles 40px) |
+| Navbar | height 56-60px, link text 14px |
+| Section padding (vertical) | clamp(40px, 6vw, 72px) |
+| Container | max-width 1120px, 20px side gutters |
+| Stats numbers | max 32px |
+
+Check that nothing looks tiny or cramped after the change, and that nothing overflows. The hero form card should be about 440px wide with 44px inputs.
+
+====================================================================
+## 3. TRAVEL PAGE (/travel)
+
+### 3.1 Layout
+- A compact banner: breadcrumb (Home > Travel), title "Travel Packages", one short line "Holiday packages for popular destinations." Banner height about 150px. Leave header height + 24px of top padding so the floating navbar never covers it.
+- Below the banner: the 5 destination sections, one after another, in this order: Dubai, Thailand, Bali, Kashmir, Goa.
+- Each destination section = a small heading row (destination name at 20px semibold + a one-line muted tagline at 13px) and then exactly 2 package cards side by side (2 columns on desktop and tablet, 1 column on mobile). Space between sections: 40px.
+- NOTHING else on the page: no tabs (All/Domestic/International), no filters, no search box, no sort, no popular-destination chips, no result count, no "load more", no "help me decide" banner, no custom trip card, no price.
+- A small closing line at the bottom of the page: "Looking for another destination? Tell us and we'll help." with a button "Talk to us" that opens the same Travel popup with the package set to "Other destination".
+
+### 3.2 Destinations, packages and texts (use exactly these; keep them in the data file)
+Dubai - tagline "Skyline, desert and shopping"
+1. Dubai City & Desert | 4N / 5D | "Skyline views, a dhow cruise dinner and an evening desert safari."
+2. Dubai & Abu Dhabi Explorer | 5N / 6D | "City highlights in Dubai plus a day trip to Abu Dhabi's grand mosque."
+Thailand - tagline "Islands, beaches and city fun"
+3. Bangkok & Pattaya Fun | 5N / 6D | "Temples and markets in Bangkok, beaches and shows in Pattaya."
+4. Phuket & Krabi Island Escape | 5N / 6D | "Island hopping, beaches and relaxed resort days on the Andaman coast."
+Bali - tagline "Temples, beaches and island calm"
+5. Bali Island Escape | 5N / 6D | "Temples, rice terraces and beach time across Ubud and Seminyak."
+6. Bali Honeymoon Retreat | 4N / 5D | "Villa stays, sunset dinners and quiet island moments for two."
+Kashmir - tagline "Lakes, valleys and snow-capped views"
+7. Kashmir Paradise | 5N / 6D | "Dal Lake, Gulmarg meadows and the valleys of Pahalgam."
+8. Srinagar & Gulmarg Short Break | 3N / 4D | "A short escape to houseboats, gardens and snow-view meadows."
+Goa - tagline "Beaches, cafes and coastal charm"
+9. Goa Beach Escape | 3N / 4D | "North and South Goa beaches, heritage forts and sunset spots."
+10. Goa Family Holiday | 4N / 5D | "Easy-paced sightseeing, beach days and family-friendly stays."
+All of this is sample content [CONFIRM later]. Replace the old 12 sample packages with these 10 in the data file. Everything else in the old data (itinerary, inclusions, price, themes) may stay in the file but is NOT displayed anywhere.
+
+### 3.3 Package card (small, simple)
+Top to bottom: image (16:9, max height 170px) -> title (16px semibold) -> duration pill ("5N / 6D", small lavender pill) -> description (13px, max 2 lines) -> button "Enquire Now" (full width of the card, 40px high, brand gradient).
+- Do NOT show: price, "starting from", discount, highlights, inclusion icons, route, theme tags, rating, badges such as "Popular", "Featured" or type labels (Domestic/International), or a "View details" button.
+- Images: use the existing original SVG illustrations (no photos, no downloads). Each destination uses its own scene (Dubai: skyline, Thailand: island and boat, Bali: temple and palm, Kashmir: mountains and lake, Goa: beach and palm). The 2 cards of a destination use different colour tints so they are not identical. Alt text on every image, lazy-loaded, fixed aspect ratio.
+- Hover (desktop): lift 4px and a slight image zoom. Respect prefers-reduced-motion.
+
+====================================================================
+## 4. THE POPUP FORM (shared by Travel and Gift cards)
+One modal component, two variants. Both keep the existing validation rules (Indian mobile 10 digits starting 6-9, valid email, names letters only), the honeypot, loading state, success state, and send through the existing enquiry API (email to the sales inbox).
+- Modal: max-width 480px, max-height 90vh, scrollable body, close button, closes with Esc and a click outside, focus trap, focus returns to the button that opened it, `role="dialog"`. On mobile it becomes a full-width bottom sheet.
+- Labels are placed ABOVE the inputs (static labels, 13px medium), no floating labels, so nothing overlaps. 14px gap between rows. Two columns for first/last name; everything else single column.
+- A small summary block at the top of the form (see each variant).
+- Submit button text: "Request a Callback" (full width, 44px). Under it a one-line note: "Our team will contact you shortly." (no time promises).
+- Success state: check icon, "Thank you, {first name}!", the reference number, a short line "Our team will contact you soon.", and a "Close" button.
+
+Travel variant
+- Title: "Enquire about this package". Summary: package image thumbnail (SVG) + package title + duration pill. NO price.
+- Fields: First name*, Last name*, Mobile* (+91), Email*, City (optional), Preferred travel month (optional month picker), Number of travellers (optional stepper, default 2), Message (optional, max 300 characters), Consent checkbox* ("I agree to be contacted by Lavira regarding this enquiry.").
+- The enquiry payload keeps type "travel", the package id and title, the destination, the travel month and the travellers.
+
+Gift card variant
+- Title: "Enquire about this gift card". Summary: card image thumbnail + "{Brand} Gift Card" + "Value: ₹2,000" (the amount chosen on the detail page). NO discount or price calculation.
+- Fields: First name*, Last name*, Mobile* (+91), Email*, Quantity (optional stepper, default 1), Message (optional), Consent checkbox*.
+- The payload keeps type "gift_card", the brand, category, amount and quantity.
+
+Also update the main contact form (hero, contact section, /contact page): the "Interested in" dropdown still has "Travel packages" and "Gift cards"; the conditional package dropdown lists the 10 packages above plus "Other destination"; the gift card dropdown lists the 10 brands below. Remove the "Custom trip" option and the budget, hotel and departure-city extras for travel (keep it simple).
+
+====================================================================
+## 5. GIFT CARDS: SOURCE OF THE IMAGES (very important)
+### 5.1 Find the assets in this project
+- Search THIS project (exclude node_modules, dist, build, .git, .next, coverage) for image files (png, jpg, jpeg, webp, svg, avif) that belong to the gift cards: look in folders such as assets, public, src/assets, images, giftcards, gift-cards, brands, logos, and match file names or folder names case-insensitively against these brand keys: amazon, flipkart, blinkit, swiggy / instamart / swiggy-instamart, redbus / red-bus, uber, cleartrip / clear-trip, zomato, ikea, starbucks.
+- Use ONLY the assets of these 10 brands. Ignore every other file in the asset folder.
+- Do NOT download any image from the internet, do not hotlink, do not recreate or redraw a brand logo.
+- If a brand has both a gift-card-style artwork and a plain logo, use the artwork for the cards and the detail page, and the logo only as a fallback.
+- Copy the files you use into the public static folder under `giftcards/{slug}.{ext}` (lowercase names) and reference them from there. Leave the originals untouched.
+- If an asset is missing for a brand, do not invent one: render a neutral lavender placeholder card with the brand name as text, and list the missing brands in your final report.
+- Image display: fixed aspect ratio 16 / 10 (or the artwork's own ratio), `object-fit: cover` for artwork and `object-fit: contain` on a white/lavender background for plain logos, width and height attributes set, lazy-loaded, descriptive alt text ("{Brand} gift card").
+
+### 5.2 Gift card data (replace the old fictional gift cards completely)
+Categories (exact titles and order) and brands:
+1. E-commerce: Amazon, Flipkart, Blinkit, Swiggy Instamart
+2. Travel: RedBus, Uber, Cleartrip
+3. Food: Zomato
+4. Hot Deals: IKEA, Starbucks
+Per brand: id, slug (amazon, flipkart, blinkit, swiggy-instamart, redbus, uber, cleartrip, zomato, ikea, starbucks), name, category, image path, amounts [1000, 2000, 5000, 10000] [CONFIRM per brand]. Nothing else (no discount, no percentage, no validity, no delivery claim, no tags).
+
+====================================================================
+## 6. GIFT CARD PAGES
+
+### 6.1 /gift-cards (listing)
+- Compact banner like the Travel page: breadcrumb (Home > Gift Cards), title "Gift Cards", one line "Choose a gift card and send us an enquiry."
+- 4 category sections in the order above. Each has a small heading (category title, 20px semibold). Under it a grid of brand cards: 5 columns on wide desktop (>=1280px), 4 on desktop, 3 on tablet, 2 on mobile. If a category has fewer cards than columns, cards keep the same size and align left (do not stretch).
+- Brand card: the gift card image (rounded 14px) with the brand name below (14px medium), nothing else. Hover: lift 4px. The whole card is one link to /gift-cards/{slug} (one tab stop, aria-label "{Brand} gift card").
+- NO filters, search, category tabs, sorting, "% off" labels, prices, badges or discount text.
+
+### 6.2 /gift-cards/:slug (detail page, layout like the reference screenshot but WITHOUT any discount)
+Two columns on desktop (left about 60%, right about 40%), one column on mobile (image first, then the panel).
+Left column:
+- Breadcrumb: Home > Gift Cards > {Category title} > {Brand}
+- H1: "{Brand} Gift Card" (28px max)
+- The large gift card image (max-width 520px, radius 18px).
+Right column: a white panel (1px border, radius 16px, 20px padding, soft shadow):
+- Heading "Gift card value" (18px semibold) with the small brand image (40px circle) on the right.
+- Sub text "Choose an amount" (13px muted).
+- Four amount chips in a 2x2 grid: ₹1,000, ₹2,000, ₹5,000, ₹10,000 (format with en-IN). Selected chip: lavender border + light lavender background + a small check icon. Default selected: ₹1,000. Chips are radio buttons (keyboard accessible).
+- A row "Selected value" on the left and the chosen amount on the right (e.g. ₹2,000). Nothing else: NO "You pay", NO struck-through price, NO "% off", NO "Instant" label, NO payment-provider logo.
+- Button "Get this card" (full width, 44px, brand gradient). It opens the Gift card popup form (section 4) with this brand and the selected amount.
+- A small muted note below the button: "Our team will contact you to confirm availability and delivery."
+Unknown slug -> a friendly "Gift card not found" state with a link back to /gift-cards.
+SEO: unique title and meta description per card.
+
+====================================================================
+## 7. OTHER PLACES THAT MUST BE UPDATED (so nothing contradicts the new design)
+- Services section: keep the two wide cards "Travel Packages" (Learn more -> /travel) and "Gift Cards" (Learn more -> /gift-cards). Change their chips: Travel -> "Dubai", "Thailand", "Bali"; Gift Cards -> "E-commerce", "Travel", "Food". Remove any "Domestic", "International" and "discount" wording from their text.
+- Home page Travel teaser: no tabs and no price. Show 4 package cards (the first package of Dubai, Thailand, Bali and Kashmir) using the same small card, and a "View all packages" button -> /travel.
+- Home page Gift cards teaser: show 4 brand cards (Amazon, Flipkart, Zomato, Starbucks; use whichever of these have assets) and a "View all gift cards" button -> /gift-cards.
+- Hero: keep the "Plan a Trip" button but link it to /travel.
+- Partner ticker: replace the chips "Domestic Holidays" and "International Holidays" by "Holiday Packages".
+- Service orbit and stats: "Holiday packages listed" = 10 (counted from the data) and "Gift card categories" = 4 (counted from the data).
+- Footer: replace "Plan a Trip / Holiday Packages" with "Travel Packages" and "Browse Gift Cards" with "Gift Cards" (same link style as the others).
+- FAQ: remove the "custom trip" wording; keep the other travel and gift card questions. Remove any FAQ text that mentions discounts, filters or prices.
+- Remove every "Domestic" / "International" / "Custom Trip" label that is still visible anywhere on the site.
+- Search the whole site for "off", "%", "discount", "save", "deal price" and make sure none appears in travel or gift card UI (the category title "Hot Deals" is allowed because it is a fixed name).
+
+====================================================================
+## 8. DELETE LIST (remove the UI and the dead code, do not leave hidden leftovers)
+Travel filters sidebar and bottom sheet, duration/budget/theme/hotel/inclusion filters, destination search, popular destination chips, segmented tabs, sort dropdown, active-filter chips, result count, load more, skeleton filters, "help me decide" banner, custom trip card, package price UI, inclusion icons, route line, theme tags, highlights, Travel detail page, Travel nav dropdown, the old fictional gift cards and their categories, gift card denomination filters, any discount UI.
+
+## 9. KEEP LIST (do not touch)
+Lavender theme and fonts (only sizes change), floating navbar, hero and its form, Services (10 cards), Bill categories, Why us, Roles, How we work, Documents, Stats, FAQ, Footer, About/Contact/Policy pages, the email enquiry API and SALES_NOTIFY_EMAIL setup, scroll animations, accessibility rules.
+
+====================================================================
+## 10. ORDER OF WORK
+1. Scale tokens (section 2) and check every page.
+2. Menu and routes (section 1).
+3. Popup form component with both variants (section 4).
+4. Travel data and /travel page (section 3).
+5. Locate the gift card assets, copy them, build the gift data (section 5).
+6. /gift-cards and /gift-cards/:slug (section 6).
+7. Home page, services, footer, FAQ and other updates (section 7).
+8. Delete dead code (section 8) and run QA.
+
+## 11. QA (report each as pass/fail)
+- Menu: "Travel" opens /travel directly with no dropdown and no tabs; "Gift Cards" opens /gift-cards.
+- /travel shows exactly 5 sections x 2 cards, no price, no filter, no search; each "Enquire Now" opens the popup with the right package; "Request a Callback" submits and the enquiry email reaches the sales inbox (or the dev outbox) with the package title.
+- /gift-cards shows exactly 4 categories and 10 cards using the project's own assets; no discount text anywhere; clicking each card opens its detail page; amount chips work; "Get this card" opens the popup with the brand and amount; the email contains the brand and amount.
+- No image was downloaded or hotlinked; the list of missing brand assets (if any) is reported.
+- `/travel/some-old-slug` redirects to /travel; a bad gift card slug shows the not-found state.
+- Sizes: compare before/after screenshots at 360, 768, 1280 and 1536 px for Home, Travel, Gift Cards, a gift card detail page and the popup; confirm the target sizes in section 2; no overflow; no overlap.
+- Keyboard-only pass for both popups and the amount chips; contrast >= 4.5:1; no console errors; production build passes.
+
+## 12. REPORT
+List: the changed and deleted files, the asset files found and used for each of the 10 brands (original path -> copied path), any brand with no asset, and any item you could not complete.@[c:\Users\vaish\OneDrive\Desktop\Travel_GC\offers.myhubble.money-assets] 
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-21T10:59:50+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Users\vaish\OneDrive\Desktop\Travel_GC\css\style.css (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 7285
+Other open documents:
+- c:\Users\vaish\OneDrive\Desktop\Travel_GC\js\app.js (LANGUAGE_UNSPECIFIED)
+- c:\Users\vaish\OneDrive\Desktop\Travel_GC\scratch\update_packages.js (LANGUAGE_UNSPECIFIED)
+- c:\Users\vaish\OneDrive\Desktop\Travel_GC\scratch\test_travel_redesign.py (LANGUAGE_UNSPECIFIED)
+- c:\Users\vaish\OneDrive\Desktop\Travel_GC\scratch\capture_travel_before.py (LANGUAGE_UNSPECIFIED)
+- c:\Users\vaish\OneDrive\Desktop\Travel_GC\scratch\capture_cards.py (LANGUAGE_UNSPECIFIED)
+
+The user has mentioned some items in the form @[ITEM]. Here is extra information about the items that were mentioned by the user, in the order that they appear:
+
+@[c:\Users\vaish\OneDrive\Desktop\Travel_GC\offers.myhubble.money-assets] is a [Directory]:
+c:\Users\vaish\OneDrive\Desktop\Travel_GC\offers.myhubble.money-assets
+</ADDITIONAL_METADATA>
